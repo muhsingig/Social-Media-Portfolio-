@@ -1,0 +1,824 @@
+/* =====================================================================
+   EVERYTHING THE SITE SAYS LIVES IN THIS FILE.
+
+   How to edit it safely
+   - Change only the words between 'quotes' or `backticks`.
+   - If your sentence has an apostrophe, keep it inside "double quotes" or `backticks`.
+   - Keep the commas at the ends of lines.
+   - Run "npm run check" afterwards. It tells you if something is missing.
+
+   In this order:
+     1. person        name, title, links
+     2. chatter       what each character says when you tap its face
+     3. messages      Say it six ways
+     4. situations    The reply room
+     5. brands        The six brands and their case studies
+     6. wall          One month of content
+     7. about         Gossip, bio, career, services, tools, languages
+     8. contact       The blank envelope
+     9. testimonials  Hidden until real ones exist
+
+   Everything with  sample: true  is INVENTED and shows a small "Sample" tag.
+   ===================================================================== */
+import type { Brand, Line, Message, Situation, Testimonial, VoiceId, WallPiece } from './types';
+
+/* 1. PERSON ----------------------------------------------------------- */
+export const person = {
+  name: 'Alex Rowe',
+  title: 'Social Media Manager',
+  pitch: 'Every brand can post. I make them worth talking to.',
+  /** One plain sentence, for people in a hurry. */
+  plain: 'I give brands a voice, plan and make their content, and answer their people every day.',
+  email: 'hello@example.com',
+  /** Digits only with country code, for example '919800000000'. Leave empty to hide WhatsApp. */
+  whatsapp: '',
+  city: 'Mumbai',
+  /** '#' shows the link as "coming soon" instead of a dead link. */
+  instagram: '#',
+  linkedin: '#',
+  lookingFor: 'Open to full-time roles and freelance work',
+  /** The public web address. Needed for link previews. */
+  url: 'https://example.com',
+};
+
+/* 2. CHATTER ---------------------------------------------------------- */
+/** The first thing each one shouts in the opening. Keep these very short. */
+export const opening: Record<VoiceId, string> = {
+  kettle: 'So guess who fell in the chai',
+  bank: 'What is up, account holders',
+  sneaker: 'wait wait ok go go go',
+  suitcase: 'Goa. Again.',
+  palette: 'Look at me.',
+  peg: 'That was us.',
+};
+
+/** Who notices the visitor, and what they say. */
+export const hush = { who: 'kettle' as VoiceId, text: "Shh. Someone's here." };
+
+/** At least eight lines each. */
+export const chatter: Record<VoiceId, Line[]> = {
+  kettle: [
+    { text: 'So the biscuit fell in. Third time this week. I think it wants to.', face: 'smug' },
+    { text: "Arre, you didn't hear this from me, but the sugar is seeing someone.", face: 'smug' },
+    { text: "Flat 302 bought a treadmill. Guess what's drying on it.", face: 'smug' },
+    { text: "Don't turn around. It's the lid and the strainer. Together. In broad daylight.", face: 'shocked' },
+    { text: "Somebody microwaved their chai. I'm not naming names. It was Rohan.", face: 'shocked' },
+    { text: "The office plant knows more than HR. I'm only repeating what the plant said.", face: 'smug' },
+    { text: "Two people went to 'get water' at the same time. The water is right here. I would know.", face: 'smug' },
+    { text: 'The ginger walked in late and now the milk is being very polite. Something happened.', face: 'listening' },
+  ],
+  bank: [
+    { text: 'I am chill. I have been chill since 1931. There is a certificate.', face: 'smug' },
+    { text: 'That outfit is fire. Kindly note the nearest exit.', face: 'smug' },
+    { text: 'I skateboard now. By this I mean I own a skateboard. It is in a locker.', face: 'smug' },
+    { text: 'Let us hang out. Monday to Friday, 10 to 4, lunch 1 to 2.', face: 'talking' },
+    { text: 'My password is my birthday. This is a joke. Never do this. I could not sleep after writing it.', face: 'shocked' },
+    { text: 'You only live once, subject to a lock-in period of five years.', face: 'talking' },
+    { text: "Someone called me 'bro' on Tuesday. I have had it framed.", face: 'smug' },
+    { text: 'We put one earring on the ATM. Compliance is reviewing it.', face: 'sulking' },
+  ],
+  sneaker: [
+    { text: "race you to the bottom of this page, go, i said go, why are you reading", face: 'talking' },
+    { text: "my lace is open, don't tell me, if i look down we lose four seconds", face: 'shocked' },
+    { text: 'chalo chalo chalo, where, who cares, chalo', face: 'talking' },
+    { text: 'i took the stairs, then i took them again, they were good stairs', face: 'smug' },
+    { text: "wait there's a lift, there was a lift this whole time", face: 'shocked' },
+    { text: "is it a run if it's for the last samosa, yes, personal best actually", face: 'smug' },
+    { text: "i had a whole speech but i finished it before you got here, you'd have loved it", face: 'smug' },
+    { text: "someone said 'take your time', i took it, it's mine now, bye", face: 'smug' },
+  ],
+  suitcase: [
+    { text: 'I have been to Goa eleven times. I have seen the wardrobe.', face: 'quiet' },
+    { text: 'Somebody packed an iron. In case.', face: 'sulking' },
+    { text: 'I went round the belt four times. It was the best part of the trip.', face: 'smug' },
+    { text: 'Fragile, says the sticker. Finally. Someone noticed.', face: 'quiet' },
+    { text: 'Sunrise point is at five. I will be in the room, being furniture.', face: 'sulking' },
+    { text: 'Nine shoes. Not nine pairs. Nine.', face: 'shocked' },
+    { text: 'One of my wheels has given up. I respect it.', face: 'quiet' },
+    { text: "You said 'just the weekend'. I know what a weekend weighs.", face: 'sulking' },
+  ],
+  palette: [
+    { text: "You may look. That's what I'm for.", face: 'smug' },
+    { text: 'I caught my reflection this morning and honestly we were both moved.', face: 'smug' },
+    { text: 'They asked me to blend in. I assume they were speaking to someone else.', face: 'smug' },
+    { text: 'Tube light is not lighting. Tube light is an accusation.', face: 'shocked' },
+    { text: 'Someone put me in the background of a selfie. There is no background with me in it.', face: 'shocked' },
+    { text: 'I was left open on the dresser for nine hours. It was the best day of the dresser’s life.', face: 'smug' },
+    { text: "The other bottle says 'shake before use'. I'd like to see anyone try.", face: 'sulking' },
+    { text: 'The wedding was lovely. I was in eleven hundred photographs. There was also a couple.', face: 'smug' },
+  ],
+  peg: [
+    { text: "The sign says two days. It's four. It has always been four.", face: 'quiet' },
+    { text: "That's not coming out. It's haldi. Haldi wins.", face: 'talking' },
+    { text: "We lost a sock. We're not going to say 'misplaced'. Lost.", face: 'quiet' },
+    { text: 'The shop next door is cheaper. Also fine.', face: 'listening' },
+    { text: "'Dry clean only' is often a lie. We charged you anyway. In 2019. Come get your ₹80.", face: 'talking' },
+    { text: 'You left ₹500 in the kurta. Here is ₹500.', face: 'listening' },
+    { text: "We don't have a secret process. It's soap.", face: 'quiet' },
+    { text: "Free delivery isn't free. It's Raju. Raju is paid. It's in the price.", face: 'talking' },
+  ],
+};
+
+/* 3. SAY IT SIX WAYS -------------------------------------------------- */
+export const messages: Message[] = [
+  {
+    id: 'stock', plain: "We're out of stock",
+    says: {
+      kettle: "So the masala chai is finished. All of it. And I'm not saying Flat 302 bought nine boxes, I'm saying look who's suddenly having people over.",
+      bank: 'We are fresh out of cheque books, legends. The next batch drops on Thursday. (Here, “drops” means arrives by courier and is signed for.)',
+      sneaker: 'size 8 is gone, gone gone, it was here, you blinked, back on friday, be faster than you were just now',
+      suitcase: 'The hill cottage is fully booked. I am told everyone there is lying down. Good for them.',
+      palette: "I have sold out. I'd love to act surprised, but I've seen me.",
+      peg: "No hangers. We have 214 shirts and a nail.",
+    },
+  },
+  {
+    id: 'rain', plain: "It's raining",
+    says: {
+      kettle: "It's raining, the pakoras know it's raining, and someone just said 'only half a cup for me'. Guess how that's going.",
+      bank: 'They say save for a rainy day. This is that day. Please do not all come at once.',
+      sneaker: "puddle, puddle, ok that one was a lake, keep going, we're already wet",
+      suitcase: 'It is raining on the sea view. So now it is just sea. Everywhere.',
+      palette: 'Rain. The whole city has become one enormous mirror, and people still ask why I love Mumbai.',
+      peg: "It's raining. Nothing is dry. Nothing will be dry. Don't come.",
+    },
+  },
+  {
+    id: 'app', plain: 'Our app is down',
+    says: {
+      kettle: "The app's down, and IT has stopped making eye contact. Nobody's telling me anything, which means it's good. I've sent biscuits.",
+      bank: 'The app is taking a chill pill. Your money is safe. I went downstairs and looked at it.',
+      sneaker: "app's down so we're running the orders over ourselves, ok not all of them, ok some of them, which street",
+      suitcase: 'The app is down. It is lying down. I have never felt closer to it.',
+      palette: "The app is down, so you can't see me. I can't imagine what you're going through.",
+      peg: "The app is Raju's phone. It went in with the whites.",
+    },
+  },
+  {
+    id: 'price', plain: 'We raised our prices',
+    says: {
+      kettle: "Come closer. The cup's gone from twelve to fifteen. The milk started it. Then the ginger saw the milk getting away with it, and, well.",
+      bank: 'Locker rent goes up 4% on 1 April. I wanted to announce this with a guitar. I was advised not to.',
+      sneaker: "it's two hundred more, said it fast so it doesn't hurt, better rubber, feel it, ok done, bye",
+      suitcase: 'The night train costs more now. It is still slower than the plane. You are paying for the lying down. I would.',
+      palette: 'I now cost ₹200 more. Frankly, the old price was becoming difficult to be seen with.',
+      peg: 'Shirts were ₹20. Now ₹25. Soap costs more. Also we want a fan.',
+    },
+  },
+  {
+    id: 'late', plain: 'Your order is late',
+    says: {
+      kettle: "Your parcel's late, and I know exactly where it is. It's at the neighbour's. They've had it since Tuesday. They've been 'meaning to mention it'.",
+      bank: 'Your cheque book is fashionably late. I have just been told this is not a recognised delivery status. It arrives on Wednesday.',
+      sneaker: "it's late and i'm so annoyed, i'd have carried it, i offered, they said courier, i said i am the courier",
+      suitcase: "Your ticket is late. So is the train. I would not wake either of them.",
+      palette: "I'm late. Nobody who arrived on time has ever made a room go quiet.",
+      peg: "Your shirt is late. It was ready Monday. It's been hanging here. We thought you knew.",
+    },
+  },
+  {
+    id: 'hiring', plain: "We're hiring",
+    says: {
+      kettle: "We're hiring! The last person left because… no. No, I shouldn't. Come for the interview, I'll tell you there.",
+      bank: 'We are looking for a rockstar. By this we mean a clerk. Some rock experience is fine.',
+      sneaker: "need one person, fast, the job's also fast, can you start, have you started, you're late, kidding, are you coming",
+      suitcase: 'We need a night manager. You would be awake so that I do not have to be. It is a noble profession.',
+      palette: "We're hiring someone to stand near me and say 'wow' at natural intervals. Experience with mirrors preferred.",
+      peg: "Need one person for ironing. It's hot. It's boring. Lunch is good. ₹18,000, paid on the 1st.",
+    },
+  },
+  {
+    id: 'closed', plain: "We're closed tomorrow",
+    says: {
+      kettle: "We're shut tomorrow. Family function. I've been told not to say whose, or that it was quite sudden.",
+      bank: 'Party at mine tomorrow! It is not a party. It is a bank holiday under the Negotiable Instruments Act.',
+      sneaker: 'closed tomorrow, rest day they said, i said what do you do on it, they said rest, i said ok but where',
+      suitcase: 'Closed tomorrow. I will be under the bed. Do not pack me.',
+      palette: 'Closed tomorrow. Use the day to go through your photographs of me.',
+      peg: "Closed tomorrow. It's not a festival. We're tired.",
+    },
+  },
+  {
+    id: 'monday', plain: 'Happy Monday',
+    says: {
+      kettle: "Monday, and Accounts came in wearing Friday's shirt. I'm not saying anything. I'm just pouring very slowly.",
+      bank: "Happy Monday, squad. I said 'squad' in the board meeting. There is now a second board meeting.",
+      sneaker: "monday, love it, everybody up, why is nobody up, it's 5am, that's late",
+      suitcase: 'It is Monday. I am still packed from the weekend. Let us leave it that way.',
+      palette: "It's Monday everywhere except here, where it's me.",
+      peg: "It's Monday. There's a line. Next.",
+    },
+  },
+];
+
+/* 4. THE REPLY ROOM --------------------------------------------------- */
+/** serious: true makes the characters and the sound go quiet. */
+export const situations: Situation[] = [
+  {
+    id: 'berth', serious: true, brand: 'suitcase',
+    setting: 'A comment on a holiday photo from Late Checkout, the slow-train company. 7:40 in the morning.',
+    comment: "We booked two lower berths because my mother can't climb. You gave us one upper. I called for three hours and nobody picked up. She sat up the whole night. Never again.",
+    choices: [
+      { reply: 'We are sorry for the inconvenience caused. Kindly DM us your booking ID.', then: 'She has already spent three hours chasing you. This asks her to chase you some more.' },
+      { reply: 'Berths are allotted by the railway, so unfortunately this was out of our control.', then: 'It may even be true. But she paid you, and nobody answered the phone. That part was in your control.' },
+      { reply: 'At least somebody on that train was awake.', then: 'This is exactly how the suitcase talks, and exactly when it must not. The voice is for good days.' },
+      { reply: 'Say what went wrong, say sorry for it, and message her first.', then: 'Yes. She should not have to do one more thing.' },
+    ],
+    mine: {
+      reply: "Your mother sat up all night because we got her berth wrong and then didn't answer the phone. I'm sorry. I've just messaged you, and Farah from our bookings team will call you before nine, so you don't have to chase us again. Alex, for Late Checkout",
+      why: "It repeats what happened in plain words, so she knows a person read it. No joke, no character, a real name at the end. Everyone else reading learns what we do when we're wrong.",
+      next: ['Message her first, with what we already know, so she never has to repeat herself.', 'Phone the bookings lead. A person calls her before nine, with the refund already approved.', 'Pause the cheerful post due at eleven.', "Two days later, ask how her mother is. Don't ask her to edit the comment.", 'Tell the team why the phone rang out for three hours. That is the real problem.'],
+    },
+  },
+  {
+    id: 'troll', serious: false, brand: 'palette',
+    setting: 'A stranger, under a Dekho Mujhe launch post. No order history. Forty-one similar comments elsewhere today.',
+    comment: 'lol who pays 1200 for coloured dust',
+    choices: [
+      { reply: "Hi! We're sorry you feel that way. Our formula uses triple-milled pigments and…", then: 'Now you are defending dust to someone who has already left.' },
+      { reply: 'People with taste. You should try it.', then: 'It feels good for a minute. Then it is a fight, and your customers are standing in the middle of it.' },
+      { reply: 'Delete it.', then: 'It is rude about a product, not a person. Deleting it makes it more interesting than it was.' },
+      { reply: 'One good line, in character, then walk away.', then: 'Yes. Answer for the people watching, not for him.' },
+    ],
+    mine: {
+      reply: 'Pressed dust. Please. I have a hinge.',
+      why: 'He was rude about the make-up, so the make-up can answer. It laughs at itself, it insults nobody, and it gives him nothing to push against.',
+      next: ['Do not reply a second time, whatever he says.', 'If he turns on another customer, hide the comment and check she is all right. That is a different situation.', 'If real customers start asking about the price, answer them properly. That is a real question.'],
+    },
+  },
+  {
+    id: 'joke', serious: false, brand: 'peg',
+    setting: 'A regular customer, under a photo of ironed shirts from Do Din Laundry.',
+    comment: "you've had my shirt so long it must be on the payroll by now",
+    choices: [
+      { reply: 'Haha, good one! We value your patience.', then: 'They served you a perfect joke and you gave them a receipt.' },
+      { reply: "It's on the payroll, it has a provident fund, it's getting married in June, it's our best employee…", then: 'The first joke was enough. The other three are you enjoying yourself.' },
+      { reply: 'Answer the joke, then go and find the shirt.', then: 'Yes. Every joke about being late is also a message about being late.' },
+      { reply: 'Sorry for the delay! Please share your bill number.', then: 'Correct, and a bit sad. They came to play.' },
+    ],
+    mine: {
+      reply: 'We checked. It isn’t. Raju wants to know if it can do Sundays.',
+      why: 'It stays honest, it stays short, and the joke is on the shop. The customer still has the best line in the thread, which is how it should be.',
+      next: ['Ring the shop. The shirt has been ready for six days and nobody called.', 'Raju takes it over that evening, no charge.', 'Ask the shop to call people on the day things are ready. Post about that, because now it is true.'],
+    },
+  },
+  {
+    id: 'question', serious: false, brand: 'sneaker',
+    setting: 'A Jaldi launch post with 412 comments, nearly all of them just excited. This one has been there for two days. Nobody has answered.',
+    comment: 'does the wide fit go over an ankle brace? my son is 11 and every shoe page ignores this question',
+    choices: [
+      { reply: "yes!! it's super roomy, you'll love it", then: 'You do not know that. If you are wrong, an eleven-year-old finds out for you.' },
+      { reply: 'please check our size guide, link in bio', then: 'The size guide does not mention braces. She has read it.' },
+      { reply: 'Leave it. It is one comment out of 412.', then: 'It is the only one of the 412 that needs you.' },
+      { reply: 'Find out, then answer in public, including what you don’t know.', then: 'Yes. She is asking for every parent who gave up asking.' },
+    ],
+    mine: {
+      reply: "sorry this sat here for two days. the honest answer: it takes a slim brace, about 4 mm, and the insole lifts out for more room. we don't know about bigger ones. we're testing two on wednesday and i'll reply right here, whichever way it goes",
+      why: 'The sneaker slows down and even uses full stops. It says what we know, what we do not, and when we will. In public, because other parents are looking for the same answer.',
+      next: ['Ask the product team to try it with two real braces, and film it.', 'Reply on Wednesday, even if the answer is no.', 'Add the measurement to the size guide, so nobody has to ask again.', 'Look through old comments for other questions we missed.'],
+    },
+  },
+  {
+    id: 'news', serious: true, brand: 'kettle',
+    setting: "It is 9:50 in the morning. There has been a terrible accident, and people have died. The news is still coming in. Chugli Chai has a post going out at ten: 'So who's having the worst Monday?'",
+    comment: 'Ten minutes.',
+    choices: [
+      { reply: "Let it go out. It isn't about the news.", then: 'Everyone will read it next to the news. It will be about the news.' },
+      { reply: 'Swap it for a condolence card with our logo on it.', then: 'Ask who that is for. A tea brand has nothing to add today, and a logo makes grief look like an advert.' },
+      { reply: 'Pause everything.', then: 'Yes. All of it, on every account, before thinking about anything else.' },
+      { reply: 'Post it at six instead, when things have calmed down.', then: 'They will not have calmed down by six for the people it happened to.' },
+    ],
+    mine: {
+      reply: null,
+      why: "Nothing goes out. Nobody has ever needed to hear from a kettle on a day like that. The only reason to post is having something people can use, and we don't.",
+      next: ['9:51. Pause every scheduled post and every advert, for all six brands.', '9:55. One message to every client: what is paused, and that they need do nothing.', '10:10. Check on the people. Someone on the team may know someone.', 'All day. Keep answering customers, quietly and out of character.', 'Late Checkout is the exception. If travellers are affected, it shares the official helpline and nothing else.', 'Next morning. Decide together when to come back. Come back plainly, without announcing it.'],
+    },
+  },
+];
+
+/* 5. THE BRANDS -------------------------------------------------------
+   To replace a sample: change the words, set sample: false, and put the real
+   pictures or videos in /public/work/<slug>/ using each post's id as the file name.
+   To add a real brand WITHOUT a character: copy one block and delete the "character" line.
+
+   Results: always give the platform, the period, how it was worked out, and whether it was
+   organic, paid or both. If you don't know a number, leave it out and say so in "leftOut".
+   Official meanings, checked 30 December 2026:
+     Instagram  views = times played or displayed, repeats included. reach / viewers = different accounts.
+                Instagram does not publish an engagement rate, so say which formula you used.
+     YouTube    views count from the first frame since 24 August 2026. The older, stricter count is
+                now called "engaged views", and average view duration is based on it.
+     LinkedIn   engagement rate = (clicks + reactions + comments + reposts) ÷ impressions.
+   ------------------------------------------------------------------- */
+export const brands: Brand[] = [
+  {
+    slug: 'chugli-chai', character: 'kettle', name: 'Chugli Chai', sample: true,
+    trade: 'Food. Packed masala chai and three tea stalls in Pune',
+    colour: '#FF7A1A', ink: '#1B1420',
+    platforms: 'Instagram, YouTube Shorts', year: '2026', role: 'Strategy, writing, community',
+    headline: 'Typical shares per Reel went from 14 to 312 in six months',
+    hello: "So officially I make chai. Unofficially, nothing happens in this building without me.",
+    usedTo: "I used to post 'Chai is an emotion'. Which emotion? Nobody asked. That's the part that hurt.",
+    asides: {
+      before: "Don't read this bit. (Read it.)",
+      people: "I know all of these people. I know what they had for lunch.",
+      sheet: 'You did not get this from me.',
+      flop: "We don't talk about this. So what happened was…",
+      result: 'And THEN guess what.',
+    },
+    before: {
+      problem: 'Twenty-one festival greetings in six months. Five people approved every caption, and it showed. Comments were turned off on four posts because someone had once been rude about sugar.',
+      numbers: ['14 shares on a typical Reel', '31 new followers a month, after unfollows', 'Two days to answer a comment, if anyone did'],
+    },
+    people: {
+      who: 'People of 24 to 40 in Pune and Mumbai offices, who stop for chai at about eleven and again at four.',
+      cared: 'Each other. They were already sending small, harmless office gossip to one friend all day long. We did not need to start a conversation. We needed to be worth forwarding into one.',
+    },
+    sheet: {
+      always: ['Starts in the middle of the story', 'Gossips about small, silly things', 'Leaves the best part for you to say'],
+      never: ['Names a real person', 'Says chai is an emotion', 'Asks you to tag a chai lover'],
+      bad: "Chai is not just a drink, it's an EMOTION! Tag a friend who can't start the day without it!",
+      good: "Somebody in this office has been putting the milk in first. I'm not saying anything. I'm just leaving this here, near the milk.",
+    },
+    posts: [
+      { id: 'flat-302', format: 'Reel', title: 'Flat 302', alt: 'A block of flats at night, cut from paper. Six windows are lit. In one, shirts are drying on a treadmill. A steaming cup sits in another.', caption: "Flat 302 bought a treadmill. It's holding up beautifully. So are the shirts.", why: 'The first of a series. You watch from across the road, so you are in on it. People sent it to exactly one friend, which was the whole plan.' },
+      { id: 'who-said-it', format: 'Carousel', title: 'Everyone in this packet knows each other', alt: 'A family tree of spices drawn like a crime board: ginger, cardamom, clove and pepper joined by red thread.', caption: 'Ginger and clove used to be close. Swipe, but quietly.', why: 'It explains what is in the blend without a list of ingredients. Saved more than anything else that month.' },
+      { id: 'half-a-cup', format: 'Post', title: 'Half a cup', alt: 'Three glasses of chai in a row, each fuller than the last, under the words: only half a cup for me.', caption: 'A lie in three parts.', why: 'Everybody says it and nobody means it. No product shot, no price, one true thing.' },
+      { id: 'biscuit', format: 'Story', title: 'The biscuit fell in', alt: 'A large round biscuit sinking into a glass of chai, with two answers to choose from: rescue, or respect.', caption: 'Rescue, or respect?', why: 'A question that takes one second to answer and starts an argument that lasts all day.' },
+    ],
+    threads: [
+      { note: 'Four days later she came back to report.', turns: [
+        { who: 'them', text: 'my mother-in-law forwards me these with no message. i know what she is saying' },
+        { who: 'brand', text: 'And what are you forwarding back? Be specific.' },
+        { who: 'them', text: 'nothing yet' },
+        { who: 'brand', text: 'Arre. Nothing is also a message. A loud one.' },
+      ] },
+      { note: 'We asked before showing this one.', turns: [
+        { who: 'them', text: 'we live in a flat 302. we have a treadmill. WHO TOLD YOU' },
+        { who: 'brand', text: "I can't reveal my sources. Is it the one with the blue towel?" },
+        { who: 'them', text: '…it has a blue towel' },
+      ] },
+    ],
+    flop: {
+      title: 'Chugli Hour',
+      what: 'We ran a live gossip session at nine on a Thursday. Eleven people came. Two of them were us. One was the founder’s uncle, asking about his order, on camera, for some time.',
+      number: '11 people at its busiest',
+      lesson: 'People love overhearing gossip. Nobody wants to be asked for theirs in public.',
+      next: 'So we stopped inviting people in and gave them a window to look through instead. That became Flat 302.',
+    },
+    results: [
+      { what: 'Shares on a typical Reel', before: '14', after: '312', platform: 'Instagram', period: 'Sep 2025 to Feb 2026 (26 Reels), against Mar to Aug 2026 (48 Reels)', formula: 'The middle value of “shares” across every Reel, read 30 days after posting', traffic: 'organic' },
+      { what: 'Average watch time', before: '3.4 sec', after: '8.1 sec', platform: 'Instagram', period: 'The same Reels, all 12 to 15 seconds long', formula: 'Average of each Reel’s “average watch time”', traffic: 'organic' },
+      { what: 'Net new followers in six months', before: '186', after: '9,640', platform: 'Instagram', period: 'Sep 2025 to Feb 2026, against Mar to Aug 2026', formula: 'Follows minus unfollows', traffic: 'organic' },
+      { what: 'Online orders a month from social', before: '38', after: '171', platform: 'Instagram and YouTube', period: 'Feb 2026, against Aug 2026', formula: 'Orders from the tagged link in our profile, counted in the shop’s own system', traffic: 'organic' },
+    ],
+    part: { mine: ['Strategy', 'Writing', 'Community', 'Reporting'], others: 'A freelance illustrator drew and animated the windows. The founder’s team shot the stall videos.' },
+  },
+  {
+    slug: 'fairly-national-bank', character: 'bank', name: 'Fairly National Bank', sample: true,
+    trade: 'Finance. A co-operative bank with nineteen branches, founded in 1931',
+    colour: '#BFE8D2', ink: '#1B1420',
+    platforms: 'Instagram, LinkedIn', year: '2025 to 2026', role: 'Strategy, writing, community, reporting',
+    headline: 'First reply in 42 minutes. It used to take 19 hours',
+    hello: 'What is up. I am a bank. I keep your money in a room, and at night I think about it.',
+    usedTo: "I used to post 'Happy Independence Day to all our customers'. In March. It had been scheduled.",
+    asides: {
+      before: 'This section has been approved for embarrassment.',
+      people: 'My people. Kindly do not tell them I said that.',
+      sheet: 'I have signed all three copies.',
+      flop: 'I have been asked to laugh along. Ha. Ha.',
+      result: 'Numbers. I know these guys.',
+    },
+    before: {
+      problem: 'Interest rates in eight-point type, and greetings for festivals, some on the right day. Customers used the comments to report blocked cards and were answered the next afternoon.',
+      numbers: ['19 hours to a first reply', '1.2% engagement rate on LinkedIn', '41,000 accounts reached a month on Instagram'],
+    },
+    people: {
+      who: 'Two groups. Customers over 45 who trust the branch, and their grown-up children, who set up the app for them.',
+      cared: 'Not being tricked. Both groups were worried about fraud calls, and both were tired of being talked to like a leaflet.',
+    },
+    sheet: {
+      always: ['Tries to be cool, then explains itself', 'Stops joking when money is missing', 'Says exactly what it will never ask you for'],
+      never: ['Jokes about debt', 'Uses a word it would not say in the branch, unless it is getting it wrong', 'Asks for a number in public'],
+      bad: 'Beware of fraudulent calls! Customers are advised not to share OTP with any person. Stay alert, stay safe!',
+      good: 'We did not call you. We have never called anybody. We are shy. If someone says they are us and wants a code, hang up on them. It will feel amazing.',
+    },
+    posts: [
+      { id: 'circular-47', format: 'Post', title: 'Circular No. 47: Vibes', alt: 'An official bank circular with an engraved border. The subject line reads: Vibes, revised. Three clauses follow, stamped Approved.', caption: 'Please find attached the vibe. It is effective from Monday.', why: 'The bank is funniest in its own clothes. We kept the letterhead and changed only the subject.' },
+      { id: 'we-did-not-call', format: 'Carousel', title: 'We did not call you', alt: 'An old telephone with its cord cut, drawn in fine engraved lines, under the words: it was not us.', caption: 'A list of times we have called you. The list is empty.', why: 'The most useful thing a bank can say, made short enough to send to a parent. It was saved 1,940 times.' },
+      { id: 'locker-tour', format: 'Reel', title: 'Welcome to my crib', alt: 'A long wall of numbered steel lockers. One door is open and there is a skateboard inside.', caption: 'It is a room of lockers. Thank you for coming.', why: 'Shot in the real locker room, with the real manager, who asked to do a second take and was right.' },
+      { id: 'rate-my-pen', format: 'Story', title: 'Rate my pen', alt: 'A ballpoint pen on a bead chain, drawn very large, like a prize.', caption: 'It is on a chain. That is how you know I care.', why: 'Everyone in India has fought with this pen. The replies were better than the post.' },
+    ],
+    threads: [
+      { note: 'Under Circular No. 47.', turns: [
+        { who: 'them', text: 'are you ok' },
+        { who: 'brand', text: 'I am a bank. I am, by law, stable.' },
+      ] },
+      { note: 'The voice stops when it should. This took 26 minutes, start to finish.', turns: [
+        { who: 'them', text: 'very funny page but my card has been blocked for two days' },
+        { who: 'brand', text: "That isn't funny, and I'll stop. Please don't post any card details here. Nadia from our branch team has just messaged you from this account. She won't ask for your PIN. Nobody should." },
+        { who: 'them', text: 'sorted. thank you nadia' },
+      ] },
+    ],
+    flop: {
+      title: 'The bank did a rap',
+      what: 'Ninety seconds, about updating your documents. There was a hired jacket. There was a drone. The chairman’s nephew produced it, and the whole room said it was brilliant, which should have been the warning.',
+      number: '2.1 seconds watched, out of 90',
+      lesson: 'The bank is lovable because it is trying to be cool with what it has in the building. Give it a budget and it is just a bank with a budget.',
+      next: 'The next Reel was a pen on a chain. It cost nothing and did nine times better.',
+    },
+    results: [
+      { what: 'Time to a first human reply', before: '19 hr', after: '42 min', platform: 'Instagram and LinkedIn', period: 'Apr to Jun 2025, against Jan to Mar 2026', formula: 'The middle value of the time from a public question to our first reply, Monday to Saturday, 9 to 7', traffic: 'organic' },
+      { what: 'Engagement rate', before: '1.2%', after: '4.3%', platform: 'LinkedIn', period: 'The same months', formula: '(Clicks + reactions + comments + reposts) ÷ impressions', traffic: 'organic' },
+      { what: 'Accounts reached a month', before: '41,000', after: '268,000', platform: 'Instagram', period: 'Jun 2025, against Mar 2026', formula: 'Different accounts that saw anything we posted. An estimate by Instagram', traffic: 'organic and paid' },
+    ],
+    leftOut: 'We don’t know how many new accounts this opened. The bank couldn’t share it, so it isn’t here.',
+    part: { mine: ['Strategy', 'Writing', 'Community', 'Reporting'], others: 'An in-house designer drew the circulars. A small film crew shot the locker room. Compliance read everything, and improved some of it.' },
+  },
+  {
+    slug: 'jaldi', character: 'sneaker', name: 'Jaldi', sample: true,
+    trade: 'Fashion. Everyday sneakers, sold online',
+    colour: '#5B2A86', ink: '#FFFFFF',
+    platforms: 'Instagram, YouTube Shorts', year: '2026', role: 'Strategy, writing, editing',
+    headline: 'People watched for 7.6 seconds of a 10-second Reel. It was 3.2',
+    hello: "hi, i'm a shoe, that's it, that's the introduction, come on",
+    usedTo: "i used to post 'crafted for your journey', what journey, where, nobody said, i stood there for two years",
+    asides: {
+      before: 'boring bit, run through it',
+      people: "they're late, i love them",
+      sheet: 'rules, ok, read them while moving',
+      flop: "we fell, it's fine, everyone falls, keep going",
+      result: 'is this the finish line, is it, oh it keeps going, good',
+    },
+    before: {
+      problem: 'Slow shots of shoes turning on a plinth, set to piano. Athletes nobody recognised, looking at hills. The people buying the shoes had never seen a hill before nine in the morning.',
+      numbers: ['3.2 seconds average watch time', '48% stayed to watch a YouTube Short', '210 orders a month from social, nearly all paid'],
+    },
+    people: {
+      who: 'People of 18 to 29 in their first or second job, who run for trains far more often than they run for fun.',
+      cared: 'The 8:12. Not calories, not personal bests. We stopped talking about fitness completely and nobody complained.',
+    },
+    sheet: {
+      always: ['Starts already moving', 'Runs for ordinary reasons', 'Slows down when someone needs a real answer'],
+      never: ['Mentions weight, bodies or burning anything', 'Uses a full stop, except when it matters', 'Says “journey”'],
+      bad: 'Crafted for your journey. Engineered for greatness. Discover the all-new Jaldi One.',
+      good: "it's 8:09, the train's at 8:12, you live four minutes away, ok, so, shoes",
+    },
+    posts: [
+      { id: 'eight-twelve', format: 'Reel', title: 'The 8:12', alt: 'Huge slanted numbers reading 8:12, with a sneaker sprinting through the gap between the 8 and the 1.', caption: "it's 8:09, you live four minutes away, go", why: 'Filmed in one take with a real commuter, cut so it ends before you are ready. That is why people watched it twice.' },
+      { id: 'reasons-we-ran', format: 'Carousel', title: 'Reasons we ran this week', alt: 'Seven lanes of a running track, each with a reason written along it: the bus, the rain, a dog, the last samosa.', caption: 'tuesday was a dog, friendly, still ran', why: 'We asked for reasons in a Story and got 640. The followers wrote this one. We only picked.' },
+      { id: 'size-8', format: 'Post', title: 'size 8 is gone', alt: 'An empty shoebox flying apart, with a shoe-shaped hole where the shoe should be.', caption: 'it was here, you blinked', why: 'An out-of-stock notice that people shared. It sold size 7 and size 9.' },
+      { id: 'stairs', format: 'YouTube Short', title: 'Stairs against lift', alt: 'A zigzag staircase in flat colour with a sneaker near the top. Beside it, a lift stuck between floors.', caption: 'the lift is still thinking about it', why: 'A race with a clear winner. We put the result in the last half second.' },
+    ],
+    threads: [
+      { note: 'The most liked thing we wrote all year was a reply.', turns: [
+        { who: 'them', text: 'why do you never use a full stop' },
+        { who: 'brand', text: "it's at the finish, haven't seen it yet" },
+      ] },
+      { note: 'Joke first, but the answer is in the same breath.', turns: [
+        { who: 'them', text: 'how do i return these' },
+        { who: 'brand', text: "same way, backwards, no ok seriously, i've messaged you a pickup link, courier comes tomorrow, keep the box, money's back in three days" },
+        { who: 'them', text: 'that was the fastest return of my life' },
+        { who: 'brand', text: "we're so sorry and also thank you" },
+      ] },
+    ],
+    flop: {
+      title: 'First hundred to comment win',
+      what: 'Free shoes for the first hundred comments. We got 6,300 in eleven minutes. Around 5,900 came from accounts that do nothing but enter giveaways. They followed us, won or lost, and left.',
+      number: '4,100 followers came, 3,700 left',
+      lesson: 'The speed was right. The prize was wrong. Offer something everybody wants and you meet everybody, for about three weeks.',
+      next: 'The next prize was a season train pass. 212 people entered. We still know most of them.',
+    },
+    results: [
+      { what: 'Average watch time', before: '3.2 sec', after: '7.6 sec', platform: 'Instagram', period: 'Oct to Dec 2025 (31 Reels), against Apr to Jun 2026 (44 Reels). All 9 to 11 seconds', formula: 'Average of each Reel’s “average watch time”', traffic: 'organic' },
+      { what: 'Stayed to watch', before: '48%', after: '71%', platform: 'YouTube Shorts', period: 'The same months', formula: 'Share of people who kept watching past the opening seconds, from “how viewers engaged”', traffic: 'organic' },
+      { what: 'Orders a month from social', before: '210', after: '640', platform: 'Instagram and YouTube', period: 'Dec 2025, against Jun 2026. The advertising budget stayed the same', formula: 'Orders whose last click was a tagged social link', traffic: 'organic and paid' },
+    ],
+    part: { mine: ['Strategy', 'Writing', 'Editing', 'Community'], others: 'A videographer shot everything. A media buyer ran the adverts. Jaldi’s own team tested the shoes on the ankle braces.' },
+  },
+  {
+    slug: 'late-checkout', character: 'suitcase', name: 'Late Checkout', sample: true,
+    trade: 'Travel. Slow holidays by train',
+    colour: '#1F6F8B', ink: '#FFFFFF',
+    platforms: 'Instagram, YouTube', year: '2025 to 2026', role: 'Strategy, writing, shooting',
+    headline: 'Enquiries from Instagram went from 22 to 131 a month',
+    hello: 'I sell slow holidays by train. You lie down. The country goes past. That is all of it.',
+    usedTo: "I used to post 'Wanderlust' over a photograph of a mountain. It was not our mountain.",
+    asides: {
+      before: 'I remember this. I was upright the whole time.',
+      people: 'They are tired. I recognised them at once.',
+      sheet: 'Three rules. Then we may sit.',
+      flop: 'I liked this one. It just lay there.',
+      result: 'Good. May I lie down.',
+    },
+    before: {
+      problem: 'Drone shots, bought ones, of places the company did not go to. Every caption asked if you were ready for your next adventure. The customers were not. That was why they had booked a train.',
+      numbers: ['22 enquiries a month', '0.4% of the people reached saved a post', '9 posts in a row with the same mountain'],
+    },
+    people: {
+      who: 'Working parents of 35 to 60, often travelling with their own parents.',
+      cared: 'Not planning. In interviews nobody asked what there was to see. They asked how far the bathroom was, and whether there was a chair outside.',
+    },
+    sheet: {
+      always: ['Shows the real chair, the real window', 'Promises less than you will get', 'Answers questions about knees, bathrooms and berths first'],
+      never: ['Uses an exclamation mark', 'Says “must-see”', 'Jokes with anyone whose trip has gone wrong'],
+      bad: 'Pack your bags and embark on the adventure of a lifetime! Wanderlust awaits!',
+      good: 'There is a chair. It faces the hill. We have not put anything between the two.',
+    },
+    posts: [
+      { id: 'window-seat', format: 'Post', title: 'Window seat, 4:40 pm', alt: 'A train window. Through it, flat bands of field, river and hill under a low sun. A glass of water stands on the sill.', caption: 'A river. It had somewhere to be. We did not.', why: 'Every post carries a time instead of a place name. People began replying with their own windows.' },
+      { id: 'honest-itinerary', format: 'Carousel', title: 'An honest itinerary', alt: 'A typed itinerary. Day one: arrive. Day two: still there. Day three: lunch, possibly.', caption: 'Day two is my favourite. Nothing is planned and it goes well.', why: 'A real itinerary for a real trip. It answered the question people were too polite to ask: will I be made to do things?' },
+      { id: 'nothing-happens', format: 'Reel', title: 'Nothing happens in this Reel', alt: 'Telegraph wires rising and falling past a train window, over long bands of green and blue.', caption: 'Forty seconds. No cuts. You may leave at any time.', why: 'We told people it was dull, and they stayed to check. Average watch time was 19 of the 40 seconds.' },
+      { id: 'out-of-office', format: 'Story', title: 'Out of office', alt: 'A hotel door sign hanging from a handle. It reads: I am not here either.', caption: 'You may copy this one. Everybody has.', why: 'A ready-made auto-reply. It was sent to 3,100 people, mostly on Thursday afternoons.' },
+    ],
+    threads: [
+      { note: 'He booked in the same thread.', turns: [
+        { who: 'them', text: 'but is there anything to DO there' },
+        { who: 'brand', text: 'There is a chair. It faces the hill.' },
+        { who: 'them', text: 'how many chairs' },
+        { who: 'brand', text: 'Two. I will hold them for you.' },
+      ] },
+      { note: 'Out of character, because she needed a real answer.', turns: [
+        { who: 'them', text: 'my father is 78 and has a bad knee. is it too much walking?' },
+        { who: 'brand', text: 'Honestly, the Ratnagiri house is easier than the hill cottage. It has four steps, a rail and a ground-floor bathroom. The hill has thirty-one steps. We can send you photos of every step in either one before you decide. Alex' },
+      ] },
+    ],
+    flop: {
+      title: 'The sunrise',
+      what: 'We got up at four for it. Two people, one tripod, a flask. It is the best photograph we took all year, and it looked exactly like every other sunrise anyone has ever posted.',
+      number: '61 likes and 3 saves',
+      lesson: 'Beautiful is not the same as ours. Nobody follows a tired suitcase to see it get up early.',
+      next: 'The next morning we posted the same view with the curtain shut. “I am told it was nice.” It was shared 2,140 times.',
+    },
+    results: [
+      { what: 'Enquiries a month', before: '22', after: '131', platform: 'Instagram', period: 'Jul 2025, against Feb 2026', formula: 'Messages and forms that asked about dates or price, counted by the bookings team', traffic: 'organic' },
+      { what: 'People who saved a post', before: '0.4%', after: '2.9%', platform: 'Instagram', period: 'Jul to Sep 2025, against Dec 2025 to Feb 2026', formula: 'Saves ÷ accounts reached, across all posts', traffic: 'organic' },
+      { what: 'Trips booked a month from those enquiries', before: '5', after: '27', platform: 'The company’s booking system', period: 'Jul 2025, against Feb 2026', formula: 'Paid bookings where the first contact was Instagram', traffic: 'organic' },
+    ],
+    leftOut: 'February is busier than July anyway. The year before, enquiries rose from 19 to 34 between the same months, so some of this is the season.',
+    part: { mine: ['Strategy', 'Writing', 'Shooting', 'Community'], others: 'Farah and the bookings team answered every enquiry. A colourist finished the Reels.' },
+  },
+  {
+    slug: 'dekho-mujhe', character: 'palette', name: 'Dekho Mujhe', sample: true,
+    trade: 'Beauty. Pressed make-up in refillable cases',
+    colour: '#F7A6B8', ink: '#1B1420',
+    platforms: 'Instagram, YouTube Shorts', year: '2025 to 2026', role: 'Strategy, writing, art direction',
+    headline: 'A typical post was saved 690 times. It used to be 41',
+    hello: 'Eleven shades and one mirror. The mirror is the one who got lucky.',
+    usedTo: "I used to post 'link in bio'. With this face. Imagine owning a view and pointing at the door.",
+    asides: {
+      before: 'An unflattering angle. I have only the one.',
+      people: 'They have excellent taste. We found that out when they looked at me.',
+      sheet: 'Read it slowly. It is about me.',
+      flop: 'I blame the lighting. And then, for once, myself.',
+      result: 'They are called saves. People are keeping me.',
+    },
+    before: {
+      problem: 'Before-and-after pictures, and captions about hiding, fixing and correcting. The comments were full of people apologising for their own faces.',
+      numbers: ['41 saves on a typical post', '6.1% of orders returned as the wrong shade', 'One comment in three was about something the writer disliked about themselves'],
+    },
+    people: {
+      who: 'People who already enjoy make-up and know what they are doing. Mostly 20 to 38, in eleven cities.',
+      cared: 'Colour, finish, and being spoken to as if they had good taste. So we made the palette vain, and never once asked them to be insecure.',
+    },
+    sheet: {
+      always: ['Is vain about itself and generous to you', 'Shows the colour on many skins, in daylight', 'Gives the exact shade and finish'],
+      never: ['Says fix, hide, flawless or correct', 'Makes a joke when we have made a mistake', 'Comments on anyone’s face, even kindly'],
+      bad: 'Hide those flaws and get picture-perfect skin! Shop now, link in bio!',
+      good: 'You have a face. I have eleven colours. I think we should be seen together.',
+    },
+    posts: [
+      { id: 'portrait-of-me', format: 'Post', title: 'Portrait of me, by me', alt: 'A gilt frame. Inside it, six pressed circles of colour stacked into a tall sculpture with a hard shadow.', caption: 'I sat for it. I also painted it. I also bought it.', why: 'It sells the colour as an object worth owning. Nobody’s face is in it, so nobody compares themselves with one.' },
+      { id: 'how-to-look', format: 'Carousel', title: 'How to look at me', alt: 'Three arches of colour, one inside another, showing where each shade sits, with a brush laid across them.', caption: 'Three looks, in order of how long I can hold your attention.', why: 'A proper tutorial, with order, shade names and finish. This is the post people kept.' },
+      { id: 'worn-to-the-metal', format: 'Reel', title: 'Worn to the metal', alt: 'One pan of deep pink powder, worn away in the middle until a circle of silver shows.', caption: 'This is what being loved looks like.', why: 'Customers post it when they finish a colour. We gave them a reason to, and then a refill.' },
+      { id: 'eleven-hundred', format: 'Story', title: 'Eleven hundred photographs', alt: 'A strip of four photographs from a wedding. In every one the make-up palette is in focus and the couple are not.', caption: 'There was also a couple.', why: 'For wedding season. The bride whose palette it was asked for a print.' },
+    ],
+    threads: [
+      { note: 'The palette may be vain. It is never vain at you.', turns: [
+        { who: 'them', text: 'i can’t wear this colour, not with my skin' },
+        { who: 'brand', text: "I'd be honoured. Try Anaar, the matte one, in daylight. Then tell me what it was like to be right about something all along." },
+        { who: 'them', text: 'ok i tried it. ok.' },
+        { who: 'brand', text: 'I know. We looked wonderful.' },
+      ] },
+      { note: 'Short, because she was.', turns: [
+        { who: 'them', text: 'new phone case or you' },
+        { who: 'brand', text: 'Does the phone case have a mirror. Or a personality.' },
+      ] },
+    ],
+    flop: {
+      title: '“I am never wrong. You are early.”',
+      what: 'We had printed the wrong shade name on one batch. People were annoyed, fairly. We answered in character, because it was a very good line. It was also the wrong day for a very good line.',
+      number: '230 angry comments in an hour',
+      lesson: 'Vanity is for compliments. It is never for complaints. When the mistake is yours, the character leaves the room and a person walks in.',
+      next: 'We took it down, said sorry in ordinary words, and sent the right shade to all 318 people without asking for the wrong one back. The rule now sits at the top of the voice sheet.',
+    },
+    results: [
+      { what: 'Saves on a typical post', before: '41', after: '690', platform: 'Instagram', period: 'Aug to Oct 2025 (38 posts), against Feb to Apr 2026 (45 posts)', formula: 'The middle value of “saves”, read 30 days after posting', traffic: 'organic' },
+      { what: 'Orders returned as the wrong shade', before: '6.1%', after: '3.8%', platform: 'The shop’s order system', period: 'The same months', formula: 'Returns marked “wrong shade” ÷ all orders', traffic: 'organic and paid' },
+      { what: 'Net new followers in three months', before: '1,120', after: '18,300', platform: 'Instagram', period: 'The same months', formula: 'Follows minus unfollows', traffic: 'organic and paid' },
+    ],
+    leftOut: 'Sales went up as well, but the refill launched in the same quarter, so we can’t say how much of that was us.',
+    part: { mine: ['Strategy', 'Writing', 'Art direction', 'Community'], others: 'A still-life photographer shot the colour. A make-up artist planned the tutorials. An agency ran the adverts.' },
+  },
+  {
+    slug: 'do-din-laundry', character: 'peg', name: 'Do Din Laundry', sample: true,
+    trade: 'Small local business. One laundry, near Matunga station',
+    colour: '#FFE27A', ink: '#1B1420',
+    platforms: 'Instagram, WhatsApp', year: '2026', role: 'Everything except the ironing',
+    headline: '61 new customers in five months, with no advertising',
+    hello: 'We wash clothes. We give them back. Mostly the right ones.',
+    usedTo: 'We used to post nothing. Before that, one photo of the shutter. It was closed.',
+    asides: {
+      before: 'All true.',
+      people: 'We know them by their collars.',
+      sheet: "It's one page. It was free.",
+      flop: 'That was us. No. That was Alex.',
+      result: '61. We counted on paper.',
+    },
+    before: {
+      problem: 'A good laundry that nobody new knew about, between two newer ones with apps. It had 212 followers, of whom about forty were related to the owner.',
+      numbers: ['212 followers', '1 post, of a closed shutter', 'About 4 new customers a month'],
+    },
+    people: {
+      who: 'People living within a fifteen-minute walk. Nobody else can use a laundry in Matunga.',
+      cared: 'Whether we would lose something, and whether we would say so. Every laundry in the city promises perfect. Nobody believes it.',
+    },
+    sheet: {
+      always: ['Gives the real day it will be ready', 'Says it first when we lose or spoil something', 'Uses the shortest words there are'],
+      never: ['Promises a stain will come out', 'Says “premium”', 'Shows a customer’s clothes without asking'],
+      bad: 'Experience premium garment care with our advanced fabric technology! Your satisfaction is our priority!',
+      good: "It's haldi. It won't come out. We'll wash it anyway if you want. ₹40.",
+    },
+    posts: [
+      { id: 'stains', format: 'Post', title: 'Stains we have lost to', alt: 'A hand-painted list in blue on yellow. Haldi, 41. Ink, 12. Paan, 9. Love, 1.', caption: 'Updated monthly.', why: 'It took an afternoon and one tin of paint. A laundry that admits this is a laundry you trust with a silk sari.' },
+      { id: 'one-sock', format: 'Post', title: 'Lost: one sock', alt: 'A missing-person poster for a grey striped sock.', caption: 'Left foot. Last seen Tuesday. That was us.', why: 'A real sock. Fourteen people messaged to say it was theirs. It was nobody’s.' },
+      { id: 'one-shirt', format: 'Reel', title: 'How we iron a shirt', alt: 'A flat iron crossing a blue shirt from above, leaving a smooth stripe behind it.', caption: 'Collar, cuffs, sleeves, front, back. 94 seconds. He has done about 300,000.', why: 'One fixed camera and one man who is very good at something. No music. Longer than anybody advises.' },
+      { id: 'todays-wait', format: 'Story', title: 'Today’s wait', alt: 'A laundry tag that reads: today, four days. The printed word two has been crossed out.', caption: 'The name says two. It is four.', why: 'Posted every morning. It saves the shop about ten phone calls a day.' },
+    ],
+    threads: [
+      { note: 'This is the whole strategy, in one reply.', turns: [
+        { who: 'them', text: 'why would you POST that you lost a sock' },
+        { who: 'brand', text: 'Because we lost it.' },
+      ] },
+      { note: 'She has been a customer since.', turns: [
+        { who: 'them', text: 'can you get red wine out of a white kurta' },
+        { who: 'brand', text: 'Maybe. Half the time. Bring it today, not Sunday. If it stays we won’t charge.' },
+        { who: 'them', text: 'the place near my house said 100% guaranteed' },
+        { who: 'brand', text: 'Then go there. If it doesn’t work, come here.' },
+      ] },
+    ],
+    flop: {
+      title: 'Monsoon Mega Sale',
+      what: 'I got nervous in week three and made an offer. Fifty per cent off, in a yellow star, with an exclamation mark. Three people came. Two of them only wanted to check whether the page had been hacked.',
+      number: '3 customers, 2 of them worried',
+      lesson: 'This one was me, not the client. I had written a voice people believed, and then I shouted over it.',
+      next: 'We posted: “There is no sale. That was Alex.” It is still the most shared thing on the page.',
+    },
+    results: [
+      { what: 'New customers in five months', before: 'about 20', after: '61', platform: 'The shop’s notebook', period: 'Mar to Jul 2026. “Before” is the owner’s estimate for the same months in 2025', formula: 'The owner asked every new customer how they had heard of the shop. 61 said Instagram or a forwarded WhatsApp', traffic: 'organic' },
+      { what: 'Followers', before: '212', after: '4,870', platform: 'Instagram', period: '1 Mar 2026, against 31 Jul 2026', formula: 'Total followers on the day. Most live too far away to be customers, and we say so', traffic: 'organic' },
+      { what: 'Phone calls asking “is it ready?”', before: '25 a day', after: '15 a day', platform: 'The shop’s phone', period: 'One week in Mar 2026, against one week in Jul 2026', formula: 'Counted by hand, with a pencil', traffic: 'organic' },
+    ],
+    part: { mine: ['Strategy', 'Writing', 'Design', 'Shooting', 'Editing', 'Community', 'Reporting'], others: 'A sign painter two shops down painted the list. Everybody at the laundry did the laundry.' },
+  },
+];
+
+/* 6. ONE MONTH ON THE WALL --------------------------------------------
+   Chugli Chai, June 2026. Thirty pieces, and five days left empty on purpose. */
+export const wall = {
+  brand: 'Chugli Chai', month: 'June 2026', sample: true,
+  intro: 'Thirty pieces went up for Chugli Chai in June, when the rain arrives and everyone in Pune suddenly wants chai. Eighteen were planned in May. Twelve were not.',
+  pieces: [
+    { day: 1, purpose: 'talk', planned: true, format: 'Story', hook: 'Who finished the sugar?', caption: "I know who. I want to see if they'll say it." },
+    { day: 2, purpose: 'funny', planned: true, format: 'Reel', hook: 'Flat 302, part four', caption: 'The treadmill has a dupatta now. It has settled in.' },
+    { day: 3, purpose: 'useful', planned: true, format: 'Carousel', hook: 'When to put the milk in', caption: 'After the water has had its say. Not before. I will be checking.' },
+    { day: 4, purpose: 'funny', planned: false, format: 'Comment', hook: 'A reply that became a post', caption: "Someone wrote 'my chai is my business'. So I framed it." },
+    { day: 5, purpose: 'sell', planned: true, format: 'Post', hook: 'The big packet', caption: 'For people who say it is just for them.' },
+    { day: 6, purpose: 'talk', planned: true, format: 'Story', hook: 'Rescue, or respect?', caption: 'The biscuit fell in. You have eight seconds.' },
+    { day: 8, purpose: 'funny', planned: true, format: 'Post', hook: 'Half a cup', caption: 'A lie in three parts.' },
+    { day: 9, purpose: 'funny', planned: false, format: 'Reel', hook: 'It is raining', caption: 'First rain. Twenty minutes from cloud to post. The pakoras were faster.' },
+    { day: 9, purpose: 'sell', planned: false, format: 'Story', hook: 'The stalls are open late', caption: 'You are going to stand under our roof anyway. You may as well hold something.' },
+    { day: 10, purpose: 'talk', planned: false, format: 'Story', hook: 'Send me your window', caption: 'I want to see everybody’s rain. For no reason.' },
+    { day: 11, purpose: 'talk', planned: false, format: 'Carousel', hook: 'Your windows', caption: 'I have looked at all 380. Somebody in Kothrud has a parrot and has not mentioned it.' },
+    { day: 13, purpose: 'useful', planned: true, format: 'Reel', hook: 'Ginger: crush it, don’t slice it', caption: 'Slicing is polite. This is not the time.' },
+    { day: 14, purpose: 'talk', planned: true, format: 'Story', hook: 'Sunday chai: who makes it?', caption: 'Not who should. Who does.' },
+    { day: 15, purpose: 'funny', planned: true, format: 'Post', hook: 'Monday, from the pantry', caption: 'Four people came in to “just rinse a cup”. Nobody rinsed a cup.' },
+    { day: 16, purpose: 'sell', planned: true, format: 'Carousel', hook: 'Everyone in this packet knows each other', caption: 'Ginger and clove used to be close.' },
+    { day: 16, purpose: 'useful', planned: false, format: 'Comment', hook: 'Is there caffeine in it?', caption: 'Yes. About half as much as coffee. Three of you asked, so now everyone knows.' },
+    { day: 18, purpose: 'funny', planned: true, format: 'Reel', hook: 'Flat 302, part five', caption: 'New neighbour. Brought their own cup. We are all being very normal about it.' },
+    { day: 19, purpose: 'useful', planned: true, format: 'Post', hook: 'How long it keeps', caption: 'Six months, closed. In this weather, close it. Close it now.' },
+    { day: 19, purpose: 'talk', planned: false, format: 'Story', hook: 'Someone left the lid off', caption: 'You sent the photos yourselves. I did not ask. I am glad.' },
+    { day: 20, purpose: 'sell', planned: true, format: 'Reel', hook: 'Six in the morning at the stall', caption: 'He puts the milk in at the right time. Every time. I watch.' },
+    { day: 22, purpose: 'funny', planned: true, format: 'Post', hook: 'Let’s catch up over chai', caption: 'They have been saying it since 2022.' },
+    { day: 23, purpose: 'useful', planned: true, format: 'Carousel', hook: 'Four kinds of chai, four kinds of news', caption: 'Cutting for quick news. A full glass if it is about a cousin.' },
+    { day: 24, purpose: 'funny', planned: false, format: 'Comment', hook: 'We found Flat 302', caption: 'A real one. With a real treadmill. They have given permission. They are proud.' },
+    { day: 24, purpose: 'talk', planned: false, format: 'Story', hook: 'Ask Flat 302 anything', caption: 'They said one hour. It has been three.' },
+    { day: 25, purpose: 'sell', planned: true, format: 'Post', hook: 'Free cup with a wet umbrella', caption: 'Today only. I want to hear where you were.' },
+    { day: 26, purpose: 'funny', planned: true, format: 'Reel', hook: 'The quick call', caption: 'Both directors. Cameras on. I have never boiled so quietly.' },
+    { day: 27, purpose: 'talk', planned: false, format: 'Story', hook: 'What did the umbrella people say?', caption: 'So. Much.' },
+    { day: 29, purpose: 'funny', planned: true, format: 'Post', hook: 'Only the plant knows', caption: 'It has been in every meeting since March.' },
+    { day: 30, purpose: 'useful', planned: false, format: 'Post', hook: 'You asked: less sugar?', caption: 'Put in half and wait a week. Tell nobody. Nobody will notice but me.' },
+    { day: 30, purpose: 'sell', planned: false, format: 'Story', hook: 'The big packet is nearly gone', caption: "It was just for them. All nine boxes. I'm saying nothing." },
+  ] as WallPiece[],
+  gaps: [
+    { day: 7, why: 'Sunday. Let people miss us.' },
+    { day: 12, why: 'Bad news in the city that morning. The post planned for today moved to the 19th.' },
+    { day: 17, why: 'Kept free in case something happened. Nothing happened. Lovely.' },
+    { day: 21, why: 'Sunday, and no reason to talk.' },
+    { day: 28, why: 'No post. We spent the day answering 214 comments instead.' },
+  ],
+};
+
+/* 7. ABOUT ------------------------------------------------------------ */
+export const about = {
+  sample: true,
+  /** What the characters say about their manager. "They" is used for Alex. Change it if you need to. */
+  gossip: {
+    kettle: 'So Alex reads every comment out loud before replying. In the voices. On the train. Guess how many seats that gets you.',
+    bank: "Alex once explained a joke to Compliance for forty minutes. It was approved as 'not unfunny'. I was very moved.",
+    sneaker: "alex has a running app, last run 2023, i check every morning, i'm not angry",
+    suitcase: 'Alex packs three chargers and no socks. I have said nothing. I am saying it now.',
+    palette: 'Alex has four thousand photographs of me and one of themself, blurred. I respect the priorities.',
+    peg: "Alex's cream shirt was white. It was chai. We told them.",
+  } as Record<VoiceId, string>,
+  /** Shown in the empty frame until /public/portrait.jpg exists. */
+  noPortrait: 'Alex was asked for a photo. Alex asked if a kettle would do.',
+  bio: [
+    "I'm Alex. I look after what brands say online and, more importantly, what they say back.",
+    'I started by answering comments for a bakery, where I learnt that someone who is furious about a cake is usually furious about something that happened before the cake. I still work that way. Before I write a word for a brand I read a few hundred of its comments, and I ring the person who answers its phone, because they always know.',
+    "Then I work out how it would talk if it were sitting next to you, plan a month of that, make it, and stay around after it goes out. I also spend a surprising amount of time deciding not to post. It's the part people thank me for later.",
+  ],
+  career: [
+    { when: '2025 to now', what: 'Independent social media manager', where: 'Six brands, one kettle' },
+    { when: '2022 to 2025', what: 'Senior social media executive', where: 'Tuesday & Co, an agency in Mumbai' },
+    { when: '2020 to 2022', what: 'Social media executive', where: 'Tuesday & Co' },
+    { when: '2018 to 2020', what: 'Community assistant', where: 'Three Ovens Bakery. Mostly apologising for cakes' },
+  ],
+  services: [
+    { name: 'Finding the voice', what: 'A two-week job. You get a voice sheet your whole team can use without me.' },
+    { name: 'A month of content', what: 'Planned, written and made, with gaps left for whatever happens.' },
+    { name: 'Talking to people', what: 'Comments and messages, answered every day by a person.' },
+    { name: 'Launches', what: 'Before, during and the quiet week after, which is when it counts.' },
+    { name: 'Bad days', what: 'A plan for complaints and terrible news, written while everyone is calm.' },
+    { name: 'Honest reports', what: 'One page a month. What worked, what didn’t, what we’ll change.' },
+  ],
+  tools: ['Figma', 'CapCut', 'Premiere Pro', 'Meta Business Suite', 'YouTube Studio', 'LinkedIn Page analytics', 'Notion', 'Google Sheets', 'A paper notebook'],
+  languages: ['English', 'हिन्दी', 'मराठी', 'Enough Gujarati to follow an argument'],
+};
+
+/* 8. CONTACT ---------------------------------------------------------- */
+export const contact = {
+  before: 'This one has nothing to say yet.',
+  kinds: [
+    { id: 'cafe', label: 'A café' },
+    { id: 'app', label: 'An app' },
+    { id: 'label', label: 'A clothing label' },
+    { id: 'person', label: 'A person' },
+    { id: 'other', label: 'Something else' },
+  ],
+  tones: [
+    { id: 'warm', label: 'Warm' },
+    { id: 'cheeky', label: 'Cheeky' },
+    { id: 'calm', label: 'Calm' },
+    { id: 'blunt', label: 'Blunt' },
+  ],
+  /** kind then tone. The first thing the new voice ever says. */
+  firstWords: {
+    cafe: {
+      warm: "You look like you've had a morning. Sit. The good table's free.",
+      cheeky: 'We spelt your name wrong on purpose. Now you have to talk to us.',
+      calm: 'The coffee is hot. The chair is yours.',
+      blunt: "The croissant is from yesterday. It's half price. It's still good.",
+    },
+    app: {
+      warm: "Take your time. I'll remember where you stopped.",
+      cheeky: "I'd send you a notification, but we both know what you do with those.",
+      calm: 'Nothing needs you right now. I checked.',
+      blunt: 'You need two of our features. Here they are. Ignore the rest.',
+    },
+    label: {
+      warm: "Wear it until it's yours. It takes about a week.",
+      cheeky: "It has pockets. We'll give you a minute.",
+      calm: 'One good shirt. Then another, next year.',
+      blunt: "It's linen. It will crease. That's the deal.",
+    },
+    person: {
+      warm: "I answer my own messages. Slowly, but it's really me.",
+      cheeky: "My bio took longer than my career. Let's just talk.",
+      calm: "I'd rather say one useful thing a week.",
+      blunt: 'I know three things very well. Ask me about those.',
+    },
+    other: {
+      warm: "I don't know what I am yet. But I'm very glad you came.",
+      cheeky: "They put me under 'something else'. Good. Nobody's watching us here.",
+      calm: 'No category. No hurry.',
+      blunt: "I'm not on your list. That's a problem with the list.",
+    },
+  } as Record<string, Record<string, string>>,
+  after: 'Want it to keep talking?',
+};
+
+/* 9. TESTIMONIALS -----------------------------------------------------
+   Leave this empty until a real person has written one AND agreed to be named.
+   Only entries with permission: true are shown. */
+export const testimonials: Testimonial[] = [];
