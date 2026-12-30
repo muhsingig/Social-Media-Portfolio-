@@ -12,8 +12,12 @@ const { brand: b, headline = true } = Astro.props;
   {headline && <div class="result"><dt>Result</dt><dd>{b.confidential ? (b.results[0]?.range ?? b.headline) : b.headline}</dd></div>}
 </dl>
 <style>
-  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem 1.75rem; font-size: 1rem; line-height: 1.4; }
-  .facts > div:first-child { grid-column: span 2; }
+  .facts { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1rem 1.5rem; font-size: 1rem; line-height: 1.4; }
+  .facts > div:first-child { grid-column: 1 / -1; }
+  @media (min-width: 900px) {
+    .facts { grid-template-columns: 1.7fr 1.15fr .75fr 1.35fr; }
+    .facts > div:first-child { grid-column: auto; }
+  }
   dt { font-weight: 800; }
   .result { grid-column: 1 / -1; order: -1; }
   .result dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
