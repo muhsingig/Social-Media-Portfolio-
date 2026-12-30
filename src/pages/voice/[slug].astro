@@ -1,0 +1,300 @@
+---
+import Page from '../../layouts/Page.astro';
+import Bar from '../../components/Bar.astro';
+import Foot from '../../components/Foot.astro';
+import Face from '../../components/Face.astro';
+import Facts from '../../components/Facts.astro';
+import Say from '../../components/Say.astro';
+import Work from '../../components/Work.astro';
+import { brands, person } from '../../content/site.ts';
+import type { Brand } from '../../content/types.ts';
+
+export function getStaticPaths() {
+  return brands.map((b, i) => ({ params: { slug: b.slug }, props: { b, next: brands[(i + 1) % brands.length]! } }));
+}
+interface Props { b: Brand; next: Brand }
+const { b, next } = Astro.props;
+const label = b.confidential ? 'A brand I can’t name' : b.name;
+const dark = b.ink === '#FFFFFF';
+const parts = ['Strategy', 'Writing', 'Design', 'Art direction', 'Shooting', 'Editing', 'Community', 'Reporting'];
+---
+<Page title={`${label}: ${b.headline}`} description={`${label}, ${b.year}. ${b.role}. ${b.headline}.`} image={`/og/${b.slug}.png`} imageAlt={`${label}. ${b.headline}.`} theme={b.colour}>
+  <div class:list={['case', b.slug]} data-voice={b.character} data-block style={`--block:${b.colour};--on:${b.ink}`}>
+    <Bar />
+    <main id="main">
+      <header class:list={['top', { 'on-dark': dark }]}>
+        <div class="wrap">
+          <h1><span class="who">{label}</span> <span class="what">{b.headline}</span></h1>
+          <Facts brand={b} headline={false} />
+        </div>
+        {b.character && <div class="standing"><Face id={b.character} expression="smug" /></div>}
+      </header>
+
+      <section class="before wrap" data-aside={b.asides.before}>
+        <h2>Before</h2>
+        <p class="lead">{b.before.problem}</p>
+        <ul>{b.before.numbers.map((n) => <li>{n}</li>)}</ul>
+      </section>
+
+      <section class="people wrap" data-aside={b.asides.people}>
+        <h2>The people</h2>
+        <p class="lead">{b.people.who}</p>
+        <div><h3>What they already cared about</h3><p>{b.people.cared}</p></div>
+      </section>
+
+      <section class:list={['sheet', { 'on-dark': dark }]} data-aside={b.asides.sheet}>
+        <div class="wrap">
+          <h2>The voice sheet</h2>
+          <div class="rules">
+            <div><h3>It always</h3><ul>{b.sheet.always.map((r) => <li>{r}</li>)}</ul></div>
+            <div><h3>It never</h3><ul>{b.sheet.never.map((r) => <li>{r}</li>)}</ul></div>
+          </div>
+          <div class="rewrite">
+            <div class="bad"><h3>The old way</h3><p><s>{b.sheet.bad}</s></p></div>
+            <div class="good"><h3>The same post, now</h3>{b.character ? <Say voice={b.character} text={b.sheet.good} /> : <p class="say">{b.sheet.good}</p>}</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content wrap">
+        <h2>The content</h2>
+        <div class="posts">
+          {b.posts.map((p, i) => (
+            <figure class={`p${i + 1}`}>
+              <Work brand={b} post={p} eager={i === 0} />
+              <figcaption>
+                <h3>{p.title}</h3>
+                <p class="cap">{p.caption}</p>
+                <p><b>{p.format}.</b> {p.why}</p>
+                {p.embed && <p><a href={p.embed} rel="noopener" data-embed-link>See it where it was posted</a></p>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section class="talk wrap">
+        <h2>The conversation</h2>
+        <div class="threads">
+          {b.threads.map((t) => (
+            <div class="thread">
+              <ol>{t.turns.map((x) => (
+                <li class={x.who}>
+                  <span class="sr">{x.who === 'them' ? 'A customer: ' : `${label}: `}</span>
+                  {x.who === 'brand' && b.character ? <Say voice={b.character} text={x.text} as="div" /> : <p>{x.text}</p>}
+                </li>
+              ))}</ol>
+              <p class="note">{t.note}</p>
+            </div>
+          ))}
+        </div>
+        <p class="hidden-names">Names and photos are always left out.{b.sample && ' These threads are samples, written for this site.'}</p>
+      </section>
+
+      <section class="flop" data-aside={b.asides.flop} data-face="flop">
+        <div class="wrap">
+          <h2>The flop</h2>
+          <p class="flop-title">{b.flop.title}</p>
+          <p class="flop-number">{b.flop.number}</p>
+          <div class="flop-text">
+            <p class="lead">{b.flop.what}</p>
+            <div><h3>What it taught us</h3><p>{b.flop.lesson}</p></div>
+            <div><h3>What we did next</h3><p>{b.flop.next}</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="result wrap" data-aside={b.asides.result}>
+        <h2>The result {b.sample && <span class="sample">Sample</span>}</h2>
+        <ul>
+          {b.results.map((r) => (
+            <li>
+              <h3>{r.what}</h3>
+              {b.confidential ? <p class="move"><strong>{r.range ?? 'Range agreed with the client'}</strong></p> : (
+                <p class="move"><span><span class="sr">Before: </span>{r.before}</span><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M0 12h38V1l22 14-22 14V19H0z" fill="currentColor" /></svg><strong><span class="sr">After: </span>{r.after}</strong></p>
+              )}
+              <p class="how"><b>{r.platform}, {r.traffic}.</b> {r.period}. {r.formula}.</p>
+            </li>
+          ))}
+        </ul>
+        {b.leftOut && <p class="left-out"><b>What we don’t know.</b> {b.leftOut}</p>}
+      </section>
+
+      <section class="part wrap">
+        <h2>My part</h2>
+        <ul>{parts.map((p) => <li class:list={[{ no: !b.part.mine.includes(p) }]}>{p}<span class="sr">{b.part.mine.includes(p) ? ': me' : ': not me'}</span></li>)}</ul>
+        <p class="lead">{b.part.others}</p>
+      </section>
+
+      <nav class="on" aria-label="More work" data-voice={next.character} style={`--block:${next.colour};--on:${next.ink}`}>
+        <a href={`/voice/${next.slug}`}>
+          {next.character && <Face id={next.character} />}
+          <span>Next: {next.name}</span>
+        </a>
+        <a class="hello" href={`mailto:${person.email}`}>Or talk to {person.name.split(' ')[0]}: {person.email}</a>
+      </nav>
+    </main>
+    <Foot />
+    {b.character && (
+      <div class="corner" aria-hidden="true" data-corner>
+        <p class="say strip" data-voice={b.character}></p>
+        <div class="box"><Face id={b.character} /></div>
+      </div>
+    )}
+  </div>
+</Page>
+
+<style>
+  .top { position: relative; background: var(--block); color: var(--on); overflow: hidden; padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 3vw, 2.5rem); display: grid; min-height: min(86svh, 52rem); align-content: stretch; isolation: isolate; }
+  .top .wrap { display: grid; align-content: space-between; gap: 2.5rem; width: 100%; }
+  h1 { font-weight: 400; }
+  .who { display: block; font: var(--slant, normal) var(--weight, 400) var(--lead)/1.2 var(--font); letter-spacing: -.01em; margin-bottom: .8rem; }
+  .what { display: block; font-size: clamp(2.2rem, 1rem + 5vw, 6rem); max-width: 15em; }
+  .standing { width: min(70vw, 34svh); justify-self: end; margin: 1rem -4% -1rem 0; z-index: -1; }
+  .top :global(.facts) { max-width: 68rem; }
+
+  section { padding-block: calc(var(--gap) * .5); }
+  .lead { font-size: var(--lead); line-height: 1.38; max-width: 34em; }
+  h2 { margin-bottom: clamp(1.25rem, 2.5vw, 2.5rem); }
+
+  .before { display: grid; gap: 1.5rem; padding-top: var(--gap); }
+  .before ul { display: grid; gap: .4rem; font: 800 var(--h3)/1.2 var(--read); letter-spacing: -.02em; }
+  .people { display: grid; gap: 1.5rem; }
+  .people h3 { margin-bottom: .6rem; }
+  .people div p { max-width: 38em; }
+
+  .sheet { background: var(--block); color: var(--on); margin-block: calc(var(--gap) * .5); padding-block: calc(var(--gap) * .6); }
+  .rules { display: grid; gap: 2.5rem; }
+  .rules li { font-size: var(--lead); line-height: 1.3; padding-block: .45rem; max-width: 24em; }
+  .rewrite { display: grid; gap: 2.5rem; margin-top: calc(var(--gap) * .5); }
+  .rewrite .bad p { max-width: 32em; }
+  .rewrite s { text-decoration-thickness: 2px; }
+  .good .say { font-size: clamp(1.7rem, 1rem + 2.9vw, 3.9rem); margin-top: .7rem; }
+
+  .posts { display: grid; gap: clamp(3rem, 6vw, 6rem) clamp(1.5rem, 4vw, 4rem); }
+  figure { margin: 0; }
+  figcaption { padding-top: 1.2rem; max-width: 34em; display: grid; gap: .55rem; }
+  .cap { font-size: var(--lead); line-height: 1.35; }
+
+  .threads { display: grid; gap: clamp(3rem, 6vw, 5rem); }
+  .thread ol { display: grid; gap: 1.1rem; }
+  .them p { font-size: var(--lead); line-height: 1.35; max-width: 26em; }
+  .brand { justify-self: end; max-width: min(92%, 36rem); text-align: left; }
+  .brand .say { background: var(--block); color: var(--on); padding: .7em .9em .75em; font-size: clamp(1.15rem, 1rem + .8vw, 1.6rem); clip-path: polygon(0 5%, 98.5% 0, 100% 96%, 1.5% 100%); }
+  .brand .say :global(.w) { font-size: 1em; }
+  .note { margin-top: 1.1rem; }
+  .hidden-names { margin-top: 2.5rem; max-width: 40em; }
+
+  .flop { background: var(--ink); color: var(--white); margin-block: calc(var(--gap) * .5); padding-block: calc(var(--gap) * .7); overflow: hidden; }
+  .flop-title { font: var(--slant, normal) var(--weight, 400) clamp(2rem, 1rem + 4vw, 5rem)/1.08 var(--font); color: var(--block); max-width: 16em; }
+  .lake-fix, .late-checkout .flop-title, .jaldi .flop-title { color: var(--white); }
+  .flop-number { font: 800 var(--h3)/1.2 var(--read); margin: 1rem 0 2.5rem; letter-spacing: -.02em; }
+  .flop-text { display: grid; gap: 2rem; }
+  .flop-text h3 { margin-bottom: .6rem; }
+  .flop-text div p { max-width: 32em; }
+
+  .result ul { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+  .move { display: flex; flex-wrap: wrap; align-items: center; gap: .1em .35em; font: 400 clamp(2.1rem, 1rem + 5vw, 6rem)/1.05 var(--head); letter-spacing: -.02em; margin: .5rem 0 .9rem; }
+  .move svg { width: .8em; flex: none; }
+  .move strong { font-weight: 400; background: var(--block); color: var(--on); padding: 0 .16em .04em; }
+  .how { max-width: 46em; }
+  .left-out { margin-top: 3rem; max-width: 46em; font-size: var(--lead); line-height: 1.4; }
+
+  .part ul { display: flex; flex-wrap: wrap; gap: .1em .55em; font: 400 clamp(1.7rem, 1rem + 2.8vw, 3.6rem)/1.2 var(--head); letter-spacing: -.02em; margin-bottom: 1.6rem; }
+  .part .no { text-decoration: line-through; text-decoration-thickness: .1em; }
+
+  .on { background: var(--block); color: var(--on); margin-top: var(--gap); }
+  .on a { display: flex; align-items: center; gap: 1.5rem; padding: 1.5rem var(--edge); font: 400 var(--h2)/1.05 var(--head); text-decoration: none; letter-spacing: -.02em; }
+  .on a:hover span { text-decoration: underline; }
+  .on .face { width: clamp(6rem, 15vw, 13rem); flex: none; }
+  .on .hello { background: var(--white); color: var(--ink); font: 700 var(--lead)/1.3 var(--read); text-decoration: underline; overflow-wrap: anywhere; }
+
+  .corner { position: fixed; z-index: 20; right: 0; bottom: 0; display: flex; align-items: end; pointer-events: none; opacity: 0; transform: translateY(100%); transition: transform .25s cubic-bezier(.2, 1.2, .4, 1), opacity .1s; }
+  .corner.here { opacity: 1; transform: none; }
+  .corner .box { width: clamp(4.75rem, 9vw, 8rem); aspect-ratio: 1; background: var(--block); padding: 5%; display: grid; place-items: center; clip-path: polygon(6% 4%, 100% 0, 100% 100%, 0 100%); }
+  .corner .strip { max-width: min(62vw, 22rem); font-size: clamp(1.05rem, .95rem + .5vw, 1.4rem); margin: 0 .3rem .8rem 0; text-align: right; visibility: hidden; }
+  .corner .strip.on { visibility: visible; background: none; }
+  .corner .strip :global(.w) { background: var(--ink); color: var(--white); padding: .1em .28em; margin: 0 -.16em -.05em 0; }
+
+  @media (min-width: 860px) {
+    .top .standing { position: absolute; right: var(--edge); bottom: -7%; width: min(38vw, 62svh); margin: 0; }
+    .top :global(.facts) { max-width: 62%; }
+    .before, .people { grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; }
+    .before h2 { grid-column: 1 / 5; }
+    .before .lead { grid-column: 5 / 13; }
+    .before ul { grid-column: 5 / 13; }
+    .people h2 { grid-column: 1 / -1; margin-bottom: 0; }
+    .people .lead { grid-column: 1 / 7; }
+    .people > div { grid-column: 7 / 13; }
+    .rules { grid-template-columns: 1fr 1fr; }
+    .rewrite { grid-template-columns: 5fr 8fr; }
+    .posts { grid-template-columns: repeat(12, 1fr); }
+    .p1 { grid-column: 1 / 8; } .p2 { grid-column: 8 / 13; margin-top: 18%; }
+    .p3 { grid-column: 1 / 6; } .p4 { grid-column: 6 / 13; margin-top: 10%; }
+    .p1:has(.tall), .p4:has(.tall) { }
+    figure:has(.tall) { }
+    .threads { grid-template-columns: 1fr 1fr; align-items: start; }
+    .flop-text { grid-template-columns: 6fr 3.5fr 3.5fr; column-gap: 3rem; }
+    .result ul { grid-template-columns: 1fr 1fr; column-gap: 4rem; }
+    .move { font-size: clamp(2.4rem, 5vw, 5.25rem); }
+  }
+</style>
+
+<script>
+  import { actorFor, speak } from '../../scripts/cast.ts';
+  import { gsap } from 'gsap';
+  import type { VoiceId } from '../../content/types.ts';
+
+  const top = document.querySelector('.standing svg');
+  actorFor(top);
+  actorFor(document.querySelector('.on svg.face'));
+  const corner = document.querySelector<HTMLElement>('[data-corner]');
+  if (corner) {
+    const actor = actorFor(corner.querySelector('svg'));
+    const strip = corner.querySelector<HTMLElement>('.strip')!;
+    const voice = strip.dataset['voice'] as VoiceId;
+    const header = document.querySelector('.top')!;
+    const end = document.querySelector('nav.on')!;
+    const inTop = new Set<Element>([header]);
+    const vis = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? inTop.add(e.target) : inTop.delete(e.target)));
+      corner.classList.toggle('here', inTop.size === 0);
+    });
+    vis.observe(header); vis.observe(end);
+    let hide: gsap.core.Tween | undefined;
+    const io = new IntersectionObserver((es) => es.forEach(async (e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const s = e.target as HTMLElement;
+      hide?.kill();
+      strip.classList.add('on');
+      const flop = s.dataset['face'] === 'flop';
+      await speak(actor, strip, voice, s.dataset['aside']!, flop ? 'shocked' : 'talking');
+      if (flop) actor?.face('sulking');
+      hide = gsap.delayedCall(2.6, () => { strip.classList.remove('on'); actor?.face('listening'); });
+    }), { rootMargin: '-35% 0px -45% 0px' });
+    document.querySelectorAll('[data-aside]').forEach((s) => io.observe(s));
+  }
+
+  // Videos: muted, one at a time, and only while you can see them.
+  const videos = [...document.querySelectorAll<HTMLVideoElement>('video[data-work]')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seen = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target as HTMLVideoElement;
+    if (e.isIntersecting && !calm) { videos.forEach((o) => o !== v && o.pause()); v.play().catch(() => {}); } else if (!e.isIntersecting) v.pause();
+  }), { threshold: 0.6 });
+  videos.forEach((v) => { seen.observe(v); v.addEventListener('play', () => videos.forEach((o) => o !== v && o.pause())); });
+
+  // Instagram and YouTube load only when asked.
+  document.querySelectorAll<HTMLAnchorElement>('[data-embed-link]').forEach((a) => a.addEventListener('click', (e) => {
+    const u = new URL(a.href);
+    const yt = u.hostname.includes('youtu') ? (u.searchParams.get('v') ?? u.pathname.split('/').filter(Boolean).pop()) : null;
+    const ig = u.hostname.includes('instagram.com') ? u.pathname.match(/\/(p|reel)\/([^/]+)/)?.[2] : null;
+    const src = yt ? `https://www.youtube-nocookie.com/embed/${yt}?mute=1&cc_load_policy=1` : ig ? `https://www.instagram.com/p/${ig}/embed` : null;
+    if (!src) return;
+    e.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = src; f.title = a.closest('figure')?.querySelector('h3')?.textContent ?? 'Post'; f.allow = 'fullscreen; picture-in-picture'; f.style.border = '0';
+    a.closest('figure')!.querySelector('.work')!.replaceChildren(f);
+  }));
+</script>

@@ -1,0 +1,21 @@
+---
+import Links from './Links.astro';
+import { person, brands } from '../content/site.ts';
+const anySample = brands.some((b) => b.sample);
+---
+<footer class="on-dark">
+  <div class="wrap">
+    <p class="big">{person.name}</p>
+    <p>{person.title}, {person.city}. {person.lookingFor}.</p>
+    <Links />
+    <p class="more"><a href="/quick">The quick version, on one page</a></p>
+    {anySample && <p class="note">The brands, posts, comments and numbers marked “Sample” are invented, to show how the work is done. They will be replaced with real work.</p>}
+  </div>
+</footer>
+<style>
+  footer { background: var(--ink); color: var(--white); padding-block: clamp(3rem, 6vw, 5rem) clamp(5.5rem, 8vw, 6rem); }
+  .wrap { display: grid; gap: .6rem; }
+  .big { font: 400 clamp(3rem, 13.4vw, 14rem)/.95 var(--head); letter-spacing: -.03em; margin-bottom: 1rem; white-space: nowrap; }
+  .more a { display: inline-block; padding: .6rem 0; font-weight: 700; }
+  .note { max-width: 42em; font-size: 1rem; }
+</style>

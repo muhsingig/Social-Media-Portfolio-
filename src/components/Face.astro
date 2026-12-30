@@ -1,0 +1,11 @@
+---
+/** Draws one character. Artwork is added on the server, so the browser never downloads it as script. */
+import { art } from '../cast/art/index.ts';
+interface Props { id: keyof typeof art; class?: string; expression?: string; mouth?: string }
+const { id, class: cls = '', expression = 'listening', mouth = 'shut' } = Astro.props;
+const { viewBox, svg } = art[id];
+// Clip paths need a different id each time the same face appears on a page.
+const uid = `${id}${Math.random().toString(36).slice(2, 7)}`;
+const markup = svg.replaceAll('%%', uid).replaceAll(`data-mouth="${mouth}"`, `data-mouth="${mouth}" style="display:inline"`);
+---
+<svg class:list={['face', cls]} data-face={id} data-expression={expression} viewBox={viewBox} aria-hidden="true" focusable="false" set:html={markup} />

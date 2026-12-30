@@ -1,0 +1,118 @@
+---
+import Face from './Face.astro';
+import Say from './Say.astro';
+import Facts from './Facts.astro';
+import { brands } from '../content/site.ts';
+---
+<section id="voices" aria-labelledby="voices-title">
+  <h2 id="voices-title" class="title wrap">Six brands. One person did all the talking.</h2>
+  {brands.map((b) => (
+    <article class:list={['voice', b.character ?? 'plain', { 'on-dark': b.ink === '#FFFFFF' }]} data-voice={b.character} style={b.character ? undefined : `--block:${b.colour};--on:${b.ink}`} aria-labelledby={`v-${b.slug}`}>
+      {b.character === 'peg' && <span class="rope" aria-hidden="true"></span>}
+      {b.character && <div class="puppet"><Face id={b.character} /></div>}
+      <div class="words">
+        <h3 id={`v-${b.slug}`} class="brand">{b.confidential ? 'A brand I can’t name' : b.name}</h3>
+        {b.character ? <Say voice={b.character} text={b.hello} class="hello" /> : <p class="hello">{b.hello}</p>}
+        {b.character ? <Say voice={b.character} text={b.usedTo} class="used" /> : <p class="used">{b.usedTo}</p>}
+      </div>
+      <div class="plainly">
+        <Facts brand={b} />
+        <a class="button" href={`/voice/${b.slug}`}>See the work<span class="sr"> for {b.name}</span></a>
+      </div>
+    </article>
+  ))}
+</section>
+
+<style>
+  .title { padding-block: clamp(3.5rem, 7vw, 7rem) clamp(2rem, 4vw, 4rem); max-width: 22ch; margin-inline: 0; }
+  .voice { position: relative; background: var(--block); color: var(--on); min-height: 100svh; padding: clamp(1.5rem, 4vw, 3.5rem) var(--edge); display: grid; grid-template-columns: 1fr; align-content: space-between; gap: 1.5rem; overflow: hidden; isolation: isolate; }
+  .brand { font: 700 var(--lead)/1.2 var(--read); letter-spacing: -.01em; }
+  .hello { font-size: clamp(2.3rem, 1rem + 5.6vw, 6.4rem); margin-top: .8rem; }
+  .used { font-size: clamp(1.3rem, 1rem + 1.35vw, 2.2rem); margin-top: 1.1rem; max-width: 26em; }
+  .plainly { display: grid; gap: 1.2rem; justify-items: start; }
+  .plainly :global(.facts) { width: 100%; }
+  .on-dark .button { background: var(--white); color: var(--ink); }
+  .puppet { width: min(78vw, 46svh); justify-self: center; z-index: -1; }
+  .words { min-width: 0; }
+
+  /* Phones: each one still stands somewhere different. */
+  .kettle .puppet { justify-self: start; margin-left: -8%; order: 2; }
+  .sneaker .puppet { justify-self: end; margin-right: -10%; rotate: 10deg; order: 2; }
+  .suitcase .puppet { order: 3; margin-bottom: -1.5rem; }
+  .suitcase .plainly { order: 2; }
+  .bank .puppet { order: -1; }
+  .palette .puppet { order: -1; width: min(86vw, 50svh); margin-top: -4%; }
+  .palette .plainly { order: 3; }
+  .kettle .plainly, .sneaker .plainly { order: 3; }
+  .peg .puppet { width: min(56vw, 34svh); justify-self: end; margin-top: -1rem; }
+  .rope { position: absolute; }
+  .rope { display: none; }
+
+  @media (min-width: 900px) {
+    .voice { grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; }
+    .words { grid-column: 1 / 8; grid-row: 1; }
+    .puppet { width: auto; }
+
+    /* The kettle leans in from the left and talks past you. */
+    .kettle .puppet { grid-area: 1 / 1 / 3 / 7; align-self: end; margin: 0 0 -6% -10%; }
+    .kettle .words { grid-area: 1 / 7 / 2 / 13; }
+    .kettle .plainly { grid-area: 2 / 7 / 3 / 13; }
+
+    /* The bank stands in the exact middle, because of course it does. */
+    .bank .words { grid-area: 1 / 1 / 2 / 13; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; }
+    .bank .brand { grid-column: 1 / -1; text-align: center; }
+    .bank .hello { grid-column: 1 / 5; font-size: clamp(2rem, 3.6vw, 4rem); }
+    .bank .used { grid-column: 9 / 13; font-size: clamp(1.2rem, 1.75vw, 1.9rem); align-self: start; margin-top: 1.4rem; }
+    .bank .puppet { grid-area: 1 / 4 / 3 / 10; align-self: end; justify-self: center; width: min(100%, 78svh); margin-bottom: 6.5rem; }
+    .bank .plainly { grid-area: 2 / 1 / 3 / 13; grid-template-columns: 1fr auto; align-items: end; }
+    .bank .plainly :global(.facts) { grid-template-columns: 2fr 1.4fr .8fr 1.6fr; }
+    .bank .plainly :global(.facts .result) { grid-column: 1 / 2; order: -1; max-width: 17ch; grid-row: 1; margin-bottom: 1.5rem; }
+    .bank .plainly :global(.facts > div:nth-child(1)) { grid-column: 1; }
+
+    /* The sneaker is already leaving, on a slope. */
+    .sneaker .puppet { grid-area: 1 / 8 / 3 / 13; margin: -4% -16% -10% -8%; align-self: center; rotate: 14deg; }
+    .sneaker .words { grid-area: 1 / 1 / 2 / 9; }
+    .sneaker .hello { transform: rotate(-4deg); transform-origin: 0 100%; font-size: clamp(4rem, 9.4vw, 11rem); margin-top: 2.2rem; }
+    .sneaker .used { margin-top: 1.5rem; max-width: 24em; }
+    .sneaker .plainly { grid-area: 2 / 1 / 3 / 8; }
+
+    /* The suitcase has sat down at the bottom and left most of the wall empty. */
+    .suitcase .words { grid-area: 1 / 1 / 2 / 9; }
+    .suitcase .hello { font-size: clamp(2.2rem, 4.3vw, 5rem); max-width: 17em; }
+    .suitcase .puppet { grid-area: 1 / 7 / 3 / 13; align-self: end; margin: 0 -3% -9% 0; rotate: 4deg; }
+    .suitcase .plainly { grid-area: 2 / 1 / 3 / 7; }
+
+    /* The palette takes the whole height. Everything else is lucky to be here. */
+    .palette .puppet { grid-area: 1 / 5 / 3 / 13; align-self: center; width: min(112%, 118svh); margin: -5% -8% -7% 0; justify-self: end; }
+    .palette .words { grid-area: 1 / 1 / 2 / 7; }
+    .palette .hello { font-size: clamp(2.6rem, 5.2vw, 6rem); }
+    .palette .used { max-width: 20em; }
+    .palette .plainly { grid-area: 2 / 1 / 3 / 6; }
+
+    /* The peg is small. The words are not. */
+    .peg .words { grid-area: 1 / 1 / 2 / 13; }
+    .peg .hello { font-size: clamp(3rem, 7.6vw, 9rem); max-width: 80%; }
+    .peg .puppet { grid-area: 1 / 9 / 3 / 13; align-self: start; margin: 0 -8% 0 0; width: 100%; }
+    .peg .used { max-width: 24em; }
+    .peg .plainly { grid-area: 2 / 1 / 3 / 9; }
+  }
+</style>
+
+<script>
+  import { actorFor, onArrive, perform } from '../scripts/cast.ts';
+  import { still } from '../scripts/actor.ts';
+  document.querySelectorAll<HTMLElement>('.voice[data-voice]').forEach((v) => {
+    const actor = actorFor(v.querySelector('svg.face'));
+    const hello = v.querySelector<HTMLElement>('.hello')!;
+    const used = v.querySelector<HTMLElement>('.used')!;
+    if (!still()) { hello.classList.add('waiting'); used.classList.add('waiting'); }
+    const text = (el: HTMLElement) => el.querySelector('.sr')!.textContent!;
+    onArrive(hello, async () => {
+      await perform(actor, hello, text(hello));
+      actor?.face('sulking');
+      await perform(actor, used, text(used), 'sulking');
+      actor?.face('smug');
+    }, 0.3);
+    // Tap the character and it says its line again.
+  });
+</script>

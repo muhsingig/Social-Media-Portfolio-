@@ -1,0 +1,43 @@
+---
+import { person } from '../content/site.ts';
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+const base = home ? '' : '/';
+---
+<header class:list={['bar', { late: home }]} data-bar>
+  <a class="me" href={home ? '#top' : '/'}>{person.name}</a>
+  <nav aria-label="Main">
+    <a class="wide" href={`${base}#voices`}>Work</a>
+    <a class="wide" href={`${base}#six-ways`}>Six ways</a>
+    <a class="wide" href={`${base}#reply-room`}>Reply room</a>
+    <a class="wide" href={`${base}#about`}>About</a>
+    <a href="/quick">Quick version</a>
+    <a class="go" href={`${base}#contact`}>Contact</a>
+  </nav>
+  {home && <button type="button" class="sound" data-sound aria-pressed="false">Sound: <span data-state>off</span></button>}
+</header>
+<style>
+  .bar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: .4rem 1.4rem; padding: 0 var(--edge); min-height: 3.5rem; background: var(--white); color: var(--ink); font-size: 1rem; }
+  .bar.late { position: fixed; inset: 0 0 auto; transform: translateY(-101%); visibility: hidden; transition: transform .2s ease-out, visibility 0s .2s; }
+  .bar.late.show { transform: none; visibility: visible; transition: transform .2s ease-out; }
+  .me { font: 400 1.05rem/1 var(--head); text-decoration: none; margin-right: auto; padding: 1rem 0; white-space: nowrap; }
+  nav { display: flex; gap: 1.2rem; align-items: center; }
+  nav a { font-weight: 600; text-decoration: none; padding: .9rem 0; white-space: nowrap; }
+  nav a:hover { text-decoration: underline; }
+  .sound { background: none; border: 0; padding: .9rem 0; font-weight: 600; white-space: nowrap; }
+  .wide { display: none; }
+  @media (max-width: 420px) { .bar { gap: .9rem; } nav { gap: .9rem; } .sound { display: none; } }
+  @media (min-width: 900px) { .wide { display: inline; } }
+</style>
+<script>
+  import { Actor } from '../scripts/actor.ts';
+  const bar = document.querySelector<HTMLElement>('[data-bar]')!;
+  const top = document.querySelector('.hero');
+  if (top) new IntersectionObserver(([e]) => bar.classList.toggle('show', !e!.isIntersecting), { rootMargin: '-45% 0px 0px 0px' }).observe(top);
+  document.querySelectorAll<HTMLButtonElement>('[data-sound]').forEach((b) => b.addEventListener('click', async () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    document.querySelectorAll('[data-sound]').forEach((o) => { o.setAttribute('aria-pressed', String(on)); o.querySelector('[data-state]')!.textContent = on ? 'on' : 'off'; });
+    const s = await import('../scripts/sound.ts');
+    if (on) { await s.start(); Actor.onBeat = s.beat; s.beat('peg', 'open'); } else { Actor.onBeat = null; void s.stop(); }
+  }));
+</script>

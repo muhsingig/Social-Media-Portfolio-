@@ -1,0 +1,21 @@
+---
+/** The plain facts, always readable, whatever the character is doing. */
+import type { Brand } from '../content/types.ts';
+interface Props { brand: Brand; headline?: boolean }
+const { brand: b, headline = true } = Astro.props;
+---
+<dl class="facts">
+  <div><dt>Brand</dt><dd>{b.confidential ? 'Name kept private' : b.name}{b.sample && <> <span class="sample">Sample</span></>}<br />{b.trade}</dd></div>
+  <div><dt>Platforms</dt><dd>{b.platforms}</dd></div>
+  <div><dt>Year</dt><dd>{b.year}</dd></div>
+  <div><dt>Role</dt><dd>{b.role}</dd></div>
+  {headline && <div class="result"><dt>Result</dt><dd>{b.confidential ? (b.results[0]?.range ?? b.headline) : b.headline}</dd></div>}
+</dl>
+<style>
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem 1.75rem; font-size: 1rem; line-height: 1.4; }
+  .facts > div:first-child { grid-column: span 2; }
+  dt { font-weight: 800; }
+  .result { grid-column: 1 / -1; order: -1; }
+  .result dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .result dd { font: 800 var(--h3)/1.15 var(--read); letter-spacing: -.02em; text-wrap: balance; max-width: 24ch; }
+</style>

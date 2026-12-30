@@ -1,0 +1,28 @@
+:root {
+  --grape: #5B2A86; --tangerine: #FF7A1A; --mint: #BFE8D2; --butter: #FFE27A; --rose: #F7A6B8; --lake: #1F6F8B;
+  --white: #FFFFFF; --ink: #1B1420;
+  /* Ink reads on tangerine 7.0, mint 13.6, butter 14.3, rose 9.4. White reads on grape 9.7, lake 5.6, ink 18.0.
+     White never goes on tangerine, mint, butter or rose. Checked by tests/contrast.test.ts. */
+
+  --head: 'Dela Gothic One', 'Arial Black', sans-serif;
+  --read: 'Schibsted Grotesk Variable', 'Anek Devanagari Variable', system-ui, sans-serif;
+
+  --small: 1rem;
+  --text: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+  --lead: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+  --h3: clamp(1.4rem, 1.15rem + 1.1vw, 2.1rem);
+  --h2: clamp(2.1rem, 1.3rem + 3.6vw, 4.75rem);
+  --huge: clamp(2.6rem, 1rem + 7vw, 8.5rem);
+
+  --edge: clamp(1.125rem, 0.6rem + 2.2vw, 3rem);
+  --gap: clamp(5rem, 3rem + 8vw, 11rem);
+}
+
+/* How each voice looks when it speaks. */
+[data-voice='kettle']   { --font: 'Caprasimo', Georgia, serif; --block: var(--tangerine); --on: var(--ink); --lh: 1.08; }
+[data-voice='bank']     { --font: 'Unbounded Variable', Arial, sans-serif; --weight: 800; --block: var(--mint); --on: var(--ink); --lh: 1.2; --fit: .8; --track: -.035em; }
+[data-voice='sneaker']  { --font: 'Barlow Condensed', 'Arial Narrow', sans-serif; --weight: 800; --slant: italic; --block: var(--grape); --on: var(--white); --lh: 1; --fit: 1.18; }
+[data-voice='suitcase'] { --font: 'Special Elite', 'Courier New', serif; --block: var(--lake); --on: var(--white); --lh: 1.28; --fit: .88; }
+[data-voice='palette']  { --font: 'Bodoni Moda Variable', Didot, serif; --weight: 700; --slant: italic; --block: var(--rose); --on: var(--ink); --lh: 1.12; --fit: 1.06; }
+[data-voice='peg']      { --font: 'Kalam', cursive; --weight: 700; --block: var(--butter); --on: var(--ink); --lh: 1.18; }
+[data-voice='envelope'] { --font: var(--read); --weight: 800; --block: var(--white); --on: var(--ink); --lh: 1.15; }

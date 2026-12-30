@@ -1,0 +1,257 @@
+---
+import Face from './Face.astro';
+import { person, opening, chatter, hush, brands } from '../content/site.ts';
+import { sayHTML } from '../scripts/lettering.ts';
+import type { VoiceId } from '../content/types.ts';
+
+const cast: VoiceId[] = ['kettle', 'bank', 'sneaker', 'suitcase', 'palette', 'peg'];
+const nameOf = (id: VoiceId) => brands.find((b) => b.character === id)?.name ?? id;
+
+/* Each mouth says one piece of the name, so any name works. */
+const parts = person.name.split(' ');
+const letters = parts.flatMap((w, row) => [...w].map((ch) => ({ ch, row })));
+const per = letters.length / cast.length;
+const pieces = letters.map((l, i) => ({ ...l, by: cast[Math.min(cast.length - 1, Math.floor(i / per))]! }));
+const rows = parts.map((_, r) => pieces.filter((p) => p.row === r));
+const longest = Math.max(...parts.map((p) => p.length));
+---
+<section class="hero" id="top" aria-labelledby="who">
+  <div class="crowd" data-crowd>
+    {cast.map((id) => (
+      <button type="button" class="block" data-voice={id} data-id={id} aria-label={`${nameOf(id)}. Ask it to say something`}></button>
+    ))}
+    <div class="faces" aria-hidden="true">
+      {cast.map((id) => <div class="seat" data-id={id}><Face id={id} mouth="open" /></div>)}
+    </div>
+    <div class="noise" aria-hidden="true">
+      {cast.map((id) => (
+        <p class="say strip" data-voice={id} data-id={id} set:html={sayHTML(id, opening[id])} />
+      ))}
+    </div>
+    <div class="name" aria-hidden="true" style={`--n:${longest};--rows:${parts.length}`}>
+      {rows.map((r) => <div class="row">{r.map((p) => <b data-by={p.by}>{p.ch}</b>)}</div>)}
+    </div>
+  </div>
+  <div class="intro">
+    <h1 id="who">{person.name}, <span>{person.title}</span></h1>
+    <p class="pitch">{person.pitch}</p>
+    <p class="links"><a class="button" href="#voices">Meet the voices</a> <a class="plain" href="/quick">The quick version</a></p>
+  </div>
+  <p class="sr" aria-live="polite" data-live></p>
+  <script type="application/json" data-lines set:html={JSON.stringify({ chatter, hush, opening })} />
+</section>
+
+<style>
+  .hero { position: relative; display: flex; flex-direction: column; height: 100svh; min-height: 34rem; max-height: 75rem; background: var(--white); }
+  .crowd { position: relative; flex: 1; min-height: 0; overflow: hidden; isolation: isolate; }
+  .block { position: absolute; inset: 0; border: 0; padding: 0; background: var(--block); }
+  .faces, .noise, .name { position: absolute; inset: 0; pointer-events: none; }
+  .seat { position: absolute; }
+
+  /* Phone: a tall, tight crowd, two by three, none of the cuts straight. */
+  .block[data-id='kettle']   { clip-path: polygon(0 0, 53% 0, 48.6% 34%, 0 31%); }
+  .block[data-id='bank']     { clip-path: polygon(52.8% 0, 100% 0, 100% 37%, 48.4% 33.8%); }
+  .block[data-id='sneaker']  { clip-path: polygon(0 30.8%, 48.8% 33.8%, 54% 67%, 0 69%); }
+  .block[data-id='suitcase'] { clip-path: polygon(48.5% 33.7%, 100% 36.8%, 100% 65%, 53.8% 67.2%); }
+  .block[data-id='palette']  { clip-path: polygon(0 68.8%, 54% 66.8%, 49% 100%, 0 100%); }
+  .block[data-id='peg']      { clip-path: polygon(53.8% 66.9%, 100% 64.8%, 100% 100%, 48.8% 100%); }
+  .crowd { container-type: size; }
+  .seat { width: calc(var(--w) * 1cqmax * .6 + var(--w) * 1cqmin * .4); left: var(--l); top: var(--t); transform: translate(-50%, -50%) rotate(var(--tilt, 0deg)); }
+  .seat[data-id='kettle']   { --w: 40; --l: 24%; --t: 17%; }
+  .seat[data-id='bank']     { --w: 37; --l: 76%; --t: 18%; }
+  .seat[data-id='sneaker']  { --w: 42; --l: 25%; --t: 50%; --tilt: -7deg; }
+  .seat[data-id='suitcase'] { --w: 38; --l: 77%; --t: 51%; --tilt: 3deg; }
+  .seat[data-id='palette']  { --w: 39; --l: 25%; --t: 84%; }
+  .seat[data-id='peg']      { --w: 42; --l: 76%; --t: 83%; }
+
+  .strip { position: absolute; left: var(--x); top: var(--y0); width: var(--wd, 60%); font-size: clamp(1.5rem, 6.2cqmin + 1.2cqmax, 5.6rem); transform: rotate(var(--rot, 0deg)); visibility: hidden; }
+  .strip :global(.w) { background: var(--paper, var(--white)); color: var(--type, var(--ink)); padding: .04em .22em .06em; margin: 0 -.12em -.06em 0; }
+  .strip.on { visibility: visible; }
+  .strip[data-id='kettle']   { --x: 2%; --y0: 19%; --rot: -5deg; --wd: 58%; }
+  .strip[data-id='bank']     { --x: 40%; --y0: 4%; --rot: 3deg; --paper: var(--ink); --type: var(--mint); }
+  .strip[data-id='sneaker']  { --x: 3%; --y0: 56%; --rot: -9deg; --wd: 66%; --paper: var(--butter); --type: var(--grape); }
+  .strip[data-id='suitcase'] { --x: 52%; --y0: 38%; --rot: 2deg; --wd: 46%; }
+  .strip[data-id='palette']  { --x: 5%; --y0: 87%; --rot: 3deg; --wd: 60%; --paper: var(--ink); --type: var(--rose); }
+  .strip[data-id='peg']      { --x: 54%; --y0: 73%; --rot: -4deg; --wd: 46%; }
+  .strip.answer { z-index: 3; font-size: clamp(1.15rem, 4.2cqmin + .8cqmax, 3.1rem); }
+
+  .name { display: grid; align-content: center; justify-items: center; gap: 0; color: var(--ink); }
+  .name .row { display: flex; }
+  .name b { display: block; font: 400 min(calc(108cqw / var(--n)), calc(62cqh / var(--rows)))/.98 var(--head); padding: 0 .02em; color: var(--white); background: var(--ink); margin: -.01em; visibility: hidden; }
+
+  .intro { padding: .8rem var(--edge) max(.9rem, env(safe-area-inset-bottom)); display: grid; gap: .3rem; }
+  .intro h1 { font-size: clamp(1.3rem, 5.6vw, 1.75rem); }
+  .pitch { font-size: 1.0625rem; line-height: 1.35; }
+  .links { display: flex; align-items: center; gap: 1.1rem; margin-top: .35rem; }
+  .links .button { min-height: 2.9rem; padding: .5rem 1rem; }
+  .plain { font-weight: 700; padding: .7rem 0; }
+
+  .block:focus-visible { outline: none; box-shadow: none; }
+  .block:focus-visible::after { content: ''; position: absolute; inset: 0; background: var(--ink); opacity: .28; }
+
+  /* Wide: three across, two down, the seams leaning on each other. */
+  @media (min-aspect-ratio: 1/1) {
+    .block[data-id='kettle']   { clip-path: polygon(0 0, 35% 0, 31.5% 51%, 0 47%); }
+    .block[data-id='bank']     { clip-path: polygon(34.9% 0, 65% 0, 68.6% 52%, 31.4% 51%); }
+    .block[data-id='sneaker']  { clip-path: polygon(64.9% 0, 100% 0, 100% 47%, 68.5% 52%); }
+    .block[data-id='suitcase'] { clip-path: polygon(0 46.9%, 31.6% 50.9%, 36.6% 100%, 0 100%); }
+    .block[data-id='palette']  { clip-path: polygon(31.4% 50.8%, 68.7% 51.8%, 63.5% 100%, 36.5% 100%); }
+    .block[data-id='peg']      { clip-path: polygon(68.5% 51.9%, 100% 46.9%, 100% 100%, 63.4% 100%); }
+    .seat { width: calc(var(--w) * 1cqw * .55 + var(--w) * 1cqh * .75); }
+    .seat[data-id='kettle']   { --w: 35; --l: 16%; --t: 26%; }
+    .seat[data-id='bank']     { --w: 33; --l: 50%; --t: 27%; }
+    .seat[data-id='sneaker']  { --w: 39; --l: 84%; --t: 26%; --tilt: 8deg; }
+    .seat[data-id='suitcase'] { --w: 35; --l: 16.5%; --t: 76%; --tilt: -3deg; }
+    .seat[data-id='palette']  { --w: 35; --l: 50%; --t: 77%; --tilt: 0deg; }
+    .seat[data-id='peg']      { --w: 38; --l: 83%; --t: 75%; }
+    .strip { font-size: clamp(2rem, 3.1cqw + 2.6cqh, 6rem); }
+    .strip.answer { font-size: clamp(1.4rem, 1.4cqw + 1.7cqh, 3rem); }
+    .strip[data-id='kettle']   { --x: 2%; --y0: 30%; --wd: 34%; }
+    .strip[data-id='bank']     { --x: 32%; --y0: 5%; --wd: 38%; }
+    .strip[data-id='sneaker']  { --x: 65%; --y0: 27%; --wd: 34%; --rot: -7deg; }
+    .strip[data-id='suitcase'] { --x: 5%; --y0: 80%; --wd: 30%; }
+    .strip[data-id='palette']  { --x: 36%; --y0: 82%; --wd: 30%; }
+    .strip[data-id='peg']      { --x: 70%; --y0: 60%; --wd: 28%; }
+    .intro { grid-template-columns: auto 1fr auto; align-items: center; column-gap: clamp(1.5rem, 3vw, 3.5rem); padding-block: 1rem; }
+    .intro h1 { font-size: clamp(1.35rem, 1.7vw, 2rem); }
+    .intro h1 span { display: block; font: 500 var(--text)/1.4 var(--read); letter-spacing: 0; }
+    .pitch { font-size: var(--lead); }
+    .links { margin: 0; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { Actor, still } from '../scripts/actor.ts';
+  import { actorFor, attention, perform, speak } from '../scripts/cast.ts';
+  import type { Expression, Line, VoiceId } from '../content/types.ts';
+
+  const hero = document.querySelector<HTMLElement>('.hero')!;
+  const crowd = hero.querySelector<HTMLElement>('[data-crowd]')!;
+  const live = hero.querySelector<HTMLElement>('[data-live]')!;
+  const { chatter, hush, opening } = JSON.parse(hero.querySelector('[data-lines]')!.textContent!) as {
+    chatter: Record<VoiceId, Line[]>; hush: { who: VoiceId; text: string }; opening: Record<VoiceId, string>;
+  };
+  const ids = Object.keys(chatter) as VoiceId[];
+  const actors = Object.fromEntries(ids.map((id) => [id, actorFor(crowd.querySelector(`.seat[data-id=${id}] svg`))!])) as Record<VoiceId, Actor>;
+  const strips = Object.fromEntries(ids.map((id) => [id, crowd.querySelector<HTMLElement>(`.strip[data-id=${id}]`)!])) as Record<VoiceId, HTMLElement>;
+  const name = crowd.querySelector<HTMLElement>('.name')!;
+  const glyphs = [...name.querySelectorAll<HTMLElement>('b')];
+  const pause = (s: number) => new Promise<void>((r) => gsap.delayedCall(s, r));
+  let running = true;
+
+  const hideNoise = () => ids.forEach((id) => { actors[id].quiet(); strips[id].classList.remove('on'); });
+  const everyoneLooksAtYou = () => ids.forEach((id) => { actors[id].look(0, 0.08); });
+
+  /** The name ends up as a band across the middle, with the faces above and below it. */
+  function settle(instant = false) {
+    gsap.set(glyphs, { autoAlpha: 1 });
+    gsap.to(name, { '--shrink': 1, duration: instant ? 0 : 0.45, ease: 'power3.inOut' });
+    name.classList.add('settled');
+  }
+
+  function skip() {
+    if (!running) return;
+    running = false;
+    gsap.globalTimeline.getChildren(true, true, true).forEach((t) => { if ((t.vars as { id?: string }).id === 'intro') t.kill(); });
+    finish(true);
+  }
+
+  function finish(instant: boolean) {
+    running = false;
+    hideNoise();
+    settle(instant);
+    everyoneLooksAtYou();
+    attention.free = true;
+    hero.dataset['ready'] = '';
+  }
+
+  async function intro() {
+    if (still()) {
+      // One still picture: everybody mid-sentence, looking at you.
+      const held: Record<VoiceId, Expression> = { kettle: 'smug', bank: 'talking', sneaker: 'shocked', suitcase: 'sulking', palette: 'smug', peg: 'quiet' };
+      ids.forEach((id) => actors[id].face(held[id], 0));
+      finish(true);
+      return;
+    }
+    attention.free = false;
+    await Promise.race([document.fonts.ready, pause(0.35)]);
+    if (!running) return;
+    // 1. Everyone at once, looking at each other and not at you.
+    const looks: Record<VoiceId, [number, number]> = { kettle: [1, 0.1], bank: [-1, 0], sneaker: [-1, 0.5], suitcase: [0.2, 1], palette: [0, -1], peg: [-1, -0.2] };
+    ids.forEach((id, i) => gsap.delayedCall([0, 0.12, 0.22, 0.5, 0.34, 0.62][i]!, () => {
+      if (!running) return;
+      actors[id].look(...looks[id]);
+      strips[id].classList.add('on');
+      void perform(actors[id], strips[id], opening[id]);
+    }));
+    await pause(1.75);
+    if (!running) return;
+    // 2. Somebody notices.
+    ids.filter((id) => id !== hush.who).forEach((id) => { actors[id].quiet(); });
+    hideNoise();
+    const who = strips[hush.who];
+    who.classList.add('on');
+    actors[hush.who].look(0, 0.1);
+    await speak(actors[hush.who], who, hush.who, hush.text, 'shocked');
+    if (!running) return;
+    // 3. They all turn, not quite together. Then a beat of nothing.
+    ids.forEach((id, i) => gsap.delayedCall(i * 0.05, () => { actors[id].face(id === 'suitcase' ? 'quiet' : 'listening'); actors[id].look(0, 0.08); }));
+    who.classList.remove('on');
+    await pause(0.62);
+    if (!running) return;
+    // 4. One mouth at a time.
+    for (const id of ids) {
+      const mine = glyphs.filter((g) => g.dataset['by'] === id);
+      if (!mine.length) continue;
+      const seat = actors[id].svg.getBoundingClientRect();
+      actors[id].mouth('open');
+      if (Actor.onBeat) Actor.onBeat(id, 'open');
+      mine.forEach((g) => {
+        const b = g.getBoundingClientRect();
+        gsap.fromTo(g, { x: seat.left + seat.width / 2 - b.left - b.width / 2, y: seat.top + seat.height * 0.6 - b.top - b.height / 2, scale: 0.15, autoAlpha: 1 }, { x: 0, y: 0, scale: 1, duration: 0.24, ease: 'back.out(1.5)' });
+      });
+      await pause(0.13);
+      if (!running) return;
+    }
+    await pause(0.6);
+    ids.forEach((id) => { actors[id].mouth(actors[id].rig.resting.listening); });
+    if (running) finish(false);
+  }
+
+  /* Tap a face and it says something new. It never repeats until it has run out. */
+  const decks: Partial<Record<VoiceId, Line[]>> = {};
+  const next = (id: VoiceId): Line => {
+    if (!decks[id]?.length) decks[id] = [...chatter[id]].sort(() => Math.random() - 0.5);
+    return decks[id]!.pop()!;
+  };
+  let turn = 0;
+  crowd.querySelectorAll<HTMLButtonElement>('.block').forEach((b) => b.addEventListener('click', async () => {
+    skip();
+    const id = b.dataset['id'] as VoiceId;
+    const mine = ++turn;
+    ids.forEach((o) => { if (o !== id) { actors[o].quiet(); strips[o].classList.remove('on'); } });
+    const line = next(id);
+    const strip = strips[id];
+    strip.classList.add('on', 'answer');
+    live.textContent = line.text;
+    name.classList.add('aside');
+    // The others listen. One of them reacts.
+    ids.filter((o) => o !== id).forEach((o) => { actors[o].face('listening'); actors[o].lookAtElement(actors[id].svg); });
+    await speak(actors[id], strip, id, line.text);
+    if (mine !== turn) return;
+    if (line.face) actors[id].face(line.face);
+    const others = ids.filter((o) => o !== id);
+    const critic = others[Math.floor(Math.random() * others.length)]!;
+    actors[critic].face(line.face === 'shocked' ? 'shocked' : 'smug');
+    await pause(3.2);
+    if (mine !== turn) return;
+    strip.classList.remove('on');
+    name.classList.remove('aside');
+    actors[id].face('listening');
+    actors[critic].face('listening');
+  }));
+
+  addEventListener('scroll', () => { if (scrollY > innerHeight * 0.25) skip(); }, { passive: true });
+  void intro();
+</script>

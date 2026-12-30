@@ -1,0 +1,28 @@
+---
+/** One piece of work: a real picture or video if there is one, otherwise the drawn sample. No device frames. */
+import type { Brand, Post } from '../content/types.ts';
+import { mediaFor } from '../lib/media.ts';
+import { samples } from '../work/index.ts';
+interface Props { brand: Brand; post: Post; eager?: boolean }
+const { brand, post, eager = false } = Astro.props;
+const media = mediaFor(brand.slug, post.id);
+const tall = post.format === 'Reel' || post.format === 'Story' || post.format === 'YouTube Short';
+const drawn = samples[brand.slug]?.[post.id];
+---
+<div class:list={['work', tall ? 'tall' : 'square-ish']} data-embed={post.embed}>
+  {media?.kind === 'video' && (
+    <video src={media.src} poster={media.poster} muted playsinline controls loop preload="none" aria-label={post.alt} data-work>
+      {media.captions && <track kind="captions" src={media.captions} srclang="en" label="English" default />}
+    </video>
+  )}
+  {media?.kind === 'image' && <img src={media.src} alt={post.alt} width={1080} height={tall ? 1920 : 1350} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
+  {!media && drawn && <svg viewBox={tall ? '0 0 1080 1920' : '0 0 1080 1350'} role="img" aria-label={post.alt} set:html={drawn} />}
+  {!media && !drawn && <p class="missing">{post.title}</p>}
+</div>
+<style>
+  .work { background: var(--block, var(--ink)); overflow: hidden; }
+  .work > :global(*) { width: 100%; height: 100%; object-fit: cover; }
+  .square-ish { aspect-ratio: 4 / 5; }
+  .tall { aspect-ratio: 9 / 16; }
+  .missing { display: grid; place-items: center; font: 400 var(--h3) var(--head); color: var(--on); }
+</style>

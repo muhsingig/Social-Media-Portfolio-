@@ -1,0 +1,8 @@
+---
+/** One spoken line, set in that character's own lettering. */
+import type { VoiceId } from '../content/types.ts';
+import { sayHTML } from '../scripts/lettering.ts';
+interface Props { voice: VoiceId | 'envelope'; text: string; as?: 'p' | 'h2' | 'h3' | 'div' | 'blockquote'; class?: string }
+const { voice, text, as: Tag = 'p', class: cls = '', ...rest } = Astro.props;
+---
+<Tag class:list={['say', cls]} data-voice={voice} set:html={sayHTML(voice === 'envelope' ? 'none' : voice, text)} {...rest} />
