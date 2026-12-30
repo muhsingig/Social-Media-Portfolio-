@@ -60,7 +60,7 @@ const first = person.name.split(' ')[0];
   .middle { background: var(--white); padding: var(--gap) var(--edge) 2rem; display: grid; justify-items: center; align-content: center; gap: 1.5rem; }
   .frame { width: min(100%, 25rem); }
   .frame img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-  .stand-in { background: var(--rose); aspect-ratio: 4 / 5; display: grid; align-items: end; justify-items: center; padding: 14% 8% 0; overflow: hidden; clip-path: polygon(0 1%, 99% 0, 100% 99%, 1.4% 100%); }
+  .stand-in { background: var(--rose); aspect-ratio: 1; display: grid; align-items: end; justify-items: center; padding: 5% 4% 0; overflow: hidden; clip-path: polygon(0 1%, 99% 0, 100% 99%, 1.4% 100%); }
   .stand-in :global(.face) { width: 104%; max-width: none; margin-bottom: -6%; }
   figcaption { padding-top: .9rem; font-weight: 600; text-align: center; text-wrap: balance; }
   .gossip ul { display: grid; }
@@ -68,6 +68,10 @@ const first = person.name.split(' ')[0];
   .gossip li:nth-child(even) { grid-template-columns: 1fr clamp(6.6rem, 32vw, 11rem); }
   .gossip li:nth-child(even) .who { order: 2; }
   .gossip .say { font-size: clamp(1.2rem, 1.05rem + .7vw, 1.5rem); }
+  /* The washing line stays below the words. */
+  .gossip .peg .say { align-self: start; }
+  .gossip .peg { min-height: 14rem; }
+  .gossip .peg .who { align-self: end; }
 
   .self { padding-block: calc(var(--gap) * .8); display: grid; gap: 3.5rem; }
   .bio { display: grid; gap: 1.2rem; max-width: 38em; }

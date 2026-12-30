@@ -1,28 +1,114 @@
 ---
-/** One piece of work: a real picture or video if there is one, otherwise the drawn sample. No device frames. */
+/** One piece of work: a real picture or video if there is one, otherwise the drawn sample. No device frames.
+    Nothing ever sits on top of the picture: the buttons and the captions go underneath. */
 import type { Brand, Post } from '../content/types.ts';
-import { mediaFor } from '../lib/media.ts';
+import { mediaFor, type Media } from '../lib/media.ts';
 import { samples } from '../work/index.ts';
-interface Props { brand: Brand; post: Post; eager?: boolean }
-const { brand, post, eager = false } = Astro.props;
+interface Props { brand: Brand; post: Post; eager?: boolean; /** Only the picture: no buttons, no playing. */ still?: boolean }
+const { brand, post, eager = false, still = false } = Astro.props;
 const media = mediaFor(brand.slug, post.id);
 const tall = post.format === 'Reel' || post.format === 'Story' || post.format === 'YouTube Short';
+const box = tall ? '0 0 1080 1920' : '0 0 1080 1350';
 const drawn = samples[brand.slug]?.[post.id];
+/* Carousels: <id>-2, <id>-3 and so on. Real slides never mix with drawn ones. */
+const slides: { alt: string; media?: Media; drawn?: string }[] = [];
+if (!still && media?.kind !== 'video') for (let n = 2; n <= 20; n++) {
+  const id = `${post.id}-${n}`; const alt = post.slides?.[n - 2] ?? `${post.title}, slide ${n}`;
+  if (media) { const m = mediaFor(brand.slug, id); if (m?.kind !== 'image') break; slides.push({ alt, media: m }); }
+  else { const d = samples[brand.slug]?.[id]; if (!d) break; slides.push({ alt, drawn: d }); }
+}
 ---
 <div class:list={['work', tall ? 'tall' : 'square-ish']} data-embed={post.embed}>
-  {media?.kind === 'video' && (
+  {media?.kind === 'video' && still && (media.poster ? <img src={media.poster} alt={post.alt} width={1080} height={tall ? 1920 : 1350} loading="lazy" decoding="async" /> : <video src={media.src} muted playsinline preload="metadata" aria-label={post.alt} />)}
+  {media?.kind === 'video' && !still && (
     <video src={media.src} poster={media.poster} muted playsinline controls loop preload="none" aria-label={post.alt} data-work>
-      {media.captions && <track kind="captions" src={media.captions} srclang="en" label="English" default={media.captionsOn} />}
+      {media.captions && <track kind="captions" src={media.captions} srclang="en" label="English" default />}
     </video>
   )}
-  {media?.kind === 'image' && <img src={media.src} alt={post.alt} width={1080} height={tall ? 1920 : 1350} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
-  {!media && drawn && <svg viewBox={tall ? '0 0 1080 1920' : '0 0 1080 1350'} role="img" aria-label={post.alt} set:html={drawn} />}
-  {!media && !drawn && <p class="missing">{post.title}</p>}
+  {slides.length > 0 ? (
+    <div class="strip" tabindex="0" role="group" aria-label={`${post.title}: ${slides.length + 1} slides, side by side`} data-strip>
+      {[{ alt: post.alt, media: media ?? undefined, drawn }, ...slides].map((x) => x.media
+        ? <img src={x.media.src} alt={x.alt} width={1080} height={1350} loading="lazy" decoding="async" />
+        : <svg viewBox={box} role="img" aria-label={x.alt} set:html={x.drawn} />)}
+    </div>
+  ) : (<>
+    {media?.kind === 'image' && <img src={media.src} alt={post.alt} width={1080} height={tall ? 1920 : 1350} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
+    {!media && drawn && <svg viewBox={box} role="img" aria-label={post.alt} set:html={drawn} />}
+    {!media && !drawn && <p class="missing">{post.title}</p>}
+  </>)}
 </div>
+{media?.kind === 'video' && !still && (
+  <div class="keys" data-keys hidden>
+    <button type="button" data-play>Play</button>
+    {!media.silent && <button type="button" data-sound aria-pressed="false">Sound on</button>}
+    <input type="range" min="0" max="100" value="0" step="0.1" aria-label={`Move through ${post.title}`} data-seek hidden />
+    {media.captions && <p data-caps aria-hidden="true"></p>}
+  </div>
+)}
+{slides.length > 0 && (
+  <div class="keys" data-keys hidden>
+    <button type="button" data-turn>Next slide</button>
+    <p data-count>1 of {slides.length + 1}</p>
+  </div>
+)}
 <style>
   .work { background: var(--block, var(--ink)); overflow: hidden; }
   .work > :global(*) { width: 100%; height: 100%; object-fit: cover; }
   .square-ish { aspect-ratio: 4 / 5; }
   .tall { aspect-ratio: 9 / 16; }
   .missing { display: grid; place-items: center; font: 400 var(--h3) var(--head); color: var(--on); }
+  .strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip > * { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+  .strip:focus-visible { outline-offset: -6px; }
+  .keys:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding-top: .8rem; }
+  .keys button { border: 0; background: var(--ink); color: var(--white); font-weight: 700; padding: .55rem 1rem; min-height: 2.75rem; min-width: 5.4rem; clip-path: polygon(0 4%, 98.5% 0, 100% 95%, 1.5% 100%); }
+  .keys button:focus-visible { clip-path: none; }
+  .keys p { flex: 1 1 12rem; font-weight: 600; line-height: 1.35; min-height: 2.7em; display: grid; align-content: center; }
+  .keys [data-count] { min-height: 0; flex: none; }
+  .keys input { flex: 1 1 8rem; accent-color: var(--ink); height: 2.75rem; }
 </style>
+<script>
+  // Videos: muted, one at a time, and only while you can see them. The captions are printed under the picture.
+  const videos = [...document.querySelectorAll<HTMLVideoElement>('video[data-work]')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stopped = new WeakSet<HTMLVideoElement>(); // Paused by the visitor, so it stays paused.
+  const seen = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target as HTMLVideoElement;
+    if (!e.isIntersecting) v.pause(); else if (!calm && !stopped.has(v)) v.play().catch(() => {});
+  }), { threshold: 0.6 });
+  videos.forEach((v) => {
+    const keys = v.closest('.work')!.nextElementSibling as HTMLElement;
+    const play = keys.querySelector<HTMLButtonElement>('[data-play]')!;
+    const sound = keys.querySelector<HTMLButtonElement>('[data-sound]');
+    const seek = keys.querySelector<HTMLInputElement>('[data-seek]')!;
+    const caps = keys.querySelector<HTMLElement>('[data-caps]');
+    v.controls = false; keys.hidden = false;
+    v.addEventListener('play', () => { play.textContent = 'Pause'; videos.forEach((o) => o !== v && o.pause()); });
+    v.addEventListener('pause', () => { play.textContent = 'Play'; });
+    play.addEventListener('click', () => { if (v.paused) { stopped.delete(v); void v.play(); } else { stopped.add(v); v.pause(); } });
+    sound?.addEventListener('click', () => { v.muted = !v.muted; sound.textContent = v.muted ? 'Sound on' : 'Sound off'; });
+    v.addEventListener('loadedmetadata', () => { seek.hidden = v.duration < 15; });
+    v.addEventListener('timeupdate', () => { if (v.duration) seek.value = String((v.currentTime / v.duration) * 100); });
+    seek.addEventListener('input', () => { v.currentTime = (Number(seek.value) / 100) * v.duration; });
+    const track = v.textTracks[0];
+    if (track && caps) {
+      track.mode = 'hidden';
+      const print = () => { const c = track.activeCues?.[0] as VTTCue | undefined; if (c) caps.textContent = c.text; };
+      track.addEventListener('cuechange', print);
+      v.querySelector('track')!.addEventListener('load', () => { caps.textContent = (track.cues?.[0] as VTTCue | undefined)?.text ?? ''; });
+    }
+    seen.observe(v);
+  });
+
+  // Carousels: swipe, use the arrow keys, or press the button.
+  document.querySelectorAll<HTMLElement>('[data-strip]').forEach((s) => {
+    const keys = s.closest('.work')!.nextElementSibling as HTMLElement;
+    const turn = keys.querySelector<HTMLButtonElement>('[data-turn]')!;
+    const n = s.children.length;
+    const at = () => Math.round(s.scrollLeft / s.clientWidth);
+    keys.hidden = false;
+    s.addEventListener('scroll', () => { keys.querySelector('[data-count]')!.textContent = `${at() + 1} of ${n}`; turn.textContent = at() === n - 1 ? 'Back to the first' : 'Next slide'; }, { passive: true });
+    turn.addEventListener('click', () => s.scrollTo({ left: ((at() + 1) % n) * s.clientWidth, behavior: calm ? 'auto' : 'smooth' }));
+  });
+</script>

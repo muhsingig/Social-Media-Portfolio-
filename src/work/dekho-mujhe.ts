@@ -27,6 +27,9 @@ const drag = (x: number, y: number, r: number, dx: number, dy: number, fill: str
 };
 const pol = (x: number, y: number, r: number, a: number) => [n(x + r * Math.cos((a * Math.PI) / 180)), n(y + r * Math.sin((a * Math.PI) / 180))] as [number, number];
 
+let discs = 0;
+const clipDisc = (x: number, y: number, r: number, inner: string) => { const id = `dm-disc-${++discs}`; return `<clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><g clip-path="url(#${id})">${inner}</g>`; };
+
 /* Patterns, all as one line each. */
 const shell = (x: number, y: number, r: number, ribs = 9) => {
   const P = Array.from({ length: ribs + 1 }, (_, i) => pol(x, y - r * 0.02, r, 158 + (i * 224) / ribs)); const hx = x; const hy = y + r * 0.86;
@@ -134,6 +137,24 @@ export const dekhoMujhe: Record<string, string> = {
       p(`M0 ${yb}H1080V${yb + 18}H0Z`, W) + p(`M0 ${yb + 18}H1080V1350H0Z`, R) + p(`M0 ${yb + 18}H1080V${yb + 32}H0Z`, ROSE[1]) +
       t('translate(26 46)', t(at, brush(true))) + t(at, brush(false)) +
       say(66, 1222, 'Gulab first, then inwards, blending as you go.', 45, K) + say(66, 1282, 'All matte. All, frankly, about me.', 45, K);
+  })(),
+
+  // The same three shades, the same light, five people.
+  'how-to-look-2': (() => {
+    seed(32);
+    const arm = (x: number, top: number, skin: string, shade: string, k: number) => p(`M${x - 78} 1350L${x - 70} ${top + 330}Q${x - 84} ${top + 150} ${x - 62} ${top + 80}Q${x - 20} ${top + 40} ${x + 40} ${top + 66}Q${x + 84} ${top + 120} ${x + 72} ${top + 330}L${x + 82} 1350Z`, skin) +
+      p(`M${x + 40} ${top + 66}Q${x + 84} ${top + 120} ${x + 72} ${top + 330}L${x + 82} 1350H${x + 44}Q${x + 62} ${top + 500} ${x + 50} ${top + 320}Q${x + 60} ${top + 160} ${x + 40} ${top + 66}Z`, shade) +
+      ([ROSE, ANAAR, GRAPE] as Tone[]).map((c, i) => { const y = top + 190 + i * 128 + h(k * 3 + i) * 14; return p(`M${x - 56} ${n(y)}Q${x - 10} ${n(y - 26)} ${x + 48} ${n(y - 12)}L${x + 54} ${n(y + 56)}Q${x} ${n(y + 44)} ${x - 50} ${n(y + 72)}Z`, c[0]) + line(`M${x - 40} ${n(y + 14)}Q${x} ${n(y - 4)} ${x + 36} ${n(y + 6)}`, c[2], 5) + line(`M${x - 38} ${n(y + 46)}Q${x} ${n(y + 28)} ${x + 40} ${n(y + 38)}`, c[1], 5); }).join('');
+    const skins: [string, string][] = [['#4A2A1C', '#331B11'], ['#C98A5B', '#A86C40'], ['#7A4629', '#5C321B'], ['#E9BC92', '#CB9A6E'], ['#9C5F38', '#7B4726']];
+    return p('M0 0H1080V1350H0Z', B) + p('M0 0H1080V210L0 560Z', GILT[2]) + say(66, 186, 'On you. On you.', 128, K) + say(66, 322, 'On you too.', 128, K) + say(70, 398, 'Daylight, no filter, five of you.', 47, K) +
+      skins.map(([a, b], i) => arm(118 + i * 211, 520 + [30, -50, 14, -24, 44][i]!, a, b, i)).join('');
+  })(),
+
+  'how-to-look-3': (() => {
+    seed(42);
+    const petals = Array.from({ length: 22 }, (_, i) => { const [x, y] = pol(540, 760, 396, (i / 22) * 360); return o(x + 10, y + 14, 64, 64, '#8E1C45') + o(x, y, 62, 62, B) + o(x - 8, y - 8, 40, 40, GILT[2]); }).join('');
+    return p('M0 0H1080V1350H0Z', V) + p('M0 1160H1080V1350H0Z', '#8E1C45') + say(540, 190, 'Now look in the mirror.', 92, W, 'middle') + petals + o(540, 760, 392, 392, GILT[1]) + o(540, 760, 372, 372, G3) + o(540, 760, 358, 358, A) + clipDisc(540, 760, 358, p('M180 1000L640 380H800L300 1120Z', W) + p('M420 1140L900 480L950 560L520 1140Z', W)) +
+      say(540, 812, 'I know.', 168, K, 'middle') + say(540, 1282, 'Dekho Mujhe', 52, W, 'middle');
   })(),
 
   'worn-to-the-metal': (() => {

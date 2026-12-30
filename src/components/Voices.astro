@@ -10,7 +10,7 @@ import { labelOf } from '../lib/brand.ts';
   <h2 id="voices-title" class="title wrap">Six brands. One person did all the talking.</h2>
   {brands.map((b) => (
     <article class:list={['voice', b.character ?? 'plain', { 'on-dark': b.ink === '#FFFFFF' }]} data-voice={b.character} style={b.character ? undefined : `--block:${b.colour};--on:${b.ink}`} aria-labelledby={`v-${b.slug}`}>
-      {b.character ? <div class="puppet"><Face id={b.character} /></div> : <div class="piece"><Work brand={b} post={b.posts[0]!} /></div>}
+      {b.character ? <div class="puppet"><Face id={b.character} /></div> : <div class="piece"><Work brand={b} post={b.posts[0]!} still /></div>}
       <div class="words">
         <h3 id={`v-${b.slug}`} class="brand">{labelOf(b)}</h3>
         {b.character ? <Say voice={b.character} text={b.hello} class="hello" /> : <p class="hello">{b.hello}</p>}
@@ -67,7 +67,7 @@ import { labelOf } from '../lib/brand.ts';
     .plain .plainly { grid-area: 2 / 1 / 3 / 7; }
 
     /* The kettle leans in from the left and talks past you. */
-    .kettle .puppet { width: calc(var(--u) * 58); left: calc(var(--u) * -5); bottom: calc(var(--u) * -5); }
+    .kettle .puppet { width: calc(var(--u) * 58); left: calc(var(--u) * -10); bottom: calc(var(--u) * -5); }
     .kettle .words { grid-area: 1 / 7 / 2 / 13; }
     .kettle .hello { font-size: calc(var(--u) * 4.5); }
     .kettle .plainly { grid-area: 2 / 7 / 3 / 13; }
@@ -85,7 +85,8 @@ import { labelOf } from '../lib/brand.ts';
     /* The sneaker is already leaving, on a slope. */
     .sneaker .puppet { width: calc(var(--u) * 58); right: calc(var(--u) * -6); top: 50%; translate: 0 -50%; rotate: 14deg; }
     .sneaker .words { grid-area: 1 / 1 / 2 / 9; }
-    .sneaker .hello { transform: rotate(-4deg); transform-origin: 0 0; font-size: calc(var(--u) * 5.8); margin-top: calc(var(--u) * 4.4); }
+    .sneaker .hello { transform: rotate(-4deg); transform-origin: 0 0; font-size: calc(var(--u) * 5); margin-top: calc(var(--u) * 4.4); }
+    .sneaker .hello :global(.ws) { text-wrap: balance; max-width: 13.5em; }
     .sneaker .used { margin-top: 0; max-width: 24em; font-size: calc(var(--u) * 2.1); }
     .sneaker .plainly { grid-area: 2 / 1 / 3 / 8; }
 

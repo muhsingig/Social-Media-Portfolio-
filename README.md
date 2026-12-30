@@ -15,7 +15,7 @@ You need [Node.js](https://nodejs.org) 22 or newer. In this folder:
 
 All the words are in one file: `src/content/site.ts`. The notes at the top explain how to edit it safely. Start with **1. PERSON**: name, email, city, links and the public web address (`url`).
 
-- WhatsApp appears only when you add a number. Instagram and LinkedIn say "coming soon" until you replace the `'#'`.
+- WhatsApp appears only when you add a number. Instagram and LinkedIn stay hidden until you replace the `'#'` with a real address.
 - `quick` chooses the three brands on the one-page version.
 - Run `npm run check` afterwards. It tells you if something is missing.
 
@@ -23,7 +23,9 @@ All the words are in one file: `src/content/site.ts`. The notes at the top expla
 
 - Your photo: `public/portrait.jpg`. It replaces the kettle.
 - A post: `public/work/<brand slug>/<post id>.jpg` (or png, webp, mp4). It replaces the drawn sample.
-- A video also needs captions, `<post id>.vtt`, and a still, `<post id>.jpg`. Videos start muted.
+- A video also needs captions, `<post id>.vtt`, and a still, `<post id>.jpg`. Videos start muted, and the captions are printed under the picture.
+- For a carousel, add the other slides as `<post id>-2`, `<post id>-3` and so on. Describe each one in `slides`.
+- On the wall, `post` shows a post's own picture and `shape` shows a small drawing. If you change a sample drawing, run `node scripts/wall-art.mjs`.
 - After changing a name or headline, run `npm run og` to remake the link previews.
 
 ## Add a real brand

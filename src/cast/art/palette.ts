@@ -17,7 +17,7 @@ const eye = (s: 'l' | 'r', x: number, y: number, m: 1 | -1) =>
   clip(`e${s}`, `<ellipse cx="${x}" cy="${y}" rx="60" ry="50"/>`,
     part(`pupil-${s}`, o(x, y + 2, 28, 25, W) + o(x, y + 3, 12, 12, K)) +
     part(`low-${s}`, p(`M${x - 100} ${y + 200}H${x + 100}V${y + 52}Q${x} ${y + 40} ${x - 100} ${y + 52}Z`, L)) +
-    part(`lid-${s}`, p(`M${x - 100} ${y - 200}H${x + 100}V${y - 52}Q${x} ${y - 34} ${x - 100} ${y - 52}Z`, L) + comb(ar(x, y - 18, 58, 34, 215, 325), ar(x, y - 18, 78, 72, 215, 325), 8, 9, M)));
+    part(`lid-${s}`, p(`M${x - 100} ${y - 200}H${x + 100}V${y - 52}Q${x} ${y - 34} ${x - 100} ${y - 52}Z`, K) + p(`M${x - 100} ${y - 200}H${x + 100}V${y - 61}Q${x} ${y - 43} ${x - 100} ${y - 61}Z`, L) + comb(ar(x, y - 160, 66, 112, 60, 120), ar(x, y - 160, 60, 84, 62, 118), 7, 6, M) + comb(ar(x, y - 18, 58, 34, 215, 325), ar(x, y - 18, 78, 72, 215, 325), 8, 9, M)));
 const brow = (s: 'l' | 'r', x: number, y: number, m: 1 | -1) => part(`brow-${s}`, k.once(t(`translate(${x} ${y}) scale(${m} 1)`, tube(bz(-74, 28, -40, -20, 20, -30, 66, -2), [8, 16, 20, 16, 12], K) + tube(bz(-74, 24, -40, -24, 20, -34, 66, -6), [5, 11, 14, 11, 8], D) + tube(bz(44, -18, 58, -12, 72, -2, 86, 14), [14, 22, 17, 3], G))));
 const lips = (shape: string, outer: string, inner: string) => mouth(shape, p(outer, V) + p(inner, K));
 

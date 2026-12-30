@@ -45,6 +45,15 @@ export function flat302(u?: number) {
       words(70, 1812, 'Flat 302', 168, F, K, { r: -1.4 }) + words(76, 1880, 'bought a treadmill.', 58, F, K, { r: -1.4 }) + glass(922, 1360, 190, 270, 0.9) + steam(904, 1336, 170 * (1 + sway), W, 16);
   }
 
+/** Two people who used to be close. */
+const gingerArt = () => {
+    return p('M-150 176Q-160 146 -128 140Q-104 138 -88 148Q-82 122 -66 116Q-78 74 -48 60Q-18 54 -14 88Q-10 104 -16 112Q10 100 32 108Q34 70 56 52Q84 40 92 66Q94 88 80 108Q104 100 126 108Q158 122 144 150Q126 170 98 158Q86 172 70 174Q80 212 52 230Q22 234 20 204Q20 188 26 178Q-4 188 -34 180Q-48 206 -74 204Q-98 196 -88 170Q-104 188 -128 192Q-146 190 -150 176Z', D) +
+      cut([[-134, 156, -112, 178, 8], [-62, 76, -34, 82, 8], [-60, 92, -28, 98, 7], [48, 70, 82, 80, 8], [44, 88, 74, 94, 7], [110, 116, 118, 146, 8], [34, 196, 62, 204, 8], [-76, 180, -56, 190, 7], [-40, 130, 30, 126, 9], [-20, 156, 60, 146, 9]], K) + cut([[-140, 150, -126, 146, 6], [40, 60, 60, 54, 6]], B);
+};
+const cloveArt = () => {
+    return [[-70, 150, -34], [6, 148, 4], [84, 156, 40]].map(([x, y, r]) => t(`translate(${x} ${y}) rotate(${r})`, p('M-15 -34L-10 112Q0 126 10 112L15 -34Z', K) + burst(0, -40, 10, 54, 190, 350, 4, 26, K) + o(0, -62, 26, 24, D) + cut([[-8, -20, -4, 90, 7]], T))).join('');
+};
+
 export const chugliChai: Record<string, string> = {
   'flat-302': flat302(),
 
@@ -53,10 +62,9 @@ export const chugliChai: Record<string, string> = {
     const pin = (x: number, y: number) => o(x + 4, y + 6, 17, 17, K) + o(x, y, 16, 16, V) + cut([[x - 8, y + 1, x + 4, y - 9, 6]], W);
     const thread = (a: number, b: number, c: number, d: number, sag = 30) => tube(bz(a, b, a + (c - a) * 0.3, b + (d - b) * 0.3 + sag, a + (c - a) * 0.7, b + (d - b) * 0.7 + sag, c, d), [7, 7], V, 20);
     const suspect = (x: number, y: number, r: number, name: string, note: string, art: string, bg: string) => t(`translate(${x} ${y}) rotate(${r})`, card(-196, -10, 412, 452, K, 6) + card(-206, -22, 412, 452, W, 6) + card(-178, 6, 356, 290, bg, 3) + art + words(0, 366, name, 66, F, K, { a: 'middle' }) + words(0, 410, note, 27, F, D, { a: 'middle' }));
-    const ginger = p('M-150 176Q-160 146 -128 140Q-104 138 -88 148Q-82 122 -66 116Q-78 74 -48 60Q-18 54 -14 88Q-10 104 -16 112Q10 100 32 108Q34 70 56 52Q84 40 92 66Q94 88 80 108Q104 100 126 108Q158 122 144 150Q126 170 98 158Q86 172 70 174Q80 212 52 230Q22 234 20 204Q20 188 26 178Q-4 188 -34 180Q-48 206 -74 204Q-98 196 -88 170Q-104 188 -128 192Q-146 190 -150 176Z', D) +
-      cut([[-134, 156, -112, 178, 8], [-62, 76, -34, 82, 8], [-60, 92, -28, 98, 7], [48, 70, 82, 80, 8], [44, 88, 74, 94, 7], [110, 116, 118, 146, 8], [34, 196, 62, 204, 8], [-76, 180, -56, 190, 7], [-40, 130, 30, 126, 9], [-20, 156, 60, 146, 9]], K) + cut([[-140, 150, -126, 146, 6], [40, 60, 60, 54, 6]], B);
+    const ginger = gingerArt();
     const cardamom = [[-64, 150, -24], [46, 130, 18]].map(([x, y, r]) => t(`translate(${x} ${y}) rotate(${r})`, p('M0 -112Q64 -40 44 48Q26 104 0 118Q-26 104 -44 48Q-64 -40 0 -112Z', '#7FB08F') + comb(ar(0, 0, 8, 100, 40, 140), ar(0, 0, 3, 100, 220, 320), 1, 6, K) + cut([[0, -96, 0, 106, 12], [-22, -58, -20, 78, 9, -6], [22, -58, 20, 78, 9, 6]], K) + tube(ln(0, -108, 4, -138), [10, 6], K))).join('');
-    const clove = [[-70, 150, -34], [6, 148, 4], [84, 156, 40]].map(([x, y, r]) => t(`translate(${x} ${y}) rotate(${r})`, p('M-15 -34L-10 112Q0 126 10 112L15 -34Z', K) + burst(0, -40, 10, 54, 190, 350, 4, 26, K) + o(0, -62, 26, 24, D) + cut([[-8, -20, -4, 90, 7]], T))).join('');
+    const clove = cloveArt();
     const pepper = [[-88, 110, 34], [-14, 78, 30], [62, 116, 36], [-54, 190, 36], [26, 192, 32], [106, 196, 28]].map(([x, y, r]) => o(x!, y!, r!, r!, K) + burst(x!, y!, r! * 0.25, r! * 0.8, 0, 330, 7, 8, D)).join('');
     return p('M0 0H1080V1350H0Z', T) + burst(540, 700, 640, 900, 0, 356, 60, 34, D) +
       words(60, 128, 'Everyone in this packet', 80, F, K) + words(60, 214, 'knows each other', 80, F, K) +
@@ -65,6 +73,21 @@ export const chugliChai: Record<string, string> = {
       suspect(288, 826, 3, 'Cardamom', 'was there. Heard nothing.', cardamom, C.R) + suspect(796, 812, -3, 'Pepper', 'started it', pepper, B) +
       thread(284, 318, 798, 292, 60) + thread(288, 840, 796, 826, 50) +
       pin(284, 318) + pin(798, 292) + pin(288, 840) + pin(796, 826);
+  })(),
+
+  'who-said-it-2': (() => {
+    seed(19);
+    const cutThread = tube(bz(330, 700, 420, 860, 470, 850, 500, 800), [11, 10, 5], V, 24) + tube(bz(750, 640, 690, 800, 620, 830, 590, 770), [11, 10, 5], V, 24) + cut([[500, 800, 516, 770, 5], [498, 802, 486, 776, 5], [590, 770, 578, 744, 5], [592, 768, 606, 744, 5]], V);
+    return p('M0 0H1080V1350H0Z', M) + p('M0 0H560L500 1350H0Z', B) + words(60, 170, 'You couldn’t', 116, F, K) + words(60, 292, 'get a cardamom', 116, F, K) + words(60, 414, 'between them.', 116, F, K) +
+      cutThread + t('translate(262 640) rotate(-9) scale(1.62)', t('translate(8 10)', gingerArt()) ) + t('translate(806 560) rotate(8) scale(1.6)', cloveArt()) +
+      words(252, 1130, 'Ginger', 92, F, K, { a: 'middle' }) + words(810, 1130, 'Clove', 92, F, K, { a: 'middle' }) + words(540, 1268, 'Now they don’t even steep together.', 50, F, K, { a: 'middle' });
+  })(),
+
+  'who-said-it-3': (() => {
+    seed(29);
+    return p('M0 0H1080V1350H0Z', V) + burst(540, 830, 420, 1100, 0, 356, 34, 40, '#8E1C45') + p('M0 1190L1080 1168V1350H0Z', K) +
+      words(60, 196, 'And Milk?', 172, F, W) + words(64, 300, 'Milk doesn’t live here.', 74, F, W) +
+      glass(540, 480, 420, 700, 1) + steam(470, 440, 90, W, 17) + steam(600, 440, 90, W, 17) + words(540, 1286, '“Just visiting.” Every day. At eleven.', 52, F, B, { a: 'middle' });
   })(),
 
   'half-a-cup': (() => {

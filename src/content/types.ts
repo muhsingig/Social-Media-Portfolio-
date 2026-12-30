@@ -1,4 +1,6 @@
 /** Shapes used by site.ts. You should not need to edit this file. */
+import type { WallShape } from '../work/wall-shapes.ts';
+
 export type VoiceId = 'kettle' | 'bank' | 'sneaker' | 'suitcase' | 'palette' | 'peg';
 export type Expression = 'listening' | 'talking' | 'smug' | 'shocked' | 'sulking' | 'quiet';
 export type Purpose = 'useful' | 'funny' | 'sell' | 'talk';
@@ -25,6 +27,8 @@ export interface Post {
   title: string;
   /** Describes the picture for people who cannot see it. */
   alt: string;
+  /** Carousels only: a description of each slide after the first. Files are named <id>-2, <id>-3 and so on. */
+  slides?: string[];
   caption: string;
   /** Why it was made. */
   why: string;
@@ -83,6 +87,10 @@ export interface WallPiece {
   purpose: Purpose;
   planned: boolean;
   format: 'Reel' | 'Post' | 'Carousel' | 'Story' | 'Comment';
+  /** The id of a post in the case study. Its picture goes on the wall. */
+  post?: string;
+  /** Or a small drawing. */
+  shape?: WallShape;
   hook: string;
   caption: string;
 }
