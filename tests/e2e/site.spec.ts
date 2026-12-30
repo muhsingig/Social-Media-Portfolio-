@@ -44,7 +44,7 @@ test('the opening ends within five seconds', async ({ page }) => {
   await page.locator('.hero[data-ready]').waitFor({ timeout: 6500 });
   const inPage = await page.evaluate(() => performance.now());
   console.log('opening finished at', Math.round(inPage), 'ms after navigation, wall', Date.now() - t);
-  expect(inPage).toBeLessThan(6000);
+  expect(inPage).toBeLessThan(5000);
 });
 test('the opening never traps scrolling', async ({ page }) => {
   await page.goto('/');
@@ -57,7 +57,7 @@ test('the opening never traps scrolling', async ({ page }) => {
 test('a tapped face says something new, and is announced once', async ({ page }) => {
   await page.goto('/'); await page.locator('.hero[data-ready]').waitFor();
   const live = page.locator('[data-live]'); const said = new Set<string>();
-  for (let i = 0; i < 4; i++) { await page.locator('.block[data-id="kettle"]').click({ force: true }); await page.waitForTimeout(120); said.add((await live.textContent())!); }
+  for (let i = 0; i < 4; i++) { const f = (await page.locator('.seat[data-id="kettle"] svg').boundingBox())!; await page.mouse.click(f.x + f.width * 0.45, f.y + f.height * 0.5); await page.waitForTimeout(120); said.add((await live.textContent())!); }
   expect(said.size).toBe(4);
   said.forEach((s) => expect(chatter.kettle.map((l) => l.text)).toContain(s));
 });

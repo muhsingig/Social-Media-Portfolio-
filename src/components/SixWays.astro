@@ -21,7 +21,7 @@ const first = messages[0]!;
         <div class="who"><Face id={id} /></div>
         <div class="line">
           <Say voice={id} text={first.says[id]} class="said" />
-          <p class="by">{brand(id).name} <button type="button" class="save" data-save aria-label={`Save ${brand(id).name}’s line as a picture`}>Save as a picture</button></p>
+          <p class="by">{brand(id).name} <button type="button" class="save" data-save aria-label={`Save as a picture: ${brand(id).name}’s line`}>Save as a picture</button></p>
         </div>
       </li>
     ))}

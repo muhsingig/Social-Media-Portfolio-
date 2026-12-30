@@ -113,7 +113,7 @@ export const fairlyNationalBank: Record<string, string> = {
     let tiles = ''; for (let i = -2; i < 9; i++) for (let j = 0; j < 9; j++) if ((i + j) % 2 === 0) { const q = (a: number, b: number): number[] => { const s = 1 / z(a); return [VX - A * s + b * 330 * s, VY + 700 * s]; }; tiles += `M${num([...q(i, j), ...q(i + 1, j), ...q(i + 1, j + 1), ...q(i, j + 1)])}Z`; }
     const rays = Array.from({ length: 26 }, (_, i) => `M${-900 + i * 92} 0L${VX} ${VY}`).join('');
     return box(0, 0, 1080, 1920, K) + st(rays, L, 2.4) + p('M-200 1920V1060H1300V1920Z', L) + p(tiles, M) + p(quad(-1.6, -716, 14, 716), K) + wall + inside + board + door +
-      words(1022, 214, 'Welcome', 170, F, W, { a: 'end', w: 800, ls: -5 }) + words(1022, 376, 'to my', 170, F, W, { a: 'end', w: 800, ls: -5 }) + words(1022, 538, 'crib.', 170, F, T, { a: 'end', w: 800, ls: -5 }) +
+      words(1022, 214, 'Welcome', 166, F, W, { a: 'end', w: 800, ls: -5 }) + words(1022, 376, 'to my', 166, F, W, { a: 'end', w: 800, ls: -5 }) + words(1022, 538, 'crib.', 166, F, T, { a: 'end', w: 800, ls: -5 }) +
       box(0, 1776, 1080, 144, K) + plait(0, 1776, 1080, 1776, 10, 26, 3, M, 2.4) + words(60, 1846, 'It is a room of lockers. Thank you for coming.', 40, S, W, { w: 600, fit: 960 });
   })(),
 

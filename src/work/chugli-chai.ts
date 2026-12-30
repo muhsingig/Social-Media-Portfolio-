@@ -28,21 +28,25 @@ const sofa = p('M18 204Q20 176 48 176H232Q260 176 262 204V312H18Z', G) + p('M64 
 const cat = p('M0 250H280V340H0Z', D) + p('M92 252Q86 176 128 158L120 116L144 134Q158 128 172 134L194 112L190 160Q222 190 208 252Z', K) + o(146, 156, 6, 9, B) + o(172, 156, 6, 9, B) + tube(bz(204, 240, 262, 236, 268, 170, 236, 158), [18, 18, 15, 10], K) + p('M40 60H240V72H40Z', K) + burst(76, 72, 10, 52, 20, 160, 6, 12, M);
 const phone = p('M0 0H60Q44 150 58 340H0ZM280 0H220Q236 150 222 340H280Z', T) + p('M84 340Q84 238 138 220Q112 196 114 154Q120 110 156 110Q198 112 196 158Q194 196 176 220Q214 236 214 340Z', K) + tube(bz(196, 122, 232, 130, 232, 176, 196, 192), [26, 16, 26], V) + tube(bz(196, 192, 250, 230, 200, 280, 250, 340), [7, 7], V);
 
-export const chugliChai: Record<string, string> = {
-  'flat-302': (() => {
+/** A night across the road. u runs from 0 to 1. Lights go on, somebody looks out. scripts/reels.mjs films it. */
+export function flat302(u?: number) {
     seed(302);
+    const film = u !== undefined; const k = u ?? 0; const on = (a: number, b: number) => !film || (k >= a && k < b); const sway = film ? Math.sin(k * Math.PI * 12) * 0.12 : 0;
     const X = [96, 400, 704]; const W0 = 280; const H0 = 340;
     const rows = [250, 700, 1150];
     return p('M0 0H1080V1920H0Z', K) + o(912, 116, 74, 74, B) + o(884, 98, 68, 68, K) + burst(180, 90, 6, 26, 0, 320, 5, 8, B) + burst(560, 60, 5, 20, 0, 320, 5, 7, B) +
       card(40, 170, 1010, 1800, D, 14) + spk(ln(1050, 180, 1050, 1700), ln(1000, 190, 1000, 1700), 40, K) + p('M20 150L1064 134L1070 190L16 200Z', T) + comb(ln(40, 158, 1050, 146), ln(48, 190, 1056, 182), 34, 12, K) +
-      win(X[0]!, rows[0]!, W0, H0, false) + win(X[1]!, rows[0]!, W0, H0, true, aunty) + win(X[2]!, rows[0]!, W0, H0, true, cat) +
-      win(X[0]!, rows[1]!, W0, H0, true, sofa) + win(X[1]!, rows[1]!, W0, H0, false) + win(X[2]!, rows[1]!, W0, H0, true, treadmill) +
-      win(X[0]!, rows[2]!, W0, H0, true, phone) + win(X[1]!, rows[2]!, W0, H0, true, cup) + win(X[2]!, rows[2]!, W0, H0, false) +
+      win(X[0]!, rows[0]!, W0, H0, false) + win(X[1]!, rows[0]!, W0, H0, on(0.22, 0.86), film && k < 0.34 ? t('translate(150 0)', aunty) : aunty) + win(X[2]!, rows[0]!, W0, H0, on(0.08, 0.95), cat) +
+      win(X[0]!, rows[1]!, W0, H0, on(0.5, 1.1), sofa) + win(X[1]!, rows[1]!, W0, H0, false) + win(X[2]!, rows[1]!, W0, H0, true, treadmill) +
+      win(X[0]!, rows[2]!, W0, H0, on(0.36, 0.74), phone) + win(X[1]!, rows[2]!, W0, H0, on(0, 1.1), cup) + win(X[2]!, rows[2]!, W0, H0, false) +
       tube(bz(1022, 200, 1010, 700, 1034, 1100, 1016, 1600), [20, 20], K) +
       // Your own windowsill, and your own cup.
       p('M0 1610L1080 1584V1920H0Z', T) + p('M0 1610L1080 1584V1622L0 1650Z', W) + comb(ln(20, 1660, 1060, 1636), ln(30, 1690, 1070, 1666), 30, 12, D) +
-      words(70, 1812, 'Flat 302', 168, F, K, { r: -1.4 }) + words(76, 1880, 'bought a treadmill.', 58, F, K, { r: -1.4 }) + glass(922, 1360, 190, 270, 0.9) + steam(904, 1336, 170, W, 16);
-  })(),
+      words(70, 1812, 'Flat 302', 168, F, K, { r: -1.4 }) + words(76, 1880, 'bought a treadmill.', 58, F, K, { r: -1.4 }) + glass(922, 1360, 190, 270, 0.9) + steam(904, 1336, 170 * (1 + sway), W, 16);
+  }
+
+export const chugliChai: Record<string, string> = {
+  'flat-302': flat302(),
 
   'who-said-it': (() => {
     seed(9);

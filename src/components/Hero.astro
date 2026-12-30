@@ -184,6 +184,7 @@ const longest = Math.max(...parts.map((p) => p.length));
   }
 
   function finish(instant: boolean) {
+    gsap.ticker.lagSmoothing(500, 33);
     running = false;
     hideNoise();
     settle(instant);
@@ -201,7 +202,9 @@ const longest = Math.max(...parts.map((p) => p.length));
       return;
     }
     attention.free = false;
-    await Promise.race([document.fonts.ready, pause(0.35)]);
+    // Keep to real time, even on a slow phone. The visitor is waiting.
+    gsap.ticker.lagSmoothing(0);
+    await Promise.race([document.fonts.ready, pause(0.2)]);
     if (!running) return;
     // 1. Everyone at once, looking at each other and not at you.
     const looks: Record<VoiceId, [number, number]> = { kettle: [1, 0.1], bank: [-1, 0], sneaker: [-1, 0.5], suitcase: [0.2, 1], palette: [0, -1], peg: [-1, -0.2] };
@@ -211,7 +214,7 @@ const longest = Math.max(...parts.map((p) => p.length));
       strips[id].classList.add('on');
       void perform(actors[id], strips[id], opening[id]);
     }));
-    await pause(1.75);
+    await pause(1.3);
     if (!running) return;
     // 2. Somebody notices.
     ids.filter((id) => id !== hush.who).forEach((id) => { actors[id].quiet(); });
@@ -219,12 +222,14 @@ const longest = Math.max(...parts.map((p) => p.length));
     const who = strips[hush.who];
     who.classList.add('on');
     actors[hush.who].look(0, 0.1);
+    actors[hush.who].tempo = 1.7;
     await speak(actors[hush.who], who, hush.who, hush.text, 'shocked');
+    actors[hush.who].tempo = 1;
     if (!running) return;
     // 3. They all turn, not quite together. Then a beat of nothing.
     ids.forEach((id, i) => gsap.delayedCall(i * 0.05, () => { actors[id].face(id === 'suitcase' ? 'quiet' : 'listening'); actors[id].look(0, 0.08); }));
     who.classList.remove('on');
-    await pause(0.62);
+    await pause(0.5);
     if (!running) return;
     // 4. One mouth at a time.
     for (const id of ids) {
@@ -237,10 +242,10 @@ const longest = Math.max(...parts.map((p) => p.length));
         const b = g.getBoundingClientRect();
         gsap.fromTo(g, { x: seat.left + seat.width / 2 - b.left - b.width / 2, y: seat.top + seat.height * 0.6 - b.top - b.height / 2, scale: 0.15, autoAlpha: 1 }, { x: 0, y: 0, scale: 1, duration: 0.24, ease: 'back.out(1.5)' });
       });
-      await pause(0.13);
+      await pause(0.1);
       if (!running) return;
     }
-    await pause(0.6);
+    await pause(0.35);
     ids.forEach((id) => { actors[id].mouth(actors[id].rig.resting.listening); });
     if (running) finish(false);
   }

@@ -22,6 +22,26 @@ const chair = (x: number, y: number, s: number, wood: string, cloth: string) => 
 /** The suitcase, standing where it was put down. */
 const bag = (x: number, y: number, c: string) => p(`M${x} ${y}v-50h64v50ZM${x + 18} ${y - 50}v-14h28v14h-6v-8h-16v8Z`, c) + box(x + 12, y - 50, 5, 50, K) + box(x + 47, y - 50, 5, 50, K);
 
+/** u runs from 0 to 1 and joins up with itself. One pole goes past, then another. scripts/reels.mjs films it. */
+export function nothingHappens(u = 0) {
+  seed(40);
+  const pole = 716;
+  const span = (y: number, sag: number, arm: number) => bz(-560 + arm, y, -160 + arm, y + sag, 316 + arm, y + sag, pole + arm, y);
+  const wire = (y: number, sag: number, arm: number) => tube(span(y, sag, arm), [6, 6], K, 48);
+  const pin = (x: number, y: number) => box(x - 4, y - 4, 8, 32, K) + p(`M${x - 13} ${y - 18}h26v11h-5v11h-16v-11h-5Z`, W);
+  const [bx, by] = span(446, 470, 84)(0.66);
+  const line = p(`M${pole - 10} 232h20l5 1200h-30Z`, K) + box(pole - 118, 300, 236, 15, K) + box(pole - 98, 460, 196, 15, K) + tube(ln(pole - 70, 312, pole, 372), [8, 8], K, 2) + tube(ln(pole + 70, 312, pole, 372), [8, 8], K, 2) +
+    wire(286, 400, -104) + wire(286, 450, 104) + wire(446, 420, -84) + wire(446, 470, 84) + [-104, 104].map((d) => pin(pole + d, 278)).join('') + [-84, 84].map((d) => pin(pole + d, 438)).join('') +
+    // Somebody else who is not going anywhere.
+    t(`translate(${Math.round(bx)} ${Math.round(by)})`, p('M-46 26L-14 -16Q-6 -46 18 -48Q34 -48 36 -34L50 -28L35 -24Q34 -2 6 2L-12 6Z', K) + p('M2 -18Q-6 -2 -22 6Q0 0 14 -10Z', R));
+  const at = -1276 * u;
+  return box(0, 0, 1080, 1920, M) + o(330, 1040, 150, 150, B) + p('M0 1114C330 1088 520 1052 740 1052C880 1052 980 1064 1080 1078V1920H0Z', S) + p('M0 1168Q560 1160 1080 1096V1920H0Z', L) +
+    p('M0 1204L1080 1196V1920H0Z', W) + glint(330, 1214, [[0, 0, 220], [12, 20, 140], [-6, 40, 64]], B) + p('M0 1290L1080 1254V1920H0Z', S) + p('M0 1352L1080 1384V1920H0Z', L) +
+    [0, 1276].map((d) => (at + d > -1300 && at + d < 1700 ? t(`translate(${(at + d).toFixed(1)} 0)`, line) : '')).join('') +
+    hole('M0 0H1080V1920H0Z', rr(84, -200, 1200, 1760, 120), L) + hole(rr(60, -224, 1248, 1808, 140), rr(84, -200, 1200, 1760, 120), W) +
+    words(84, 1706, 'Nothing happens in this Reel.', 52, F, W) + words(84, 1782, 'You may leave at any time.', 40, F, W);
+}
+
 export const lateCheckout: Record<string, string> = {
   'window-seat': (() => {
     seed(440);
@@ -55,22 +75,7 @@ export const lateCheckout: Record<string, string> = {
       line(222, 'Day one.', 'Arrive.') + pane(0, 252, 1080, 190, one) + line(518, 'Day two.', 'Still there.') + pane(0, 548, 1080, 490, two) + line(1114, 'Day three.', 'Lunch, possibly.') + pane(0, 1144, 1080, 206, three);
   })(),
 
-  'nothing-happens': (() => {
-    seed(40);
-    const pole = 716;
-    const left = (y: number, sag: number, arm: number) => bz(-560, y, -160, y + sag, 320, y + sag, pole + arm, y);
-    const wire = (y: number, sag: number, arm: number) => tube(left(y, sag, arm), [6, 6], K, 48) + tube(bz(pole + arm, y, 1112, y + sag, 1592, y + sag, 1992, y), [6, 6], K, 48);
-    const pin = (x: number, y: number) => box(x - 4, y - 4, 8, 32, K) + p(`M${x - 13} ${y - 18}h26v11h-5v11h-16v-11h-5Z`, W);
-    const [bx, by] = left(446, 470, 84)(0.66);
-    return box(0, 0, 1080, 1920, M) + o(330, 1040, 150, 150, B) + p('M0 1114C330 1088 520 1052 740 1052C880 1052 980 1064 1080 1078V1920H0Z', S) + p('M0 1168Q560 1160 1080 1096V1920H0Z', L) +
-      p('M0 1204L1080 1196V1920H0Z', W) + glint(330, 1214, [[0, 0, 220], [12, 20, 140], [-6, 40, 64]], B) + p('M0 1290L1080 1254V1920H0Z', S) + p('M0 1352L1080 1384V1920H0Z', L) +
-      p(`M${pole - 10} 232h20l5 1200h-30Z`, K) + box(pole - 118, 300, 236, 15, K) + box(pole - 98, 460, 196, 15, K) + tube(ln(pole - 70, 312, pole, 372), [8, 8], K, 2) + tube(ln(pole + 70, 312, pole, 372), [8, 8], K, 2) +
-      wire(286, 400, -104) + wire(286, 450, 104) + wire(446, 420, -84) + wire(446, 470, 84) + [-104, 104].map((d) => pin(pole + d, 278)).join('') + [-84, 84].map((d) => pin(pole + d, 438)).join('') +
-      // Somebody else who is not going anywhere.
-      t(`translate(${Math.round(bx)} ${Math.round(by)})`, p('M-46 26L-14 -16Q-6 -46 18 -48Q34 -48 36 -34L50 -28L35 -24Q34 -2 6 2L-12 6Z', K) + p('M2 -18Q-6 -2 -22 6Q0 0 14 -10Z', R)) +
-      hole('M0 0H1080V1920H0Z', rr(84, -200, 1200, 1760, 120), L) + hole(rr(60, -224, 1248, 1808, 140), rr(84, -200, 1200, 1760, 120), W) +
-      words(84, 1706, 'Nothing happens in this Reel.', 52, F, W) + words(84, 1782, 'You may leave at any time.', 40, F, W);
-  })(),
+  'nothing-happens': nothingHappens(),
 
   'out-of-office': (() => {
     seed(3100);
