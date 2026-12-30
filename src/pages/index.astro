@@ -10,8 +10,15 @@ import About from '../components/About.astro';
 import Contact from '../components/Contact.astro';
 import Foot from '../components/Foot.astro';
 import { person } from '../content/site.ts';
+// All six talk in the first second, so their letters are fetched straight away. Other pages load only the ones they use.
+import chai from '@fontsource/caprasimo/files/caprasimo-latin-400-normal.woff2?url';
+import bank from '@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2?url';
+import shoe from '@fontsource/barlow-condensed/files/barlow-condensed-latin-800-italic.woff2?url';
+import bag from '@fontsource/special-elite/files/special-elite-latin-400-normal.woff2?url';
+import vain from '@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-wght-italic.woff2?url';
+import sign from '@fontsource/kalam/files/kalam-latin-700-normal.woff2?url';
 ---
-<Page title={`${person.name}, ${person.title}`} description={`${person.pitch} ${person.plain}`} image="/og/home.png" imageAlt={`Six objects with faces, all talking at once. ${person.name}, ${person.title}.`} theme="#FF7A1A">
+<Page title={`${person.name}, ${person.title}`} description={`${person.pitch} ${person.plain}`} image="/og/home.png" imageAlt={`Six objects with faces, all talking at once. ${person.name}, ${person.title}.`} theme="#FF7A1A" fonts={[chai, bank, shoe, bag, vain, sign]}>
   <Bar home />
   <main id="main">
     <Hero />
@@ -24,3 +31,17 @@ import { person } from '../content/site.ts';
   </main>
   <Foot />
 </Page>
+
+<style is:global>
+  /* Until the opening is over, nothing below it is laid out. It is all there for search engines and screen readers. */
+  .js:not(.open) #main > :not(.hero) { content-visibility: auto; contain-intrinsic-size: auto 100svh; }
+</style>
+<script is:inline>
+  (function () {
+    var root = document.documentElement;
+    var open = function () { root.classList.add('open'); };
+    if (location.hash) open();
+    ['scroll', 'pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (e) { addEventListener(e, open, { once: true, passive: true }); });
+    setTimeout(function () { (window.requestIdleCallback || setTimeout)(open); }, 6500);
+  })();
+</script>

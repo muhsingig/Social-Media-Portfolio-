@@ -14,7 +14,7 @@ const watcher = new IntersectionObserver((entries) => {
     if (!a) continue;
     if (e.isIntersecting) { a.wake(); awake.add(a); } else { a.sleep(); awake.delete(a); }
   }
-}, { rootMargin: '40px' });
+}, { rootMargin: '250px' });
 
 export function actorFor(svg: Element | null | undefined): Actor | null {
   if (!(svg instanceof SVGSVGElement)) return null;

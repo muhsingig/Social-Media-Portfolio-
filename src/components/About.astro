@@ -79,6 +79,8 @@ const first = person.name.split(' ')[0];
   dl { display: grid; gap: 1.8rem 3rem; }
   dt { font: 800 var(--lead)/1.2 var(--read); letter-spacing: -.02em; margin-bottom: .3rem; }
   dd { max-width: 28em; }
+  /* The Hindi font is large. It loads when this part is close. */
+  .kit { content-visibility: auto; contain-intrinsic-size: auto 12rem; }
   .kit { display: grid; gap: 2.2rem; margin-top: calc(var(--gap) * .45); }
   .kit h3 { margin-bottom: .6rem; } .kit p { max-width: 32em; }
   .words { padding-block: calc(var(--gap) * .6); display: grid; gap: 2rem; }

@@ -50,14 +50,23 @@ export class Actor {
   /** 1 is normal speed. Used where six of them speak in a row. */
   tempo = 1;
 
+  #ready = false;
+
   constructor(readonly svg: SVGSVGElement, readonly rig: Rig) {
+    this.#poseParts = new Set(Object.values(rig.faces).flatMap((p) => Object.keys(p)));
+    this.#mouthParts = new Set(Object.values(rig.mouths ?? {}).flatMap((p) => Object.keys(p)));
+  }
+
+  /** Measuring a drawing is slow work, so it waits until the drawing is nearly on screen. */
+  #prepare() {
+    if (this.#ready) return;
+    this.#ready = true;
+    const { svg, rig } = this;
     svg.querySelectorAll<SVGElement>('[data-part]').forEach((el) => this.parts.set(el.dataset['part']!, el));
     svg.querySelectorAll<SVGElement>('[data-mouth]').forEach((el) => {
       const k = el.dataset['mouth']!;
       this.#mouths.set(k, [...(this.#mouths.get(k) ?? []), el]);
     });
-    this.#poseParts = new Set(Object.values(rig.faces).flatMap((p) => Object.keys(p)));
-    this.#mouthParts = new Set(Object.values(rig.mouths ?? {}).flatMap((p) => Object.keys(p)));
     for (const [name, [x, y]] of Object.entries(rig.pivots)) {
       const el = this.parts.get(name);
       if (el) gsap.set(el, { svgOrigin: `${x} ${y}` });
@@ -68,7 +77,7 @@ export class Actor {
       const o = { duration: still() ? 0.01 : 0.28, ease: 'power3.out' };
       this.#pupils.push({ x: gsap.quickTo(el, 'x', o), y: gsap.quickTo(el, 'y', o) });
     }
-    this.mouth(rig.resting.listening);
+    this.face(this.#expression, 0);
   }
 
   get expression() { return this.#expression; }
@@ -89,11 +98,13 @@ export class Actor {
   face(e: Expression, duration = 0.22) {
     this.#expression = e;
     this.svg.dataset['expression'] = e;
+    if (!this.#ready) return;
     this.#apply(this.rig.faces[e], this.#poseParts, duration);
     if (!this.#talk) this.mouth(this.rig.resting[e]);
   }
 
   mouth(shape: Mouth) {
+    if (!this.#ready) return;
     this.#mouths.forEach((els, k) => els.forEach((el) => { el.style.display = k === shape ? 'inline' : 'none'; }));
     const pose = this.rig.mouths?.[shape];
     if (this.#mouthParts.size) this.#apply({ ...this.rig.faces[this.#expression], ...pose }, this.#mouthParts, 0.07);
@@ -120,6 +131,7 @@ export class Actor {
 
   /** Speaks a line. Resolves when it has finished, or as soon as it is interrupted. */
   say(text: string, onWord?: (index: number) => void, face: Expression = 'talking'): Promise<void> {
+    this.#prepare();
     this.quiet();
     this.face(face);
     const script = plan(text, this.rig.beat, this.rig.rest);
@@ -173,6 +185,7 @@ export class Actor {
   /** Only awake actors blink. Off-screen ones are asleep and cost nothing. */
   wake() {
     if (this.#awake) return;
+    this.#prepare();
     this.#awake = true;
     const [min, max] = this.rig.blink.every;
     const next = () => {

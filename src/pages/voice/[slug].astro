@@ -219,6 +219,8 @@ const parts = ['Strategy', 'Writing', 'Design', 'Art direction', 'Shooting', 'Ed
 
   @media (min-width: 860px) {
     .top .standing { position: absolute; right: var(--edge); bottom: -7%; width: min(38vw, 62svh); margin: 0; }
+    /* The washing line passes above the facts, never through them. */
+    .do-din-laundry .top .standing { bottom: 14%; }
     .top :global(.facts) { max-width: 62%; }
     .before, .people { grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; }
     .before .head { grid-column: 1 / 5; flex-direction: column; }
