@@ -19,7 +19,10 @@ function portable(face: SVGSVGElement) {
   s.querySelectorAll<SVGElement>('[data-mouth]').forEach((m) => { if (m.style.display !== 'inline') m.remove(); });
   s.querySelectorAll('[data-kind]').forEach((m) => m.remove());
   s.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-  s.setAttribute('width', '900'); s.setAttribute('height', '900');
+  // Three times as wide as the face, so the washing line can leave the picture on both sides.
+  const [x, y, w, h] = face.getAttribute('viewBox')!.split(' ').map(Number) as [number, number, number, number];
+  s.setAttribute('viewBox', `${x - w} ${y} ${w * 3} ${h}`);
+  s.setAttribute('width', '2700'); s.setAttribute('height', '900');
   s.setAttribute('overflow', 'visible');
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(s))}`;
 }
@@ -37,7 +40,7 @@ export async function paint(job: Job): Promise<HTMLCanvasElement> {
 
   const img = new Image(); img.src = portable(job.face); await img.decode();
   const big = job.voice === 'peg' ? 620 : 660;
-  g.drawImage(img, W - big - 10, H - big - 78, big, big);
+  g.drawImage(img, W - big * 2 - 10, H - big - 78, big * 3, big);
 
   // Set the line as large as it will go in the space above the face.
   const words = letter(job.voice, job.line);
@@ -56,7 +59,7 @@ export async function paint(job: Job): Promise<HTMLCanvasElement> {
     if (row.words.length) rows.push(row);
     // A long last row would run into the top of the face, so it has to stop sooner.
     const last = rows.at(-1)!.words.reduce((a, w) => a + w.w, 0);
-    if (rows.reduce((a, r) => a + r.h, 0) < (last > 420 ? 470 : 545)) break;
+    if (rows.reduce((a, r) => a + r.h, 0) < (last > 420 ? 470 : 522)) break;
   }
   g.fillStyle = on; g.textBaseline = 'alphabetic';
   g.font = "700 38px 'Schibsted Grotesk Variable', sans-serif";
