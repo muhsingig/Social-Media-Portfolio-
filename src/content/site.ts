@@ -24,7 +24,7 @@ import type { Brand, Line, Message, Situation, Testimonial, VoiceId, WallPiece }
 
 /* 1. PERSON ----------------------------------------------------------- */
 export const person = {
-  name: 'Alex Rowe',
+  name: 'Kiran Sathe',
   title: 'Social Media Manager',
   pitch: 'Every brand can post. I make them worth talking to.',
   /** One plain sentence, for people in a hurry. */
@@ -230,7 +230,7 @@ export const situations: Situation[] = [
       { reply: 'Say what went wrong, say sorry for it, and message them first.', then: 'Yes. They shouldn’t have to do one more thing.' },
     ],
     mine: {
-      reply: "You asked for two lower berths and got two uppers, and then nobody answered the phone for three hours. Your mother sat up all night. I’m sorry. I’ve just messaged you, and Farah from bookings is ringing you now, so you don’t have to chase us again. Alex, for Late Checkout",
+      reply: "You asked for two lower berths and got two uppers, and then nobody answered the phone for three hours. Your mother sat up all night. I’m sorry. I’ve just messaged you, and Farah from bookings is ringing you now, so you don’t have to chase us again. Kiran, for Late Checkout",
       why: "It repeats what happened in plain words, so they know a person read it. No joke, no character, a real name at the end. Everyone else reading learns what we do when we’re wrong.",
       next: ['Before replying, find the booking and the call log. It takes two minutes.', 'Check the berths for the journey home.', 'Message them first, with what we already know, so nobody has to repeat it all.', 'Farah rings straight away, with permission to refund the berth on the spot.', 'Pause the cheerful post due at eleven.', "Two days later, ask how their mother is. Don’t ask them to edit the comment.", 'Tell the team why the phone rang out for three hours. That’s the real problem.'],
     },
@@ -453,7 +453,7 @@ export const brands: Brand[] = [
       before: 'All true.',
       people: 'We know them by their collars.',
       sheet: "It’s one page. It was free.",
-      flop: 'That was us. No. That was Alex.',
+      flop: 'That was us. No. That was Kiran.',
       result: '61. We counted on paper.',
     },
     before: {
@@ -493,7 +493,7 @@ export const brands: Brand[] = [
       what: 'It rained for nine days, nobody came, and I got nervous. I made an offer. Fifty per cent off, in a yellow star, with an exclamation mark. Three people came. Two of them only wanted to check whether the page had been hacked.',
       number: '3 customers, 2 of them worried',
       lesson: 'This one was me, not the client. I had written a voice people believed, and then I shouted over it.',
-      next: 'We posted: “There is no sale. That was Alex.” It’s still the most shared thing on the page.',
+      next: 'We posted: “There is no sale. That was Kiran.” It’s still the most shared thing on the page.',
     },
     results: [
       { what: 'New customers who came because of a post', before: '0', after: '61', platform: 'The shop’s notebook', period: 'Mar to Jul 2026. Before that the page was one photo of a closed shutter', formula: 'The owner asked every new customer how they had heard of the shop, and 61 said Instagram or a forwarded WhatsApp. There were 84 new customers in all. The owner’s guess for the same months of 2025 is about 20', traffic: 'organic' },
@@ -609,7 +609,7 @@ export const brands: Brand[] = [
       ] },
       { note: 'Out of character, because she needed a real answer.', turns: [
         { who: 'them', text: 'my father is 78 and has a bad knee. is it too much walking?' },
-        { who: 'brand', text: 'Honestly, the Ratnagiri house is easier than the hill cottage. It has four steps, a rail and a ground-floor bathroom. The hill has thirty-one steps. We can send you photos of every step in either one before you decide. Alex' },
+        { who: 'brand', text: 'Honestly, the Ratnagiri house is easier than the hill cottage. It has four steps, a rail and a ground-floor bathroom. The hill has thirty-one steps. We can send you photos of every step in either one before you decide. Kiran' },
       ] },
     ],
     flop: {
@@ -741,19 +741,19 @@ export const wall = {
 /* 7. ABOUT ------------------------------------------------------------ */
 export const about = {
   sample: true,
-  /** What the characters say about their manager. "They" is used for Alex. Change it if you need to. */
+  /** What the characters say about their manager. "They" is used for Kiran. Change it if you need to. */
   gossip: {
-    kettle: 'So Alex reads every comment out loud before replying. In the voices. On the train. Guess how many seats that gets you.',
-    bank: "Alex once explained a joke to Compliance for forty minutes. It was approved as ‘not unfunny’. I have filed it under Wins.",
-    sneaker: "alex has a running app, last run 2023, i check every morning, i’m not angry",
-    suitcase: 'Alex packs three chargers and no socks. I carry both facts.',
-    palette: 'Alex has four thousand photographs of me and one of Alex, blurred. That is the correct ratio.',
-    peg: "Alex’s cream shirt was white. It was chai. We said so at the time.",
+    kettle: 'So Kiran reads every comment out loud before replying. In the voices. On the train. Guess how many seats that gets you.',
+    bank: "Kiran once explained a joke to Compliance for forty minutes. It was approved as ‘not unfunny’. I have filed it under Wins.",
+    sneaker: "kiran has a running app, last run 2023, i check every morning, i’m not angry",
+    suitcase: 'Kiran packs three chargers and no socks. I carry both facts.',
+    palette: 'Kiran has four thousand photographs of me and one of Kiran, blurred. That is the correct ratio.',
+    peg: "Kiran’s cream shirt was white. It was chai. We said so at the time.",
   } as Record<VoiceId, string>,
   /** Shown in the empty frame until /public/portrait.jpg exists. */
-  noPortrait: 'Alex was asked for a photo. Alex asked if a kettle would do.',
+  noPortrait: 'Kiran was asked for a photo. Kiran asked if a kettle would do.',
   bio: [
-    "I’m Alex. I look after what brands say online and, more importantly, what they say back.",
+    "I’m Kiran. I look after what brands say online and, more importantly, what they say back.",
     'I started by answering comments for a bakery, where I learnt that someone who is furious about a cake is usually furious about something that happened before the cake. I still work that way. Before I write a word for a brand I read a few hundred of its comments, and I ring the person who answers its phone, because they always know.',
     "Then I work out how it would talk if it were sitting next to you, plan a month of that, make it, and stay around after it goes out. I also spend a surprising amount of time deciding not to post.",
   ],

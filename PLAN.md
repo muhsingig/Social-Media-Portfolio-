@@ -28,7 +28,7 @@ SVG artwork is rendered on the server only; the browser gets small pose tables, 
 3. The hero's name, title and pitch are normal text from the first paint. The giant name is decoration.
 4. All sample brands are fictional and carry `sample: true`.
 5. No portrait is invented. Until `public/portrait.jpg` exists the frame is empty and the cast says so.
-6. The gossip uses "they" for Alex. Change it in `site.ts`.
+6. The gossip uses "they" for Kiran. Change it in `site.ts`.
 7. The design-taste skill's page inspector is used as an extra check. Its dealt art direction is not used,
    because the brief already sets one.
 

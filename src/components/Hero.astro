@@ -239,7 +239,7 @@ const longest = Math.max(...parts.map((p) => p.length));
     // Keep to real time, even on a slow phone. The visitor is waiting.
     gsap.ticker.lagSmoothing(0);
     // Five seconds is the promise. If the device is running late, go straight to the name.
-    gsap.delayedCall(Math.max(0, 4.5 - performance.now() / 1000), () => { if (running) finish(false); });
+    setTimeout(() => { if (running) finish(false); }, Math.max(0, 4150 - performance.now()));
     await Promise.race([document.fonts.ready, pause(0.2)]);
     if (!running) return;
     // 1. Everyone at once, looking at each other and not at you.
