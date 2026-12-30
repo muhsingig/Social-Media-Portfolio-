@@ -1,7 +1,7 @@
 import type { Rig } from '../../scripts/actor.ts';
 /** The new one. Nobody has told it who it is yet, so it is mostly eyes. */
 export const envelope: Rig = {
-  id: 'envelope', beat: 96, rest: 300, gaze: [15, 14],
+  id: 'envelope', beat: 96, rest: 1, gaze: [15, 14],
   pivots: { all: [300, 560], flap: [300, 206], jaw: [300, 330], letter: [300, 340], string: [300, 260], 'eye-l': [190, 262], 'eye-r': [412, 256] },
   faces: {
     listening: { 'lid-l': { y: 12 }, 'lid-r': { y: 12 }, letter: { y: 40 } },

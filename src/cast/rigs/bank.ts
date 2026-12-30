@@ -1,7 +1,7 @@
 import type { Rig } from '../../scripts/actor.ts';
 /** The institution. Moves as little as a building should. Its shutters are slow and so is it. */
 export const bank: Rig = {
-  id: 'bank', beat: 108, rest: 360, gaze: [18, 11],
+  id: 'bank', beat: 108, rest: 1.3, gaze: [18, 11],
   pivots: { all: [300, 574], 'brow-l': [300, 44], 'brow-r': [300, 44], coin: [338, 522], knob: [300, 32] },
   faces: {
     listening: { 'lid-l': { y: 22 }, 'lid-r': { y: 22 }, coin: { o: 0, y: -70 } },

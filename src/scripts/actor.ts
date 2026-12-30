@@ -12,7 +12,7 @@ export type Pose = Record<string, Move>;
 
 export interface Rig {
   id: string;
-  /** Length of one mouth shape in ms, and how long it rests at punctuation. */
+  /** beat: length of one mouth shape in ms. rest: how much it stretches a pause (1 is normal). */
   beat: number;
   rest: number;
   /** How far the pupils travel. */

@@ -1,0 +1,16 @@
+---
+import Page from '../layouts/Page.astro';
+import Bar from '../components/Bar.astro';
+import Hero from '../components/Hero.astro';
+import Voices from '../components/Voices.astro';
+import Foot from '../components/Foot.astro';
+import { person } from '../content/site.ts';
+---
+<Page title={`${person.name}, ${person.title}`} description={`${person.pitch} ${person.plain}`} image="/og/home.png" imageAlt={`Six objects with faces, all talking at once. ${person.name}, ${person.title}.`} theme="#FF7A1A">
+  <Bar home />
+  <main id="main">
+    <Hero />
+    <Voices />
+  </main>
+  <Foot />
+</Page>

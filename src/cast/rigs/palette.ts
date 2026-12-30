@@ -1,7 +1,7 @@
 import type { Rig } from '../../scripts/actor.ts';
 /** The vain one. Half-closed is its natural state. The lips do as little as possible. */
 export const palette: Rig = {
-  id: 'palette', beat: 98, rest: 340, gaze: [20, 14],
+  id: 'palette', beat: 98, rest: 1.2, gaze: [20, 14],
   pivots: { all: [300, 570], mirror: [300, 330], shine: [300, 232], lips: [300, 490], 'brow-l': [130, 350], 'brow-r': [470, 350], 'lash-l': [182, 414], 'lash-r': [418, 414] },
   faces: {
     listening: { all: { r: -2 }, 'lid-l': { y: 36 }, 'lid-r': { y: 40 }, 'brow-r': { y: -6 } },

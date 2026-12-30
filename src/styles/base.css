@@ -43,3 +43,5 @@ a:hover { text-decoration-thickness: .2em; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* Swap pieces and accessories stay hidden until an actor picks one. */
+[data-mouth], [data-kind] { display: none; }

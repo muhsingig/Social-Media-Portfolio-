@@ -1,7 +1,7 @@
 import type { Rig } from '../../scripts/actor.ts';
 /** The one that is always leaving. Laces are eyebrows, and they never hold still. */
 export const sneaker: Rig = {
-  id: 'sneaker', beat: 54, rest: 90, gaze: [11, 10],
+  id: 'sneaker', beat: 54, rest: 0.3, gaze: [11, 10],
   pivots: { all: [300, 570], tongue: [302, 392], 'brow-l': [226, 216], 'brow-r': [380, 212], 'lid-l': [226, 216], 'lid-r': [380, 212] },
   faces: {
     listening: { all: { r: -2 }, 'lid-l': { y: 14 }, 'lid-r': { y: 12 }, 'brow-l': { r: -12 }, 'brow-r': { r: 4 }, tongue: { sy: 0.7, sx: 0.88 } },

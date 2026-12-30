@@ -3,9 +3,13 @@
 import { art } from '../cast/art/index.ts';
 interface Props { id: keyof typeof art; class?: string; expression?: string; mouth?: string }
 const { id, class: cls = '', expression = 'listening', mouth = 'shut' } = Astro.props;
-const { viewBox, svg } = art[id];
-// Clip paths need a different id each time the same face appears on a page.
-const uid = `${id}${Math.random().toString(36).slice(2, 7)}`;
-const markup = svg.replaceAll('%%', uid).replaceAll(`data-mouth="${mouth}"`, `data-mouth="${mouth}" style="display:inline"`);
+const { viewBox, svg, defs } = art[id];
+// The fixed parts of a drawing are sent once per page. Every other copy of the face points at them.
+const page = Astro.locals as { drawn?: Set<string>; copies?: number };
+page.drawn ??= new Set();
+page.copies = (page.copies ?? 0) + 1;
+const first = !page.drawn.has(id);
+page.drawn.add(id);
+const markup = (first ? `<defs>${defs.join('')}</defs>` : '') + svg.replaceAll('%%', `${id}${page.copies}`).replaceAll(`data-mouth="${mouth}"`, `data-mouth="${mouth}" style="display:inline"`);
 ---
 <svg class:list={['face', cls]} data-face={id} data-expression={expression} viewBox={viewBox} aria-hidden="true" focusable="false" set:html={markup} />

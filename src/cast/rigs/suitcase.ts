@@ -1,7 +1,7 @@
 import type { Rig } from '../../scripts/actor.ts';
 /** The tired one. Opens its lid about as far as it has to. */
 export const suitcase: Rig = {
-  id: 'suitcase', beat: 128, rest: 420, gaze: [12, 7],
+  id: 'suitcase', beat: 128, rest: 1.5, gaze: [12, 7],
   pivots: { all: [300, 550], top: [60, 380], low: [300, 420], sock: [300, 384], 'lid-l': [186, 224], 'lid-r': [412, 226] },
   faces: {
     listening: { 'lid-l': { sy: 0.62 }, 'lid-r': { sy: 0.56 }, sock: { y: -84 } },

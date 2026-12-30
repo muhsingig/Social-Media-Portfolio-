@@ -1,7 +1,7 @@
 import type { Rig } from '../../scripts/actor.ts';
 /** The honest one. One eye, two jaws and no idea what tact is. */
 export const peg: Rig = {
-  id: 'peg', beat: 74, rest: 260, gaze: [30, 26],
+  id: 'peg', beat: 74, rest: 0.9, gaze: [30, 26],
   pivots: { all: [244, 440], 'jaw-l': [0, 0], 'jaw-r': [0, 0], 'lid-l': [0, 0], 'low-l': [0, 0], 'brow-l': [0, 0] },
   faces: {
     listening: { 'brow-l': { x: -34, y: -54, r: -4 }, 'lid-l': { x: 9, y: 14 } },
