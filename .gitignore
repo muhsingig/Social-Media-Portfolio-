@@ -5,3 +5,6 @@ dist
 shots
 .env
 *.log
+
+.vercel
+.env*

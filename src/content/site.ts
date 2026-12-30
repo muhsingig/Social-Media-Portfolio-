@@ -40,7 +40,7 @@ export const person = {
   /** The three brands shown on the one-page quick version, strongest first. */
   quick: ['chugli-chai', 'fairly-national-bank', 'do-din-laundry'],
   /** The public web address. Needed for link previews. */
-  url: 'https://example.com',
+  url: 'https://social-media-portfolio-tau.vercel.app',
 };
 
 /* 2. CHATTER ---------------------------------------------------------- */
