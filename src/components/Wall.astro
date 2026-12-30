@@ -79,14 +79,17 @@ const items: Item[] = [...wall.pieces.map((piece, i) => ({ day: piece.day, piece
   .hook { font: 400 1rem/1.08 'Caprasimo', Georgia, serif; overflow-wrap: break-word; }
   .day { font: 400 1.35rem/1 var(--head); }
   .funny { --p: var(--tangerine); } .talk { --p: var(--butter); } .useful { --p: var(--mint); } .sell { --p: var(--rose); }
-  .paper svg { position: absolute; right: 2%; top: 4%; width: 56%; height: auto; }
-  .story svg { width: 64%; }
-  .carousel svg { width: 44%; top: 8%; } .carousel.shaped .hook { max-width: 66%; }
+  /* The picture gets whatever the words leave, so the two can never collide. */
+  .shaped button { display: grid; grid-template: 'day art' minmax(0, 1fr) 'hook hook' auto / auto minmax(0, 1fr); }
+  .shaped .day { grid-area: day; align-self: start; } .shaped .hook { grid-area: hook; }
+  .paper svg { grid-area: art; justify-self: end; width: 100%; height: 100%; min-height: 0; overflow: visible; }
+  .carousel.shaped button { grid-template: 'day art' auto 'hook art' minmax(0, 1fr) / 1.25fr 1fr; }
+  .carousel.shaped .hook { align-self: end; }
   .paper .day, .paper .hook { position: relative; }
   .paper img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
   /* The date hangs off the corner, so it never covers the picture. */
   .pictured button { clip-path: none; }
-  .pictured .day { background: var(--white); align-self: flex-start; padding: .12em .28em .16em; margin: -1.65rem 0 0 -1.15rem; rotate: -4deg; }
+  .pictured .day { position: absolute; left: 0; top: 0; translate: -28% -66%; background: var(--white); padding: .12em .28em .16em; rotate: -4deg; }
   .pictured .hook { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   /* Five kinds of paper. */
   .reel { width: calc(var(--u) * 1.12); height: calc(var(--u) * 1.72); }
@@ -118,8 +121,8 @@ const items: Item[] = [...wall.pieces.map((piece, i) => ({ day: piece.day, piece
   .held :focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 3px var(--white); }
   .held-art:empty { display: none; }
   .held-art { margin-bottom: 1.3rem; }
-  .held-art :global(img) { width: auto; max-width: 100%; max-height: 52svh; display: block; }
-  .held-art :global(svg) { width: min(52%, 13rem); display: block; }
+  .held-art :global(img) { border: .7rem solid var(--white); width: auto; max-width: 100%; max-height: 52svh; display: block; }
+  .held-art :global(svg) { width: min(72%, 19rem); display: block; overflow: visible; }
   .held-when { font-weight: 600; }
   .held-hook { font: 400 clamp(2.1rem, 1.3rem + 3.6vw, 4rem)/1.02 'Caprasimo', Georgia, serif; margin: 1.4rem 0 1.2rem; text-wrap: balance; }
   .held-caption { font-size: var(--lead); line-height: 1.38; }
@@ -130,7 +133,7 @@ const items: Item[] = [...wall.pieces.map((piece, i) => ({ day: piece.day, piece
     .held[data-wide] { width: min(calc(100vw - 6rem), 62rem); display: none; }
     .held[data-wide][open] { display: grid; grid-template-columns: auto 1fr; gap: 2.5rem; align-items: center; }
     .held[data-wide] .held-art { margin: 0; }
-    .held-art :global(img) { max-height: 70svh; }
+    .held-art :global(img) { max-height: 70svh; } .held-art :global(svg) { width: min(24rem, 32vw); }
     ul { --u: clamp(7.2rem, 9vw, 10.4rem); gap: 1.35rem 1.1rem; }
     .hook { font-size: 1.2rem; } .story .hook { font-size: 1.25rem; } .reel .hook { font-size: 1.65rem; } .post .hook { font-size: 1.5rem; } .carousel .hook { font-size: 1.5rem; }
     .paper button { padding: .8rem .85rem; } .day { font-size: 1.7rem; }
@@ -183,7 +186,7 @@ const items: Item[] = [...wall.pieces.map((piece, i) => ({ day: piece.day, piece
     at = i;
     const picture = root.querySelector(`[data-open='${i}'] :is(img, svg)`)?.cloneNode(true) as Element | undefined;
     art.replaceChildren(...(picture ? [picture] : []));
-    held.toggleAttribute('data-wide', picture instanceof HTMLImageElement);
+    held.toggleAttribute('data-wide', !!picture);
     const p = pieces[i]!;
     held.className = `held ${p.purpose} ${held.className.match(/astro-\S+/)?.[0] ?? ''}`;
     put('when', `${p.format === 'Comment' ? `${p.as ?? 'Post'}, made from a reply` : p.format}, ${p.day} ${month}. ${p.planned ? 'Planned.' : 'Not planned.'}`);

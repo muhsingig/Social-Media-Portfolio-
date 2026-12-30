@@ -1,8 +1,9 @@
 ---
 /** Draws one character. Artwork is added on the server, so the browser never downloads it as script. */
 import { art } from '../cast/art/index.ts';
-interface Props { id: keyof typeof art; class?: string; expression?: string; mouth?: string }
-const { id, class: cls = '', expression = 'listening', mouth = 'shut' } = Astro.props;
+import { rigs } from '../cast/rigs/index.ts';
+interface Props { id: keyof typeof art; class?: string; expression?: string; mouth?: string; /** For pages without the character script: draw the expression straight away. */ posed?: boolean }
+const { id, class: cls = '', expression = 'listening', mouth = 'shut', posed = false } = Astro.props;
 const { viewBox, svg, defs } = art[id];
 // The fixed parts of a drawing are sent once per page. Every other copy of the face points at them.
 const page = Astro.locals as { drawn?: Set<string>; copies?: number };
@@ -10,6 +11,16 @@ page.drawn ??= new Set();
 page.copies = (page.copies ?? 0) + 1;
 const first = !page.drawn.has(id);
 page.drawn.add(id);
-const markup = (first ? `<defs>${defs.join('')}</defs>` : '') + svg.replaceAll('%%', `${id}${page.copies}`).replaceAll(`data-mouth="${mouth}"`, `data-mouth="${mouth}" style="display:inline"`);
+/** The same poses the browser uses, written straight into the drawing. */
+function pose(svgText: string) {
+  const rig = rigs[id];
+  for (const [part, m] of Object.entries(rig.faces[expression as keyof typeof rig.faces] ?? {})) {
+    const [px, py] = rig.pivots[part] ?? [0, 0];
+    const to = [`translate(${m.x ?? 0} ${m.y ?? 0})`, m.r ? `rotate(${m.r} ${px} ${py})` : '', m.sx !== undefined || m.sy !== undefined ? `translate(${px} ${py}) scale(${m.sx ?? 1} ${m.sy ?? 1}) translate(${-px} ${-py})` : ''].filter(Boolean).join(' ');
+    svgText = svgText.replace(`data-part="${part}"`, `data-part="${part}" transform="${to}"${m.o !== undefined ? ` opacity="${m.o}"` : ''}`);
+  }
+  return svgText;
+}
+const markup = (first ? `<defs>${defs.join('')}</defs>` : '') + (posed ? pose(svg) : svg).replaceAll('%%', `${id}${page.copies}`).replaceAll(`data-mouth="${mouth}"`, `data-mouth="${mouth}" style="display:inline"`);
 ---
 <svg class:list={['face', cls]} data-face={id} data-expression={expression} viewBox={viewBox} aria-hidden="true" focusable="false" set:html={markup} />

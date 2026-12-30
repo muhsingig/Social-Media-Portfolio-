@@ -1,5 +1,5 @@
 /* Late Checkout: long flat bands, a low sun, one small thing drawn properly. Nothing is in a hurry. */
-import { C, FONT, bz, ln, o, p, seed, t, tube, words } from './kit.ts';
+import { C, FONT, bz, comb, ln, o, p, seed, t, tube, words } from './kit.ts';
 const { L, M, B, R, K, W } = C;
 const F = FONT.late;
 const S = '#74B3A8'; /* sea: halfway from lake to mint */
@@ -45,7 +45,7 @@ export function nothingHappens(u = 0) {
 export const lateCheckout: Record<string, string> = {
   'window-seat': (() => {
     seed(440);
-    const wx = 96; const wy = 96; const ww = 888; const wh = 880;
+    const wx = -200; const wy = -200; const ww = 1064; const wh = 1170; // It runs off the picture on two sides.
     const view = box(0, 0, 1080, 1100, R) + box(0, 470, 1080, 260, P) + o(356, 566, 168, 168, B) +
       p('M0 664C300 640 470 604 660 604C820 604 940 622 1080 640V1100H0Z', S) + p('M0 716Q560 700 1080 640V1100H0Z', L) +
       p('M0 744L1080 728V1100H0Z', R) + glint(356, 752, [[0, 0, 250], [16, 22, 176], [-10, 44, 104], [8, 66, 44]], B) +
@@ -57,8 +57,9 @@ export const lateCheckout: Record<string, string> = {
     const glass = slab(122, 402, R) + slab(196, 402, P) + o(gx + 148, gy + 236, 36, 36, B) +
       p(`M${gx + 24} ${gy + 252}L${gx + 100} ${gy + 240}L${gx + 196} ${gy + 262}V${gy + 402}H${gx + 31}Z`, S) + slab(270, 402, L) + slab(290, 402, R) + glint(gx + 148, gy + 296, [[0, 0, 52], [-4, 14, 30]], B) + slab(324, 402, M) + slab(350, 402, L) +
       hole(`M${gx} ${gy}H${gx + 220}L${gx + 200} ${gy + 426}H${gx + 20}Z`, `M${gx + 11} ${gy + 9}H${gx + 209}L${gx + 191} ${gy + 402}H${gx + 29}Z`, W) + slab(118, 128, W) + p(`M${gx + 34} ${gy + 30}h12l12 340h-10Z`, W);
-    return view + box(wx, 236, ww, 14, W) + box(wx, 250, ww, 7, K) + box(508, 257, 64, 13, W) +
+    return view + box(wx, 236, ww, 14, W) + box(wx, 250, ww, 7, K) +
       hole('M0 0H1080V1350H0Z', rr(wx, wy, ww, wh, 92), M) + hole(rr(wx - 26, wy - 26, ww + 52, wh + 52, 116), rr(wx, wy, ww, wh, 92), W) + hole(rr(wx - 7, wy - 7, ww + 14, wh + 14, 98), rr(wx, wy, ww, wh, 92), K) +
+      p('M934 -10H1080V1000H908Q944 640 934 -10Z', L) + p('M934 -10H1080V1000H1066Q1010 620 1022 -10Z', S) + comb(ln(962, 0, 962, 980), ln(984, 0, 988, 980), 15, 9, K) +
       box(0, 1000, 1080, 46, W) + box(0, 1046, 1080, 12, S) + p(`M${gx + 20} 1014H${gx + 200}L${gx + 262} 1046H${gx + 66}Z`, M) + glass +
       words(96, 1184, 'Window seat, 6:10 pm', 62, F, K) + words(96, 1256, 'Late Checkout. Slow holidays by train.', 36, F, K);
   })(),

@@ -46,6 +46,12 @@ const mail = `mailto:${person.email}`;
   @media (max-width: 899px) { .inside { gap: 1.1rem; } .asleep .words { min-height: 0; } .who { width: min(52vw, 22svh); } }
   .first { font-size: clamp(1.75rem, 1.2rem + 2.1vw, 3.1rem); }
   .first:empty { display: none; }
+  /* Each way of talking has its own way of being set. */
+  [data-tone='warm'] .first { font: 700 italic clamp(1.75rem, 1.2rem + 2.1vw, 3.1rem)/1.2 var(--read); letter-spacing: -.02em; }
+  [data-tone='cheeky'] .first { font: 800 clamp(1.8rem, 1.2rem + 2.2vw, 3.2rem)/1.12 var(--read); letter-spacing: -.035em; rotate: -2deg; }
+  [data-tone='cheeky'] .first :global(.w:nth-child(3n)) { translate: 0 -.07em; rotate: 3deg; } [data-tone='cheeky'] .first :global(.w:nth-child(3n + 1)) { rotate: -2deg; }
+  [data-tone='calm'] .first { font: 400 clamp(1.6rem, 1.1rem + 1.8vw, 2.7rem)/1.45 var(--read); letter-spacing: .005em; word-spacing: .12em; }
+  [data-tone='blunt'] .first { font: 400 clamp(1.6rem, 1.1rem + 1.9vw, 2.8rem)/1.1 var(--head); letter-spacing: -.02em; }
   .ask { display: grid; gap: 1.6rem; }
   fieldset { border: 0; padding: 0; min-width: 0; }
   legend { font: 800 var(--lead)/1.2 var(--read); letter-spacing: -.02em; padding: 0; margin-bottom: .75rem; }

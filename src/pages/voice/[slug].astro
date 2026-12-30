@@ -35,7 +35,7 @@ const longest = Math.max(1, ...b.results.map((r) => (b.confidential ? (r.range ?
 <Page title={`${label}: ${headline}`} description={`${label}, ${b.year}. ${b.role}. ${headline}.`} image={`/og/${b.slug}.png`} imageAlt={`${label}. ${headline}.`} theme={b.colour}>
   <div class:list={['case', b.slug]} data-voice={b.character} data-block style={`--block:${b.colour};--on:${b.ink}`}>
     <Bar />
-    <main id="main">
+    <main id="main" style={`--sheet:${b.colour}`}>
       <header class:list={['top', { 'on-dark': dark }]}>
         <div class="wrap">
           <h1><span class="who">{label}</span> <span class="what">{headline}</span></h1>
@@ -173,12 +173,14 @@ const longest = Math.max(1, ...b.results.map((r) => (b.confidential ? (r.range ?
   .top :global(.facts) { max-width: 68rem; }
   .showing { width: min(70vw, 34svh); justify-self: end; margin: 1.5rem calc(var(--edge) * -1) calc(clamp(1.5rem, 3vw, 2.5rem) * -1) 0; }
 
+  /* Every brand is printed on its own paper. */
+  main { background: color-mix(in srgb, var(--sheet) 15%, var(--white)); }
   section { padding-block: calc(var(--gap) * .5); }
   .lead { font-size: var(--lead); line-height: 1.38; max-width: 34em; }
   h2 { margin-bottom: clamp(1.25rem, 2.5vw, 2.5rem); }
 
   /* The character perches in the corner of whichever heading you have reached. The space for it is always kept, so nothing is ever covered. */
-  .head { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; align-content: end; gap: .3rem 2.2rem; margin-bottom: clamp(1.25rem, 2.5vw, 2.5rem); }
+  .head { position: relative; display: flex; flex-direction: column; justify-content: end; align-items: start; gap: .8rem; margin-bottom: clamp(1.25rem, 2.5vw, 2.5rem); }
   [data-voice] .head { --perch: clamp(4.6rem, 9vw, 8.5rem); padding-right: calc(var(--perch) + 1rem); min-height: var(--perch); }
   .drawn { max-width: 36em; margin: calc(clamp(1.25rem, 2.5vw, 2.5rem) * -.5) 0 clamp(1.5rem, 3vw, 2.5rem); }
   .head h2 { margin-bottom: 0; }
@@ -240,6 +242,8 @@ const longest = Math.max(1, ...b.results.map((r) => (b.confidential ? (r.range ?
   .on a { display: flex; align-items: center; gap: 1.5rem; padding: 1.5rem var(--edge); font: 400 var(--h2)/1.05 var(--head); text-decoration: none; letter-spacing: -.02em; }
   .on a:hover span { text-decoration: underline; }
   .on a :global(.face) { width: clamp(6rem, 15vw, 13rem); flex: none; }
+  /* The washing line comes in from the left and is tied off before the words. */
+  .on a :global([data-face='peg']) { clip-path: inset(-10% 0 -10% -100vw); }
   .on .hello { background: var(--white); color: var(--ink); font: 700 var(--lead)/1.3 var(--read); text-decoration: underline; overflow-wrap: anywhere; }
 
   .corner { display: none; }
@@ -254,7 +258,7 @@ const longest = Math.max(1, ...b.results.map((r) => (b.confidential ? (r.range ?
     .do-din-laundry .top .standing { bottom: 14%; }
     .top :global(.facts) { max-width: 62%; }
     .before, .people { grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; }
-    .before .head { grid-column: 1 / 5; flex-direction: column; align-content: start; align-self: start; padding-right: 0; }
+    .before .head { grid-column: 1 / 5; justify-content: start; align-self: start; padding-right: 0; }
     .before .head > .corner { position: static; margin-top: .8rem; }
     .before .lead { grid-column: 5 / 13; }
     .before ul { grid-column: 5 / 13; }

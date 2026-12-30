@@ -21,7 +21,7 @@ const top = person.quick.map((s) => brands.find((b) => b.slug === s)).filter((b)
       <h2 id="q1">Three brands, three results</h2>
       <ul>{top.map((b) => (
         <li>
-          {b.character && <div class="tile" style={`background:${b.colour}`}><Face id={b.character} expression="smug" /></div>}
+          {b.character && <div class="tile" style={`background:${b.colour}`}><Face id={b.character} expression="listening" posed /></div>}
           <div>
             <h3>{labelOf(b)} {b.sample && <span class="sample">Sample</span>}</h3>
             <p class="result">{headlineOf(b)}</p>

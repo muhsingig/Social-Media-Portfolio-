@@ -87,7 +87,7 @@ export const doDinLaundry: Record<string, string> = {
       sign(84, 176, 'Stains we', 150, B, { deep: 15 }) + sign(84, 326, 'have lost to', 150, W, { deep: 15 }) +
       o(906, 138, 100, 94, W) + o(909, 136, 86, 81, V) + words(909, 153, 'धुलाई', 58, H, W, { a: 'middle', w: 800 }) +
       row(694, 'Haldi', '37', 236, 312, 22) + pull(112, 744, 560, 736, 13, W) + row(886, 'Ink', '12', 160, 200, 14) + splat(600, 834, 66, 8, N) + row(1034, 'Paan', '9', 128, 150, 11) + splat(596, 990, 48, 9, V) +
-      sign(104, 1154, 'Love', 100, V) + kiss + sign(976, 1154, '1', 112, V, { a: 'end' }) +
+      sign(104, 1154, 'Lipstick', 100, V) + kiss + sign(976, 1154, '1', 112, V, { a: 'end' }) +
       box(0, 1206, 1080, 144, L) + pull(-20, 1208, 1090, 1205, 12, W, 0.2) + words(540, 1288, 'Do Din Laundry, near Matunga station', 50, F, B, { a: 'middle' });
   })(),
 
