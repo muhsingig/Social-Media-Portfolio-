@@ -1,0 +1,24 @@
+---
+import Page from '../layouts/Page.astro';
+import Bar from '../components/Bar.astro';
+import Face from '../components/Face.astro';
+import Say from '../components/Say.astro';
+---
+<Page title="That page isn’t here" description="That page isn’t here." image="/og/home.png" imageAlt="" noindex theme="#1F6F8B">
+  <Bar />
+  <main id="main" class="lost on-dark" data-voice="suitcase">
+    <div class="who"><Face id="suitcase" expression="sulking" /></div>
+    <div>
+      <h1 class="sr">That page isn’t here</h1>
+      <Say voice="suitcase" text="You are lost. I have been lost for years. It is quieter." />
+      <p class="back"><a href="/">Take me home</a></p>
+    </div>
+  </main>
+</Page>
+<style>
+  .lost { background: var(--block); color: var(--on); min-height: calc(100svh - 3.5rem); padding: 3rem var(--edge); display: grid; gap: 2rem; align-content: center; }
+  .who { width: min(70vw, 45svh); }
+  .say { font-size: clamp(1.8rem, 1rem + 3.5vw, 4.5rem); max-width: 14em; }
+  .back { margin-top: 1.5rem; font-weight: 700; font-size: var(--lead); }
+  @media (min-width: 860px) { .lost { grid-template-columns: auto 1fr; align-items: center; gap: 5vw; } }
+</style>

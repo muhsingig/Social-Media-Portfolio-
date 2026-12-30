@@ -15,7 +15,7 @@
   --huge: clamp(2.6rem, 1rem + 7vw, 8.5rem);
 
   --edge: clamp(1.125rem, 0.6rem + 2.2vw, 3rem);
-  --gap: clamp(5rem, 3rem + 8vw, 11rem);
+  --gap: clamp(4.5rem, 3rem + 5vw, 8rem);
 }
 
 /* How each voice looks when it speaks. */

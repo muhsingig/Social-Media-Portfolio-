@@ -1,0 +1,107 @@
+---
+/** Pick an ordinary message. All six say it, one after another. */
+import Face from './Face.astro';
+import Say from './Say.astro';
+import { brands, messages, person } from '../content/site.ts';
+import type { VoiceId } from '../content/types.ts';
+const cast: VoiceId[] = ['kettle', 'bank', 'sneaker', 'suitcase', 'palette', 'peg'];
+const brand = (id: VoiceId) => brands.find((b) => b.character === id)!;
+const first = messages[0]!;
+---
+<section id="six-ways" aria-labelledby="six-title" data-six>
+  <div class="wrap top">
+    <h2 id="six-title">Say it six ways</h2>
+    <div class="pick" role="group" aria-label="Pick an ordinary message">
+      {messages.map((m, i) => <button type="button" data-message={m.id} aria-pressed={i === 0 ? 'true' : 'false'}>{m.plain}</button>)}
+    </div>
+  </div>
+  <ul class="ways" aria-live="off">
+    {cast.map((id) => (
+      <li data-voice={id} class:list={[id, { 'on-dark': brand(id).ink === '#FFFFFF' }]}>
+        <div class="who"><Face id={id} /></div>
+        <div class="line">
+          <Say voice={id} text={first.says[id]} class="said" />
+          <p class="by">{brand(id).name} <button type="button" class="save" data-save aria-label={`Save ${brand(id).name}’s line as a picture`}>Save as a picture</button></p>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <p class="sr" aria-live="polite" data-six-live></p>
+  <script type="application/json" data-six-lines set:html={JSON.stringify({ messages, names: Object.fromEntries(cast.map((c) => [c, brand(c).name])), sample: brands.some((b) => b.sample), by: person.name, site: person.url.replace(/^https?:\/\//, '') }).replace(/</g, '\\u003c')} />
+</section>
+
+<style>
+  .top { padding-block: var(--gap) clamp(2rem, 3vw, 3rem); display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+  .pick { display: flex; flex-wrap: wrap; gap: .55rem .5rem; }
+  .pick button { border: 0; background: none; box-shadow: inset 0 0 0 3px var(--ink); padding: .55em .85em .6em; font-weight: 700; font-size: clamp(1.05rem, 1rem + .5vw, 1.4rem); line-height: 1.2; min-height: 2.75rem; }
+  .pick button:nth-child(3n) { rotate: -.8deg; } .pick button:nth-child(3n + 1) { rotate: .6deg; }
+  .pick button:hover { background: var(--butter); }
+  .pick button[aria-pressed='true'] { background: var(--ink); color: var(--white); }
+
+  .ways { display: grid; }
+  .ways li { position: relative; background: var(--block); color: var(--on); display: grid; grid-template-columns: clamp(7.4rem, 36vw, 13rem) 1fr; gap: .7rem; align-items: center; padding: 1.35rem var(--edge) 1.1rem; min-height: 13.5rem; overflow: hidden; }
+  .ways li:nth-child(even) { grid-template-columns: 1fr clamp(7.4rem, 36vw, 13rem); }
+  .ways li:nth-child(even) .who { order: 2; }
+  .said { font-size: clamp(1.4rem, 1.02rem + 1.75vw, 2.3rem); min-height: 5.2em; display: grid; align-content: center; }
+  .by { font-size: 1rem; font-weight: 600; margin-top: .5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.1rem; }
+  .save { background: none; border: 0; padding: .65rem 0; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+  .save:hover { text-decoration-thickness: .18em; }
+  .ways li:nth-child(odd) .who { margin-left: -1.2rem; } .ways li:nth-child(even) .who { margin-right: -1.2rem; }
+
+  @media (min-width: 900px) {
+    .ways { grid-template-columns: 1fr 1fr; }
+    .ways li, .ways li:nth-child(even) { grid-template-columns: min(19vw, 33svh) 1fr; gap: 1.8rem; min-height: calc((100svh - 3.5rem) / 3); padding-block: .8rem .6rem; }
+    .ways li:nth-child(n) .who { order: 0; margin-inline: 0; }
+    /* Two of them have come too close, as always. */
+    .ways .palette .who { scale: 1.12; } .ways .sneaker .who { rotate: -5deg; scale: 1.1; }
+    .said { font-size: clamp(1.35rem, min(2.15vw, 3.9svh), 3rem); }
+  }
+</style>
+
+<script>
+  import { actorFor, onArrive, speak } from '../scripts/cast.ts';
+  import { still } from '../scripts/actor.ts';
+  import type { Message, VoiceId } from '../content/types.ts';
+  const root = document.querySelector<HTMLElement>('[data-six]')!;
+  const live = root.querySelector<HTMLElement>('[data-six-live]')!;
+  const data = JSON.parse(root.querySelector('[data-six-lines]')!.textContent!) as { messages: Message[]; names: Record<VoiceId, string>; sample: boolean; by: string; site: string };
+  const rows = [...root.querySelectorAll<HTMLElement>('.ways li')].map((el) => ({ el, id: el.dataset['voice'] as VoiceId, said: el.querySelector<HTMLElement>('.said')!, actor: actorFor(el.querySelector('svg.face')) }));
+  let now = data.messages[0]!;
+  let turn = 0;
+  let begun = false;
+
+  async function sayAll(m: Message) {
+    now = m; begun = true;
+    const mine = ++turn;
+    rows.forEach((r) => { r.actor?.quiet(); r.actor?.face('listening'); r.said.innerHTML = ''; });
+    live.textContent = rows.map((r) => `${data.names[r.id]}: ${m.says[r.id]}`).join(' ');
+    for (const [i, r] of rows.entries()) {
+      if (mine !== turn) return;
+      // The ones still waiting look at whoever is talking. It's only polite.
+      rows.forEach((o) => { if (o !== r) o.actor?.lookAtElement(r.el.querySelector('.who')!); });
+      r.actor?.look(0.6, 0.1);
+      if (r.actor) r.actor.tempo = 1.9;
+      await speak(r.actor, r.said, r.id, m.says[r.id]);
+      if (mine !== turn) return;
+      if (!still()) { r.actor?.face('smug'); rows[(i + 5) % 6]?.actor?.face('listening'); await new Promise((k) => setTimeout(k, 120)); }
+    }
+  }
+  root.querySelectorAll<HTMLButtonElement>('[data-message]').forEach((b) => b.addEventListener('click', () => {
+    root.querySelectorAll('[data-message]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    void sayAll(data.messages.find((m) => m.id === b.dataset['message'])!);
+  }));
+  // Until you pick, they have already said the first one. Nothing is empty while you scroll past.
+  onArrive(root.querySelector('.ways')!, () => { if (begun) return; rows.forEach((r, i) => setTimeout(() => { if (!begun) { r.actor?.face(i % 2 ? 'listening' : 'smug'); } }, i * 160)); }, 0.15);
+
+  root.querySelectorAll<HTMLButtonElement>('[data-save]').forEach((b) => b.addEventListener('click', async () => {
+    const r = rows.find((x) => x.el.contains(b))!;
+    const was = b.textContent;
+    b.textContent = 'Drawing it…';
+    try {
+      const { savePicture } = await import('../scripts/save.ts');
+      const how = await savePicture({ voice: r.id, plain: now.plain, line: now.says[r.id], brand: data.names[r.id], sample: data.sample, by: data.by, site: data.site, face: r.el.querySelector('svg.face')! });
+      b.textContent = how === 'shared' ? 'Shared' : how === 'saved' ? 'Saved' : was;
+    } catch { b.textContent = 'That didn’t work. A screenshot will.'; }
+    setTimeout(() => { b.textContent = was; }, 2600);
+  }));
+</script>

@@ -82,6 +82,8 @@ const longest = Math.max(...parts.map((p) => p.length));
   .name b { flex: 1 1 calc(100% / var(--n)); display: grid; place-items: center; min-width: 0; color: var(--ink); background: var(--white); visibility: hidden; font: 400 calc(96cqw / var(--n))/1 var(--head); }
   .name i { font-style: normal; transform: scaleY(var(--stretch, 2.35)); }
   .name b:nth-child(odd) { rotate: -1deg; } .name b:nth-child(even) { rotate: 1deg; }
+  /* The name steps aside while somebody is answering you. */
+  .name { transition: opacity .12s, scale .12s; } .name.aside { opacity: 0; scale: .97; }
   .name.settled { justify-content: center; align-items: center; }
   .name.settled .row { flex: none; }
   .name.settled b { flex: none; width: .98em; height: 1.04em; font-size: min(calc(74cqw / var(--n)), 12.5cqh); }

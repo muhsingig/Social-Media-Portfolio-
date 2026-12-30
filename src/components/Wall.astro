@@ -1,0 +1,157 @@
+---
+/** A month for one brand as thirty pieces of paper. Three ways to sort them. The gaps are part of the plan. */
+import { wall } from '../content/site.ts';
+import type { Purpose } from '../content/types.ts';
+const groups: { id: Purpose; name: string; why: string }[] = [
+  { id: 'funny', name: 'Be funny', why: 'So people stay.' },
+  { id: 'talk', name: 'Start a conversation', why: 'So people answer.' },
+  { id: 'useful', name: 'Be useful', why: 'So people keep it.' },
+  { id: 'sell', name: 'Sell', why: 'The smallest pile. It works because of the other three.' },
+];
+const n = (x: number) => ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'][x] ?? String(x);
+const planned = wall.pieces.filter((p) => p.planned).length;
+const month = wall.month.split(' ')[0];
+const turns = [-2.2, 1.4, -0.7, 2.6, -1.5, 0.8, -3, 1.9];
+type Item = { day: number; piece?: (typeof wall.pieces)[number]; i?: number; gap?: string };
+const items: Item[] = [...wall.pieces.map((piece, i) => ({ day: piece.day, piece, i })), ...wall.gaps.map((g) => ({ day: g.day, gap: g.why }))].sort((a, b) => a.day - b.day);
+---
+<section id="wall" class="wall on-dark" aria-labelledby="wall-title" data-wall>
+  <div class="wrap top">
+    <h2 id="wall-title">One month on the wall {wall.sample && <span class="sample">Sample</span>}</h2>
+    <p class="lead">{wall.intro}</p>
+    <div class="sort" role="group" aria-label="Sort the wall">
+      <button type="button" data-sort="day" aria-pressed="true">As it happened</button>
+      <button type="button" data-sort="purpose" aria-pressed="false">By what it’s for</button>
+      <button type="button" data-sort="planned" aria-pressed="false">Planned or not</button>
+    </div>
+    <p class="sr" aria-live="polite" data-wall-live></p>
+  </div>
+  <div class="wrap field" data-field>
+    <section class="pile" data-pile="all"><ul>
+      {items.map((it, k) => it.piece ? (
+        <li data-item data-purpose={it.piece.purpose} data-planned={String(it.piece.planned)} data-order={k} class={`paper ${it.piece.format.toLowerCase()} ${it.piece.purpose}`} style={`--r:${turns[k % 8]}deg`}>
+          <button type="button" data-open={it.i} aria-haspopup="dialog"><span class="day"><span class="sr">{month} </span>{it.day}</span><span class="hook">{it.piece.hook}</span></button>
+        </li>
+      ) : (
+        <li class="gap" data-item data-gap data-order={k}><p><b>{it.day} {month}: nothing.</b> {it.gap}</p></li>
+      ))}
+    </ul></section>
+    {groups.map((g) => <section class="pile" data-pile={g.id} hidden><h3>{g.name}</h3><p>{g.why}</p><ul></ul></section>)}
+    <section class="pile" data-pile="yes" hidden><h3>{n(planned)} planned</h3><p>Written in the last week of May.</p><ul></ul></section>
+    <section class="pile" data-pile="no" hidden><h3>{n(wall.pieces.length - planned)} not planned</h3><p>Rain, replies, and a real Flat 302.</p><ul></ul></section>
+    <section class="pile" data-pile="gaps" hidden><h3>{n(wall.gaps.length)} left empty on purpose</h3><p>The hardest part of the month to defend, and the best.</p><ul></ul></section>
+  </div>
+  <dialog class="held" data-held aria-labelledby="held-hook">
+    <p class="held-when" data-held-when></p>
+    <p class="held-hook" id="held-hook" data-held-hook></p>
+    <p class="held-caption" data-held-caption></p>
+    <div class="held-go">
+      <button type="button" class="button" data-held-close>Pin it back up</button>
+      <button type="button" class="plain" data-held-next>The next one</button>
+    </div>
+  </dialog>
+  <script type="application/json" data-wall-data set:html={JSON.stringify({ month, pieces: wall.pieces }).replace(/</g, '\\u003c')} />
+</section>
+
+<style>
+  .wall { background: var(--lake); color: var(--white); padding-block: var(--gap) calc(var(--gap) * .7); overflow: hidden; }
+  .top { display: grid; gap: 1.2rem; }
+  .lead { font-size: var(--lead); line-height: 1.38; max-width: 34em; }
+  .sort { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin-top: .6rem; }
+  .sort button { background: none; border: 0; padding: .65rem 0; font-weight: 700; font-size: var(--lead); line-height: 1.2; text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .22em; }
+  .sort button[aria-pressed='true'] { background: var(--white); color: var(--ink); padding-inline: .6em; text-decoration: none; rotate: -1deg; }
+  .field { margin-top: clamp(1.5rem, 3vw, 3rem); }
+  .pile + .pile:not([hidden]) { margin-top: 3rem; }
+  .pile h3 { margin-bottom: .2rem; }
+  .pile p { max-width: 34em; }
+  ul { --u: clamp(5.9rem, 29vw, 7.6rem); display: flex; flex-wrap: wrap; align-items: center; gap: .85rem .55rem; padding-top: 1.2rem; }
+
+  .paper { rotate: var(--r); width: var(--u); height: calc(var(--u) * 1.12); position: relative; transition: rotate .15s ease-out; }
+  .paper:hover, .paper:focus-within { rotate: 0deg; z-index: 2; }
+  .paper button { width: 100%; height: 100%; border: 0; padding: .55rem .6rem .5rem; text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: .3rem; background: var(--p); color: var(--ink); clip-path: polygon(0 1.5%, 99% 0, 100% 98%, 1.5% 100%); }
+  .paper button:focus-visible { clip-path: none; }
+  .hook { font: 400 1rem/1.08 'Caprasimo', Georgia, serif; overflow-wrap: break-word; }
+  .day { font: 400 1.35rem/1 var(--head); }
+  .funny { --p: var(--tangerine); } .talk { --p: var(--butter); } .useful { --p: var(--mint); } .sell { --p: var(--rose); }
+  /* Five kinds of paper. */
+  .reel { width: calc(var(--u) * 1.12); height: calc(var(--u) * 1.72); }
+  .reel .hook { font-size: 1.3rem; }
+  .story { height: calc(var(--u) * 1.42); }
+  .post { width: calc(var(--u) * 1.3); height: calc(var(--u) * 1.3); }
+  .post .hook { font-size: 1.2rem; }
+  .carousel { width: calc(var(--u) * 1.72); height: calc(var(--u) * 1.18); }
+  .carousel .hook { font-size: 1.15rem; }
+  .carousel::before, .carousel::after { content: ''; position: absolute; inset: 0; background: var(--white); rotate: 3.4deg; z-index: -1; }
+  .carousel::after { background: var(--ink); rotate: 6deg; z-index: -2; }
+  .carousel { isolation: isolate; }
+  .comment { width: calc(var(--u) * 1.7); height: calc(var(--u) * .78); }
+  .comment button { flex-direction: row; justify-content: flex-start; align-items: center; gap: .6rem; clip-path: polygon(0 0, 100% 0, 97% 12%, 100% 25%, 97% 38%, 100% 50%, 97% 62%, 100% 75%, 97% 88%, 100% 100%, 0 100%); }
+  .gap { width: calc(var(--u) * 1.72); min-height: calc(var(--u) * 1); display: grid; align-content: center; padding: .3rem .5rem; }
+  .gap p { font-size: 1rem; line-height: 1.35; }
+
+  .held { margin: auto; border: 0; width: min(calc(100vw - 2.2rem), 40rem); max-height: calc(100svh - 2rem); padding: clamp(1.4rem, 5vw, 3rem); background: var(--p, var(--butter)); color: var(--ink); rotate: -1.2deg; overflow: auto; }
+  .held::backdrop { background: rgb(27 20 32 / .72); }
+  .held :focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 3px var(--white); }
+  .held-when { font-weight: 600; }
+  .held-hook { font: 400 clamp(2.3rem, 1.4rem + 4.4vw, 4.6rem)/1.02 'Caprasimo', Georgia, serif; margin: 1.4rem 0 1.2rem; text-wrap: balance; }
+  .held-caption { font-size: var(--lead); line-height: 1.38; }
+  .held-go { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; align-items: center; margin-top: 1.8rem; }
+  .plain { background: none; border: 0; padding: .8rem 0; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+
+  @media (min-width: 900px) {
+    ul { --u: clamp(7.2rem, 9vw, 10.4rem); gap: 1.35rem 1.1rem; }
+    .hook { font-size: 1.2rem; } .story .hook { font-size: 1.25rem; } .reel .hook { font-size: 1.65rem; } .post .hook { font-size: 1.5rem; } .carousel .hook { font-size: 1.5rem; }
+    .paper button { padding: .8rem .85rem; } .day { font-size: 1.7rem; }
+    .field:has([data-pile='funny']:not([hidden])), .field:has([data-pile='yes']:not([hidden])) { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem 3.5rem; align-items: start; }
+    .pile + .pile:not([hidden]) { margin-top: 0; }
+    .pile[data-pile='gaps'] { grid-column: 1 / -1; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { still } from '../scripts/actor.ts';
+  import type { WallPiece } from '../content/types.ts';
+  const root = document.querySelector<HTMLElement>('[data-wall]')!;
+  const { month, pieces } = JSON.parse(root.querySelector('[data-wall-data]')!.textContent!) as { month: string; pieces: WallPiece[] };
+  const items = [...root.querySelectorAll<HTMLElement>('[data-item]')];
+  const piles = new Map([...root.querySelectorAll<HTMLElement>('[data-pile]')].map((p) => [p.dataset['pile']!, p]));
+  const live = root.querySelector<HTMLElement>('[data-wall-live]')!;
+  const homeOf = (el: HTMLElement, how: string) => (how === 'day' ? 'all' : 'gap' in el.dataset ? 'gaps' : how === 'purpose' ? el.dataset['purpose']! : el.dataset['planned'] === 'true' ? 'yes' : 'no');
+
+  function sort(how: string) {
+    const before = items.map((el) => el.getBoundingClientRect());
+    items.forEach((el) => gsap.set(el, { clearProps: 'transform' }));
+    items.forEach((el) => piles.get(homeOf(el, how))!.querySelector('ul')!.append(el));
+    piles.forEach((p) => { p.hidden = !p.querySelector('li'); });
+    live.textContent = how === 'day' ? 'Sorted by date.' : how === 'purpose' ? 'Sorted by purpose.' : 'Sorted into planned and not planned.';
+    if (still()) return;
+    items.forEach((el, i) => {
+      const a = before[i]!; const b = el.getBoundingClientRect();
+      gsap.fromTo(el, { x: a.left - b.left, y: a.top - b.top }, { x: 0, y: 0, duration: 0.5, delay: (i % 9) * 0.018, ease: 'back.out(1.1)', clearProps: 'transform' });
+    });
+  }
+  root.querySelectorAll<HTMLButtonElement>('[data-sort]').forEach((b) => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-pressed') === 'true') return;
+    root.querySelectorAll('[data-sort]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    sort(b.dataset['sort']!);
+  }));
+
+  const held = root.querySelector<HTMLDialogElement>('[data-held]')!;
+  const put = (k: string, t: string) => { held.querySelector(`[data-held-${k}]`)!.textContent = t; };
+  let at = 0;
+  const show = (i: number) => {
+    at = i;
+    const p = pieces[i]!;
+    held.className = `held ${p.purpose} ${held.className.match(/astro-\S+/)?.[0] ?? ''}`;
+    put('when', `${p.format === 'Comment' ? 'A reply' : p.format}, ${p.day} ${month}. ${p.planned ? 'Planned.' : 'Not planned.'}`);
+    put('hook', p.hook); put('caption', p.caption);
+  };
+  root.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((b) => b.addEventListener('click', () => {
+    show(Number(b.dataset['open'])); held.showModal();
+    if (!still()) gsap.fromTo(held, { y: 60, rotation: 4 }, { y: 0, rotation: 0, duration: 0.24, ease: 'back.out(1.5)', clearProps: 'transform' });
+  }));
+  held.querySelector('[data-held-close]')!.addEventListener('click', () => held.close());
+  held.querySelector('[data-held-next]')!.addEventListener('click', () => show((at + 1) % pieces.length));
+  held.addEventListener('click', (e) => { if (e.target === held) held.close(); });
+</script>

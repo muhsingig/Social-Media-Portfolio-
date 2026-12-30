@@ -1,0 +1,119 @@
+---
+/** The seventh one. It has no voice until the visitor gives it one. */
+import Face from './Face.astro';
+import Links from './Links.astro';
+import { contact, person } from '../content/site.ts';
+const mail = `mailto:${person.email}`;
+---
+<section id="contact" class="on-dark asleep" aria-labelledby="contact-title" data-contact data-voice="envelope">
+  <div class="wrap inside">
+    <h2 id="contact-title">Your turn to talk</h2>
+    <div class="who"><Face id="envelope" expression="quiet" /></div>
+    <div class="words">
+      <p class="hush" data-before>{contact.before}</p>
+      <p class="say first" data-first></p>
+      <p class="sr" aria-live="polite" data-first-live></p>
+    </div>
+    <form class="ask" data-ask>
+      <fieldset><legend>What are you?</legend><div>{contact.kinds.map((k) => <label><input type="radio" name="kind" value={k.id} data-label={k.label} /><span>{k.label}</span></label>)}</div></fieldset>
+      <fieldset><legend>How should it sound?</legend><div>{contact.tones.map((t) => <label><input type="radio" name="tone" value={t.id} data-label={t.label} /><span>{t.label}</span></label>)}</div></fieldset>
+    </form>
+    <div class="end">
+      <p class="after" data-after hidden>{contact.after}</p>
+      <a class="button" href={mail} data-mail>Write to {person.name.split(' ')[0]}</a>
+      <Links />
+    </div>
+  </div>
+  <script type="application/json" data-contact-data set:html={JSON.stringify({ words: contact.firstWords, email: person.email, name: person.name.split(' ')[0] }).replace(/</g, '\\u003c')} />
+</section>
+
+<style>
+  #contact { --bg: var(--ink); --fg: var(--white); background: var(--bg); color: var(--fg); padding-block: var(--gap) calc(var(--gap) * .6); overflow: hidden; transition: background-color .12s; }
+  #contact[data-tone='warm'] { --bg: var(--tangerine); --fg: var(--ink); }
+  #contact[data-tone='cheeky'] { --bg: var(--rose); --fg: var(--ink); }
+  #contact[data-tone='calm'] { --bg: var(--mint); --fg: var(--ink); }
+  #contact[data-tone='blunt'] { --bg: var(--butter); --fg: var(--ink); }
+  .inside { display: grid; gap: 1.6rem; }
+  .who { width: min(74vw, 40svh, 27rem); justify-self: center; }
+  .words { min-height: 6.4em; display: grid; align-content: center; }
+  .hush { font-size: var(--lead); }
+  .first { font-size: clamp(1.75rem, 1.2rem + 2.1vw, 3.1rem); }
+  .first:empty { display: none; }
+  .ask { display: grid; gap: 1.6rem; }
+  fieldset { border: 0; padding: 0; min-width: 0; }
+  legend { font: 800 var(--lead)/1.2 var(--read); letter-spacing: -.02em; padding: 0; margin-bottom: .75rem; }
+  fieldset div { display: flex; flex-wrap: wrap; gap: .55rem; }
+  label { position: relative; cursor: pointer; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  label span { display: block; padding: .65em 1em .7em; min-height: 2.75rem; font-weight: 700; line-height: 1.2; background: var(--white); color: var(--ink); }
+  label:nth-child(odd) span { rotate: -.9deg; } label:nth-child(even) span { rotate: .7deg; }
+  label:hover span { background: var(--butter); }
+  input:checked + span { background: var(--grape); color: var(--white); }
+  input:focus-visible + span { outline: 4px solid var(--fg); outline-offset: 3px; }
+  .end { display: grid; justify-items: start; gap: .9rem; margin-top: 1rem; }
+  .after { font: 400 var(--h3)/1.15 var(--head); }
+  .button { font-size: var(--lead); min-height: 4rem; padding-inline: 1.8rem; background: var(--white); color: var(--ink); }
+  [data-tone] .button { background: var(--ink); color: var(--white); }
+  [data-tone] :global(:focus-visible) { outline-color: var(--ink); box-shadow: 0 0 0 3px var(--white); }
+
+  @media (min-width: 900px) {
+    #contact { padding-block: clamp(3rem, 8svh, 6rem); min-height: calc(100svh - 3.5rem); }
+    .inside { grid-template-columns: 6fr 7fr; column-gap: 5vw; align-items: start; gap: 1.1rem 5vw; }
+    h2 { grid-column: 1 / -1; }
+    .who { grid-column: 1; grid-row: 2 / 5; width: min(100%, 62svh); align-self: start; }
+    .words, .ask, .end { grid-column: 2; }
+    .words { min-height: 6.2em; }
+    .end { gap: .5rem; margin-top: .6rem; }
+  }
+</style>
+
+<script>
+  import { actorFor, onArrive, speak } from '../scripts/cast.ts';
+  import { still } from '../scripts/actor.ts';
+  const root = document.querySelector<HTMLElement>('[data-contact]')!;
+  const data = JSON.parse(root.querySelector('[data-contact-data]')!.textContent!) as { words: Record<string, Record<string, string>>; email: string; name: string };
+  const svg = root.querySelector<SVGSVGElement>('svg.face')!;
+  const actor = actorFor(svg);
+  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const first = $('[data-first]'); const before = $('[data-before]'); const after = $('[data-after]'); const live = $('[data-first-live]'); const mail = $<HTMLAnchorElement>('[data-mail]');
+  if (actor) { actor.hushed = true; actor.face('quiet', 0); }
+  const picked = (n: string) => root.querySelector<HTMLInputElement>(`input[name="${n}"]:checked`);
+  const nap = (ms: number) => new Promise((r) => setTimeout(r, still() ? 0 : ms));
+  let turn = 0;
+
+  async function choose() {
+    const kind = picked('kind'); const tone = picked('tone');
+    if (kind) svg.querySelectorAll<SVGElement>('[data-kind]').forEach((g) => { g.style.display = g.dataset['kind'] === kind.value ? 'inline' : 'none'; });
+    if (!kind || !tone) {
+      before.textContent = kind ? 'It heard that. How should it sound?' : 'It heard that. What is it, though?';
+      return;
+    }
+    const mine = ++turn;
+    const line = data.words[kind.value]![tone.value]!;
+    const what = kind.value === 'other' ? 'something that isn’t on your list' : kind.dataset['label']!.toLowerCase();
+    mail.href = `mailto:${data.email}?subject=${encodeURIComponent('Can you teach us to talk?')}&body=${encodeURIComponent(`Hello ${data.name},\n\nWe are ${what}, and we’d like to sound ${tone.dataset['label']!.toLowerCase()}.\n\nYour envelope said this on our behalf:\n“${line}”\n\nWe want it to keep talking.\n\nOur name and where to find us: \nWhat we post now: \nWhat we’d like to be different: \n\nThank you,\n`)}`;
+    mail.textContent = `Yes. Write to ${data.name}`;
+    after.hidden = false;
+    live.textContent = `It wakes up, clears its throat and says: ${line}`;
+    first.setAttribute('aria-hidden', 'true');
+    before.hidden = true;
+    // On a phone the choices sit below it. Go up and watch it wake.
+    if (svg.getBoundingClientRect().top < 40) root.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'start' });
+    const asleep = root.classList.contains('asleep');
+    root.classList.remove('asleep');
+    root.dataset['tone'] = tone.value;
+    if (actor) actor.hushed = false;
+    if (asleep) {
+      actor?.face('shocked', 0.3); first.innerHTML = '';
+      await nap(620); if (mine !== turn) return;
+      actor?.look(0, 1); await nap(300); if (mine !== turn) return;
+      if (!still()) { await speak(actor, first, 'none', 'Ahem. Hm.', 'sulking'); await nap(380); }
+      if (mine !== turn) return;
+    }
+    actor?.look(0.8, 0);
+    await speak(actor, first, 'none', line);
+    if (mine === turn) actor?.face(tone.value === 'calm' ? 'listening' : tone.value === 'blunt' ? 'sulking' : 'smug');
+  }
+  root.querySelector('[data-ask]')!.addEventListener('change', () => void choose());
+  onArrive(root, () => { if (picked('kind') || picked('tone')) void choose(); });
+</script>

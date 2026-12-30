@@ -47,6 +47,8 @@ export class Actor {
   static onBeat: ((id: string, shape: Mouth) => void) | null = null;
   /** Serious moments switch this on. */
   hushed = false;
+  /** 1 is normal speed. Used where six of them speak in a row. */
+  tempo = 1;
 
   constructor(readonly svg: SVGSVGElement, readonly rig: Rig) {
     svg.querySelectorAll<SVGElement>('[data-part]').forEach((el) => this.parts.set(el.dataset['part']!, el));
@@ -130,6 +132,7 @@ export class Actor {
     return new Promise((resolve) => {
       this.#finish = resolve;
       const tl = gsap.timeline({ onComplete: () => this.#end(face) });
+      tl.timeScale(this.tempo);
       this.#talk = tl;
       script.words.forEach((w, i) => {
         tl.call(() => onWord?.(i), [], w.at / 1000);

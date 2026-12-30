@@ -1,0 +1,126 @@
+---
+/** The six turn round, look at their manager, and gossip. Then the manager speaks for themself. */
+import Face from './Face.astro';
+import Say from './Say.astro';
+import { about, brands, person, testimonials } from '../content/site.ts';
+import type { VoiceId } from '../content/types.ts';
+import { portrait } from '../lib/media.ts';
+const photo = portrait();
+const cast: VoiceId[] = ['kettle', 'bank', 'sneaker', 'suitcase', 'palette', 'peg'];
+const dark = (id: VoiceId) => brands.find((b) => b.character === id)?.ink === '#FFFFFF';
+const real = testimonials.filter((t) => t.permission);
+const first = person.name.split(' ')[0];
+---
+<section id="about" aria-labelledby="about-title" data-about>
+  <div class="gossip">
+    <div class="middle">
+      <h2 id="about-title">The human</h2>
+      <figure class="frame">
+        {photo ? <img src={photo} alt={`${person.name}`} width={1200} height={1500} loading="lazy" decoding="async" /> : (
+          <><div class="stand-in" data-voice="kettle"><Face id="kettle" expression="smug" /></div>
+          <figcaption>{about.noPortrait}</figcaption></>
+        )}
+      </figure>
+    </div>
+    <ul>
+      {cast.map((id) => (
+        <li data-voice={id} data-gossip class:list={[id, { 'on-dark': dark(id) }]}>
+          <div class="who"><Face id={id} /></div>
+          <Say voice={id} text={about.gossip[id]} />
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="wrap self">
+    <div class="bio">
+      {about.bio.map((p, i) => <p class={i === 0 ? 'open' : undefined}>{p}</p>)}
+      <p><b>{person.lookingFor}.</b> Based in {person.city}.</p>
+    </div>
+    <div class="career">
+      <h3>Where {first} has been {about.sample && <span class="sample">Sample</span>}</h3>
+      <ol>{about.career.map((c) => <li><p class="when">{c.when}</p><p><b>{c.what}</b><br />{c.where}</p></li>)}</ol>
+    </div>
+  </div>
+
+  <div class="services">
+    <div class="wrap">
+      <h3>What you can ask for</h3>
+      <dl>{about.services.map((s) => <div><dt>{s.name}</dt><dd>{s.what}</dd></div>)}</dl>
+      <div class="kit">
+        <div><h3>Works with</h3><p>{about.tools.join(', ')}.</p></div>
+        <div><h3>Speaks</h3><p>{about.languages.map((l, i) => <><span lang={l === 'हिन्दी' ? 'hi' : l === 'मराठी' ? 'mr' : undefined}>{l}</span>{i < about.languages.length - 1 ? ', ' : '.'}</>)}</p></div>
+      </div>
+    </div>
+  </div>
+  {real.length > 0 && <div class="wrap words"><h3>What people said</h3>{real.map((t) => <blockquote><p>{t.quote}</p><footer>{t.name}, {t.role}</footer></blockquote>)}</div>}
+</section>
+
+<style>
+  .middle { background: var(--white); padding: var(--gap) var(--edge) 2rem; display: grid; justify-items: center; align-content: center; gap: 1.5rem; }
+  .frame { width: min(100%, 25rem); }
+  .frame img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .stand-in { background: var(--rose); aspect-ratio: 4 / 5; display: grid; align-items: end; justify-items: center; padding: 14% 8% 0; overflow: hidden; clip-path: polygon(0 1%, 99% 0, 100% 99%, 1.4% 100%); }
+  .stand-in :global(.face) { width: 104%; max-width: none; margin-bottom: -6%; }
+  figcaption { padding-top: .9rem; font-weight: 600; text-align: center; text-wrap: balance; }
+  .gossip ul { display: grid; }
+  .gossip li { background: var(--block); color: var(--on); display: grid; grid-template-columns: clamp(6.6rem, 32vw, 11rem) 1fr; gap: .8rem; align-items: center; padding: 1.3rem var(--edge); min-height: 10rem; overflow: hidden; }
+  .gossip li:nth-child(even) { grid-template-columns: 1fr clamp(6.6rem, 32vw, 11rem); }
+  .gossip li:nth-child(even) .who { order: 2; }
+  .gossip .say { font-size: clamp(1.2rem, 1.05rem + .7vw, 1.5rem); }
+
+  .self { padding-block: calc(var(--gap) * .8); display: grid; gap: 3.5rem; }
+  .bio { display: grid; gap: 1.2rem; max-width: 38em; }
+  .open { font-size: clamp(1.6rem, 1.2rem + 1.7vw, 2.7rem); font-weight: 700; line-height: 1.22; letter-spacing: -.02em; }
+  .career h3, .services h3 { margin-bottom: 1.4rem; }
+  .career ol { display: grid; gap: 1.5rem; }
+  .career .when { font-weight: 600; }
+  .services { background: var(--mint); padding-block: calc(var(--gap) * .7); }
+  dl { display: grid; gap: 1.8rem 3rem; }
+  dt { font: 800 var(--lead)/1.2 var(--read); letter-spacing: -.02em; margin-bottom: .3rem; }
+  dd { max-width: 28em; }
+  .kit { display: grid; gap: 2.2rem; margin-top: calc(var(--gap) * .45); }
+  .kit h3 { margin-bottom: .6rem; } .kit p { max-width: 32em; }
+  .words { padding-block: calc(var(--gap) * .6); display: grid; gap: 2rem; }
+  blockquote { margin: 0; font-size: var(--lead); max-width: 34em; }
+
+  @media (min-width: 900px) {
+    .gossip { display: grid; grid-template-columns: 1fr minmax(20rem, 31vw) 1fr; grid-template-rows: repeat(3, minmax(min(17.5rem, 33svh), auto)); }
+    .middle { grid-column: 2; grid-row: 1 / 4; padding-block: 3rem; }
+    .gossip ul { display: contents; }
+    .gossip li, .gossip li:nth-child(even) { padding: .8rem 1.4rem; }
+    .gossip li:nth-child(even) .who { order: 0; }
+    .gossip li:nth-child(even) { grid-column: 3; }
+    .gossip li:nth-child(odd) { grid-column: 1; grid-template-columns: 1fr min(15vw, 29svh); }
+    .gossip li:nth-child(odd) .who { order: 2; }
+    .gossip li:nth-child(even) { grid-template-columns: min(15vw, 29svh) 1fr; }
+    .gossip li:nth-child(even) .who { order: 0; }
+    .gossip li:nth-child(1), .gossip li:nth-child(2) { grid-row: 1; } .gossip li:nth-child(3), .gossip li:nth-child(4) { grid-row: 2; } .gossip li:nth-child(5), .gossip li:nth-child(6) { grid-row: 3; }
+    .gossip .say { font-size: clamp(1.15rem, 1.42vw, 1.7rem); }
+    .self { grid-template-columns: 7fr 5fr; gap: 6vw; }
+    dl { grid-template-columns: repeat(3, 1fr); }
+    .kit { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  }
+</style>
+
+<script>
+  import { actorFor, onArrive, perform } from '../scripts/cast.ts';
+  import { still } from '../scripts/actor.ts';
+  const root = document.querySelector<HTMLElement>('[data-about]')!;
+  const frame = root.querySelector<HTMLElement>('.frame')!;
+  const rows = [...root.querySelectorAll<HTMLElement>('[data-gossip]')].map((el) => ({ el, say: el.querySelector<HTMLElement>('.say')!, actor: actorFor(el.querySelector('svg.face')) }));
+  actorFor(frame.querySelector('svg.face'));
+  // It is gossip, so they talk over each other. Everybody keeps looking at the portrait.
+  let busy = 0;
+  const stare = () => rows.forEach((r) => r.actor?.lookAtElement(frame));
+  rows.forEach((r) => {
+    if (!still()) r.say.classList.add('waiting');
+    onArrive(r.el, () => {
+      stare();
+      setTimeout(async () => {
+        await perform(r.actor, r.say, r.say.querySelector('.sr')!.textContent!);
+        busy--; r.actor?.face('smug'); r.actor?.lookAtElement(frame);
+      }, still() ? 0 : busy++ * 420);
+    }, 0.3);
+  });
+</script>

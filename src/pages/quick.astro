@@ -1,0 +1,87 @@
+---
+/** Everything on one page. Nothing moves. Prints to one sheet of A4. */
+import Page from '../layouts/Page.astro';
+import Face from '../components/Face.astro';
+import Links from '../components/Links.astro';
+import { about, brands, person } from '../content/site.ts';
+const top = person.quick.map((s) => brands.find((b) => b.slug === s)).filter((b) => b !== undefined);
+---
+<Page title={`${person.name}: the quick version`} description={`${person.pitch} Three brands, their results, experience, services and contact, on one page.`} image="/og/home.png" imageAlt={`${person.name}, ${person.title}.`}>
+  <main id="main" class="sheet">
+    <header>
+      <h1>{person.name}</h1>
+      <p class="title">{person.title}, {person.city}</p>
+      <p class="pitch">{person.pitch}</p>
+      <p>{person.plain} {person.lookingFor}.</p>
+    </header>
+
+    <section class="brands" aria-labelledby="q1">
+      <h2 id="q1">Three brands, three results</h2>
+      <ul>{top.map((b) => (
+        <li>
+          {b.character && <div class="tile" style={`background:${b.colour}`}><Face id={b.character} expression="smug" /></div>}
+          <div>
+            <h3>{b.confidential ? 'A brand I can’t name' : b.name} {b.sample && <span class="sample">Sample</span>}</h3>
+            <p class="result">{b.confidential ? (b.results[0]?.range ?? '') : b.headline}</p>
+            <p>{b.trade}. {b.role}, {b.year}.</p>
+            <p class="how">{b.results[0]!.platform}, {b.results[0]!.traffic}. {b.results[0]!.period}.</p>
+            <p class="link"><a href={`/voice/${b.slug}`}>Read the case study</a></p>
+          </div>
+        </li>
+      ))}</ul>
+    </section>
+
+    <section class="career" aria-labelledby="q2">
+      <h2 id="q2">Experience {about.sample && <span class="sample">Sample</span>}</h2>
+      <ul>{about.career.map((c) => <li><b>{c.what}</b><br />{c.where}<br />{c.when}</li>)}</ul>
+    </section>
+    <section class="services" aria-labelledby="q3">
+      <h2 id="q3">Services</h2>
+      <ul>{about.services.map((s) => <li><b>{s.name}.</b> {s.what}</li>)}</ul>
+      <p><b>Tools.</b> {about.tools.join(', ')}.</p>
+      <p><b>Languages.</b> {about.languages.join(', ')}.</p>
+    </section>
+    <section class="contact" aria-labelledby="q4">
+      <h2 id="q4">Contact</h2>
+      <Links />
+      <p class="link"><a href="/">See the full site, where they all talk</a></p>
+    </section>
+  </main>
+</Page>
+
+<style>
+  .sheet { max-width: 74rem; margin-inline: auto; padding: clamp(1.5rem, 4vw, 3.5rem) var(--edge) 4rem; display: grid; gap: clamp(2.2rem, 4vw, 3.4rem); font-size: 1.0625rem; line-height: 1.45; }
+  h1 { font-size: clamp(2.7rem, 1rem + 8vw, 7rem); line-height: .98; letter-spacing: -.03em; }
+  .title { font-weight: 700; font-size: var(--lead); margin-top: .5rem; }
+  .pitch { font: 800 var(--h3)/1.2 var(--read); letter-spacing: -.02em; margin: 1.1rem 0 .5rem; }
+  h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); margin-bottom: 1rem; }
+  h3 { font-size: 1.25rem; }
+  .brands ul { display: grid; gap: 1.6rem; }
+  .brands li { display: grid; grid-template-columns: 6.2rem 1fr; gap: 1.1rem; align-items: start; }
+  .tile { aspect-ratio: 1; padding: 6%; display: grid; place-items: center; overflow: hidden; }
+  .tile { padding: 0; } .tile :global(.face) { height: 100%; min-height: 0; position: absolute; inset: 4%; width: 92%; height: 92%; } .tile { position: relative; }
+  .result { font-weight: 800; font-size: 1.25rem; line-height: 1.25; letter-spacing: -.015em; margin: .25rem 0 .35rem; }
+  .how { margin-top: .15rem; }
+  .career ul { display: grid; gap: 1rem; }
+  .services { display: grid; gap: .7rem; } .services ul { display: grid; gap: .55rem; } .services h2 { margin-bottom: .3rem; }
+  .link a { display: inline-block; padding: .5rem 0; font-weight: 700; }
+  @media (min-width: 860px) {
+    .sheet { grid-template-columns: 4fr 7fr; column-gap: 4rem; }
+    header, .brands, .contact { grid-column: 1 / -1; }
+    .brands ul { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .brands li { grid-template-columns: 1fr; }
+    .tile { width: 9rem; }
+  }
+  @media print {
+    @page { size: A4; margin: 12mm 13mm; }
+    :global(html) { font-size: 8.6pt; }
+    :global(body) { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .sheet { max-width: none; padding: 0; grid-template-columns: 4fr 7fr; gap: 6mm 9mm; font-size: 8.8pt; line-height: 1.4; }
+    header, .brands, .contact { grid-column: 1 / -1; }
+    h1 { font-size: 40pt; } .title { font-size: 12pt; } .pitch { font-size: 15pt; margin: 3mm 0 1.5mm; } h2 { font-size: 14pt; margin-bottom: 3mm; } h3 { font-size: 11pt; }
+    .result { font-size: 11pt; }
+    .brands ul { grid-template-columns: repeat(3, 1fr); gap: 7mm; } .brands li { grid-template-columns: 1fr; gap: 2.5mm; } .tile { width: 26mm; }
+    .link { display: none; }
+    section, li { break-inside: avoid; }
+  }
+</style>

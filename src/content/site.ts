@@ -37,6 +37,8 @@ export const person = {
   instagram: '#',
   linkedin: '#',
   lookingFor: 'Open to full-time roles and freelance work',
+  /** The three brands shown on the one-page quick version, strongest first. */
+  quick: ['chugli-chai', 'fairly-national-bank', 'do-din-laundry'],
   /** The public web address. Needed for link previews. */
   url: 'https://example.com',
 };
@@ -762,8 +764,8 @@ export const about = {
     { name: 'Bad days', what: 'A plan for complaints and terrible news, written while everyone is calm.' },
     { name: 'Honest reports', what: 'One page a month. What worked, what didn’t, what we’ll change.' },
   ],
-  tools: ['Figma', 'CapCut', 'Premiere Pro', 'Meta Business Suite', 'YouTube Studio', 'LinkedIn Page analytics', 'Notion', 'Google Sheets', 'A paper notebook'],
-  languages: ['English', 'हिन्दी', 'मराठी', 'Enough Gujarati to follow an argument'],
+  tools: ['Figma', 'CapCut', 'Premiere Pro', 'Meta Business Suite', 'YouTube Studio', 'LinkedIn Page analytics', 'Notion', 'Google Sheets', 'a paper notebook'],
+  languages: ['English', 'हिन्दी', 'मराठी', 'enough Gujarati to follow an argument'],
 };
 
 /* 8. CONTACT ---------------------------------------------------------- */
