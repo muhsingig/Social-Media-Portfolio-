@@ -1,5 +1,6 @@
 ---
 /** Everything on one page. Nothing moves. Prints to one sheet of A4. */
+import { headlineOf, labelOf } from '../lib/brand.ts';
 import Page from '../layouts/Page.astro';
 import Face from '../components/Face.astro';
 import Links from '../components/Links.astro';
@@ -21,8 +22,8 @@ const top = person.quick.map((s) => brands.find((b) => b.slug === s)).filter((b)
         <li>
           {b.character && <div class="tile" style={`background:${b.colour}`}><Face id={b.character} expression="smug" /></div>}
           <div>
-            <h3>{b.confidential ? 'A brand I can’t name' : b.name} {b.sample && <span class="sample">Sample</span>}</h3>
-            <p class="result">{b.confidential ? (b.results[0]?.range ?? '') : b.headline}</p>
+            <h3>{labelOf(b)} {b.sample && <span class="sample">Sample</span>}</h3>
+            <p class="result">{headlineOf(b)}</p>
             <p>{b.trade}. {b.role}, {b.year}.</p>
             <p class="how">{b.results[0]!.platform}, {b.results[0]!.traffic}. {b.results[0]!.period}.</p>
             <p class="link"><a href={`/voice/${b.slug}`}>Read the case study</a></p>

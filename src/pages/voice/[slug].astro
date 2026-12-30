@@ -8,32 +8,36 @@ import Say from '../../components/Say.astro';
 import Work from '../../components/Work.astro';
 import { brands, person } from '../../content/site.ts';
 import type { Brand } from '../../content/types.ts';
+import { headlineOf, labelOf, startingNumbers } from '../../lib/brand.ts';
 
 export function getStaticPaths() {
   return brands.map((b, i) => ({ params: { slug: b.slug }, props: { b, next: brands[(i + 1) % brands.length]! } }));
 }
 interface Props { b: Brand; next: Brand }
 const { b, next } = Astro.props;
-const label = b.confidential ? 'A brand I can’t name' : b.name;
+const label = labelOf(b);
+const headline = headlineOf(b);
+const numbers = startingNumbers(b);
 const dark = b.ink === '#FFFFFF';
 const parts = ['Strategy', 'Writing', 'Design', 'Art direction', 'Shooting', 'Editing', 'Community', 'Reporting'];
 ---
-<Page title={`${label}: ${b.headline}`} description={`${label}, ${b.year}. ${b.role}. ${b.headline}.`} image={`/og/${b.slug}.png`} imageAlt={`${label}. ${b.headline}.`} theme={b.colour}>
+<Page title={`${label}: ${headline}`} description={`${label}, ${b.year}. ${b.role}. ${headline}.`} image={`/og/${b.slug}.png`} imageAlt={`${label}. ${headline}.`} theme={b.colour}>
   <div class:list={['case', b.slug]} data-voice={b.character} data-block style={`--block:${b.colour};--on:${b.ink}`}>
     <Bar />
     <main id="main">
       <header class:list={['top', { 'on-dark': dark }]}>
         <div class="wrap">
-          <h1><span class="who">{label}</span> <span class="what">{b.headline}</span></h1>
+          <h1><span class="who">{label}</span> <span class="what">{headline}</span></h1>
           <Facts brand={b} headline={false} />
         </div>
         {b.character && <div class="standing"><Face id={b.character} expression="smug" /></div>}
+        {!b.character && <div class="showing"><Work brand={b} post={b.posts[0]!} eager /></div>}
       </header>
 
       <section class="before wrap">
         <div class="head"><h2>Before</h2>{b.character && <Say voice={b.character} text={b.asides.before} class="aside" />}</div>
         <p class="lead">{b.before.problem}</p>
-        <ul>{b.before.numbers.map((n) => <li>{n}</li>)}</ul>
+        {numbers.length > 0 && <ul>{numbers.map((n) => <li>{n}</li>)}</ul>}
       </section>
 
       <section class="people wrap">
@@ -107,10 +111,10 @@ const parts = ['Strategy', 'Writing', 'Design', 'Art direction', 'Shooting', 'Ed
       <section class="result wrap">
         <div class="head"><h2>The result {b.sample && <span class="sample">Sample</span>}</h2>{b.character && <Say voice={b.character} text={b.asides.result} class="aside" />}</div>
         <ul>
-          {b.results.map((r) => (
+          {b.results.filter((r) => !b.confidential || r.range).map((r) => (
             <li>
               <h3>{r.what}</h3>
-              {b.confidential ? <p class="move"><strong>{r.range ?? 'Range agreed with the client'}</strong></p> : (
+              {b.confidential ? <p class="move"><strong>{r.range}</strong></p> : (
                 <p class="move"><span><span class="sr">Before: </span>{r.before}</span><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M0 12h38V1l22 14-22 14V19H0z" fill="currentColor" /></svg><strong><span class="sr">After: </span>{r.after}</strong></p>
               )}
               <p class="how"><b>{r.platform}, {r.traffic}.</b> {r.period}. {r.formula}.</p>
@@ -129,7 +133,7 @@ const parts = ['Strategy', 'Writing', 'Design', 'Art direction', 'Shooting', 'Ed
       <nav class="on" aria-label="More work" data-voice={next.character} style={`--block:${next.colour};--on:${next.ink}`}>
         <a href={`/voice/${next.slug}`}>
           {next.character && <Face id={next.character} />}
-          <span>Next: {next.name}</span>
+          <span>Next: {labelOf(next)}</span>
         </a>
         <a class="hello" href={`mailto:${person.email}`}>Or talk to {person.name.split(' ')[0]}: {person.email}</a>
       </nav>
@@ -151,6 +155,7 @@ const parts = ['Strategy', 'Writing', 'Design', 'Art direction', 'Shooting', 'Ed
   .what { display: block; font-size: clamp(2.2rem, 1.2rem + 3.9vw, 5.2rem); max-width: 11.5em; }
   .standing { width: min(70vw, 34svh); justify-self: end; margin: 1rem -4% -1rem 0; z-index: -1; }
   .top :global(.facts) { max-width: 68rem; }
+  .showing { width: min(70vw, 34svh); justify-self: end; margin: 1.5rem calc(var(--edge) * -1) calc(clamp(1.5rem, 3vw, 2.5rem) * -1) 0; }
 
   section { padding-block: calc(var(--gap) * .5); }
   .lead { font-size: var(--lead); line-height: 1.38; max-width: 34em; }
@@ -185,6 +190,7 @@ const parts = ['Strategy', 'Writing', 'Design', 'Art direction', 'Shooting', 'Ed
   .them p { font-size: var(--lead); line-height: 1.35; max-width: 26em; }
   .brand { justify-self: end; max-width: min(92%, 36rem); text-align: left; }
   .brand .say { background: var(--block); color: var(--on); padding: .7em .9em .75em; font-size: clamp(1.15rem, 1rem + .8vw, 1.6rem); clip-path: polygon(0 5%, 98.5% 0, 100% 96%, 1.5% 100%); }
+  .brand p:not(.say) { background: var(--block); color: var(--on); padding: .7em .9em .75em; font-size: var(--lead); line-height: 1.35; }
   .brand .say :global(.w) { font-size: 1em; }
   .note { margin-top: 1.1rem; }
   .hidden-names { margin-top: 2.5rem; max-width: 40em; }
@@ -219,6 +225,8 @@ const parts = ['Strategy', 'Writing', 'Design', 'Art direction', 'Shooting', 'Ed
 
   @media (min-width: 860px) {
     .top .standing { position: absolute; right: var(--edge); bottom: -7%; width: min(38vw, 62svh); margin: 0; }
+    .showing { position: absolute; right: 0; top: 0; bottom: 0; width: 34%; margin: 0; }
+    .showing :global(.work) { aspect-ratio: auto; height: 100%; }
     /* The washing line passes above the facts, never through them. */
     .do-din-laundry .top .standing { bottom: 14%; }
     .top :global(.facts) { max-width: 62%; }
