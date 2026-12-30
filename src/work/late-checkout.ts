@@ -75,6 +75,20 @@ export const lateCheckout: Record<string, string> = {
       line(222, 'Day one.', 'Arrive.') + pane(0, 252, 1080, 190, one) + line(518, 'Day two.', 'Still there.') + pane(0, 548, 1080, 490, two) + line(1114, 'Day three.', 'Lunch, possibly.') + pane(0, 1144, 1080, 206, three);
   })(),
 
+  // The questions people really asked, answered with a plan of the house.
+  'honest-itinerary-2': (() => {
+    seed(11);
+    const foot = (x: number, y: number, r: number) => t(`translate(${x} ${y}) rotate(${r})`, p('M-9 -20Q0 -30 9 -20Q12 -4 6 4L7 20Q0 27 -7 20L-6 4Q-12 -4 -9 -20Z', K));
+    const walk = Array.from({ length: 11 }, (_, i) => foot(404 + i * 31, 470 + (i % 2 ? 17 : -17) - i * 3, 86)).join('');
+    const wall = p('M76 190H1004V762H652V738H980V214H716V340H692V214H100V738H508V762H76Z', K) + box(692, 520, 24, 218, K);
+    const bed = box(150, 300, 220, 330, R) + box(150, 300, 220, 14, K) + box(168, 326, 84, 60, W) + box(266, 326, 84, 60, W) + p('M150 430Q260 412 370 430V630H150Z', B);
+    const bath = p(rr(800, 250, 140, 250, 60), L) + p(rr(820, 270, 100, 210, 44), M) + o(870, 306, 9, 9, K) + box(790, 590, 160, 90, M) + o(870, 634, 48, 28, W) + o(870, 634, 5, 5, K);
+    const steps = [0, 1, 2, 3].map((i) => box(508 - i * 14, 762 + i * 30, 144 + i * 28, 24, i % 2 ? S : L)).join('') + tube(ln(470, 748, 436, 896), [9, 9], K, 3);
+    const out = p('M0 1010C300 1000 620 930 1080 906V1140H0Z', S) + p('M0 1064L1080 1040V1140H0Z', L) + chair(700, 1100, 0.86, K, R) + chair(900, 1094, 0.86, K, R);
+    return box(0, 0, 1080, 1350, W) + words(76, 128, 'What everybody asked first', 50, F, L) + box(100, 214, 592, 524, P) + box(716, 214, 264, 524, W) + bed + bath + wall + walk + steps + out +
+      words(76, 1204, 'Bed to bathroom: eleven steps.', 42, F, K) + words(76, 1258, 'Front door: four steps, one rail.', 42, F, K) + words(76, 1312, 'Chairs outside: two. They face the hill.', 42, F, K);
+  })(),
+
   'nothing-happens': nothingHappens(),
 
   'out-of-office': (() => {

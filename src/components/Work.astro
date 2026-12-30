@@ -57,7 +57,7 @@ if (!still && media?.kind !== 'video') for (let n = 2; n <= 20; n++) {
   .square-ish { aspect-ratio: 4 / 5; }
   .tall { aspect-ratio: 9 / 16; }
   .missing { display: grid; place-items: center; font: 400 var(--h3) var(--head); color: var(--on); }
-  .strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .strip { width: round(down, 100%, 1px); display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
   .strip::-webkit-scrollbar { display: none; }
   .strip > * { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
   .strip:focus-visible { outline-offset: -6px; }

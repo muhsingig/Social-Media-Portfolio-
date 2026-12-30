@@ -40,7 +40,7 @@ const items: Item[] = [...wall.pieces.map((piece, i) => ({ day: piece.day, piece
     </ul></section>
     <p class="rest"><button type="button" class="button" data-whole>Show the whole month</button></p>
     {groups.map((g) => <section class="pile" data-pile={g.id} hidden><h3>{g.name}</h3><p>{g.why}</p><ul></ul></section>)}
-    <section class="pile" data-pile="yes" hidden><h3>{n(planned)} planned</h3><p>Written in the last week of May.</p><ul></ul></section>
+    <section class="pile" data-pile="yes" hidden><h3>{n(planned)} planned</h3><p>Planned in the last week of May. A few were finished on the day.</p><ul></ul></section>
     <section class="pile" data-pile="no" hidden><h3>{n(wall.pieces.length - planned)} not planned</h3><p>Rain, replies, and a real Flat 302.</p><ul></ul></section>
     <section class="pile" data-pile="gaps" hidden><h3>{n(wall.gaps.length)} left empty on purpose</h3><p>The hardest part of the month to defend, and the best.</p><ul></ul></section>
   </div>
@@ -86,7 +86,7 @@ const items: Item[] = [...wall.pieces.map((piece, i) => ({ day: piece.day, piece
   .paper img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
   /* The date hangs off the corner, so it never covers the picture. */
   .pictured button { clip-path: none; }
-  .pictured .day { background: var(--white); align-self: flex-start; padding: .12em .28em .16em; margin: -1.15rem 0 0 -1.05rem; rotate: -4deg; }
+  .pictured .day { background: var(--white); align-self: flex-start; padding: .12em .28em .16em; margin: -1.65rem 0 0 -1.15rem; rotate: -4deg; }
   .pictured .hook { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   /* Five kinds of paper. */
   .reel { width: calc(var(--u) * 1.12); height: calc(var(--u) * 1.72); }
@@ -113,6 +113,7 @@ const items: Item[] = [...wall.pieces.map((piece, i) => ({ day: piece.day, piece
   }
 
   .held { margin: auto; border: 0; width: min(calc(100vw - 2.2rem), 40rem); max-height: calc(100svh - 2rem); padding: clamp(1.4rem, 5vw, 3rem); background: var(--p, var(--butter)); color: var(--ink); rotate: -1.2deg; overflow: auto; }
+  :global(html:has(dialog[open])) { overflow: hidden; }
   .held::backdrop { background: rgb(27 20 32 / .72); }
   .held :focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 3px var(--white); }
   .held-art:empty { display: none; }
@@ -185,7 +186,7 @@ const items: Item[] = [...wall.pieces.map((piece, i) => ({ day: piece.day, piece
     held.toggleAttribute('data-wide', picture instanceof HTMLImageElement);
     const p = pieces[i]!;
     held.className = `held ${p.purpose} ${held.className.match(/astro-\S+/)?.[0] ?? ''}`;
-    put('when', `${p.format === 'Comment' ? 'A reply' : p.format}, ${p.day} ${month}. ${p.planned ? 'Planned.' : 'Not planned.'}`);
+    put('when', `${p.format === 'Comment' ? `${p.as ?? 'Post'}, made from a reply` : p.format}, ${p.day} ${month}. ${p.planned ? 'Planned.' : 'Not planned.'}`);
     put('hook', p.hook); put('caption', p.caption);
   };
   root.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((b) => b.addEventListener('click', () => {

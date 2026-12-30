@@ -87,6 +87,8 @@ export interface WallPiece {
   purpose: Purpose;
   planned: boolean;
   format: 'Reel' | 'Post' | 'Carousel' | 'Story' | 'Comment';
+  /** For a reply that was turned into something: what it was turned into. */
+  as?: 'Reel' | 'Story';
   /** The id of a post in the case study. Its picture goes on the wall. */
   post?: string;
   /** Or a small drawing. */

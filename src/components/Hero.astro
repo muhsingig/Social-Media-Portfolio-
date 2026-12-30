@@ -78,6 +78,9 @@ const longest = Math.max(...parts.map((p) => p.length));
   .strip[data-id='palette']  { --x: 5%; --y0: 87%; --rot: 3deg; --wd: 60%; --paper: var(--ink); --type: var(--rose); }
   .strip[data-id='peg']      { --x: 54%; --y0: 73%; --rot: -4deg; --wd: 46%; }
   .strip.answer { z-index: 3; font-size: clamp(1.15rem, 4.2cqmin + .8cqmax, 3.1rem); }
+  /* The bottom row speaks from above its eyes and grows upwards, so a long line never runs off the picture or hides a face. */
+  .strip.answer:is([data-id='palette'], [data-id='peg']) { top: auto; bottom: 25%; }
+  .strip.answer[data-id='peg'] { bottom: 29%; }
 
   /* First the name fills the screen. Then it settles onto the seams between the blocks. */
   .name { display: flex; flex-direction: column; text-transform: uppercase; }
@@ -103,6 +106,7 @@ const longest = Math.max(...parts.map((p) => p.length));
   .links { display: flex; align-items: center; gap: 1.1rem; margin-top: .35rem; }
   .links .button { min-height: 2.9rem; padding: .5rem 1rem; }
   .plain { font-weight: 700; padding: .7rem 0; }
+  @media (max-width: 379px) { .links { gap: .8rem; font-size: 1rem; } .links .button { padding-inline: .8rem; } .links a { white-space: nowrap; } }
 
   .block:focus-visible { outline: none; box-shadow: none; }
   .block:focus-visible::after { content: ''; position: absolute; inset: 0; background: var(--ink); opacity: .28; }
@@ -124,6 +128,8 @@ const longest = Math.max(...parts.map((p) => p.length));
     .seat[data-id='peg']      { --w: 43; --l: 83%; --t: 75%; }
     .strip { font-size: clamp(2rem, 3.1cqw + 2.6cqh, 6rem); }
     .strip.answer { font-size: clamp(1.4rem, 1.4cqw + 1.7cqh, 3rem); }
+    .strip.answer[data-id='suitcase'] { top: auto; bottom: 4%; }
+    .strip.answer[data-id='palette'] { bottom: 24%; } .strip.answer[data-id='peg'] { bottom: 41%; }
     .strip[data-id='kettle']   { --x: 2%; --y0: 30%; --wd: 34%; }
     .strip[data-id='bank']     { --x: 32%; --y0: 5%; --wd: 38%; }
     .strip[data-id='sneaker']  { --x: 65%; --y0: 27%; --wd: 34%; --rot: -7deg; }

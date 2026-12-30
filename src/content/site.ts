@@ -232,7 +232,7 @@ export const situations: Situation[] = [
     mine: {
       reply: "You asked for two lower berths and got one, and then nobody answered the phone for three hours. Your mother sat up all night. I'm sorry. I've just messaged you, and Farah from bookings is ringing you now, so you don't have to chase us again. Alex, for Late Checkout",
       why: "It repeats what happened in plain words, so they know a person read it. No joke, no character, a real name at the end. Everyone else reading learns what we do when we're wrong.",
-      next: ['Check the berths for the journey home, before anything else.', 'Message them first, with what we already know, so nobody has to repeat it all.', 'Farah rings straight away, with the refund already approved.', 'Pause the cheerful post due at eleven.', "Two days later, ask how their mother is. Don't ask them to edit the comment.", 'Tell the team why the phone rang out for three hours. That’s the real problem.'],
+      next: ['Before replying, find the booking and the call log. It takes two minutes.', 'Check the berths for the journey home.', 'Message them first, with what we already know, so nobody has to repeat it all.', 'Farah rings straight away, with permission to refund the berth on the spot.', 'Pause the cheerful post due at eleven.', "Two days later, ask how their mother is. Don't ask them to edit the comment.", 'Tell the team why the phone rang out for three hours. That’s the real problem.'],
     },
   },
   {
@@ -361,7 +361,7 @@ export const brands: Brand[] = [
       { note: 'It turned out there was a real one.', turns: [
         { who: 'them', text: 'we live in a flat 302. we have a treadmill. WHO TOLD YOU' },
         { who: 'brand', text: "I can't reveal my sources. Is it the one with the blue towel?" },
-        { who: 'them', text: '…it has a blue towel' },
+        { who: 'them', text: '…green. but how do you know there is a towel' },
       ] },
     ],
     flop: {
@@ -377,7 +377,7 @@ export const brands: Brand[] = [
       { what: 'Net new followers in six months', before: '186', after: '9,640', platform: 'Instagram', period: 'The same months. From 4,310 followers in all to 13,950', formula: 'Follows minus unfollows', traffic: 'organic' },
       { what: 'Online orders a month from social', before: '44', after: '158', platform: 'Instagram and YouTube', period: 'A monthly average over the same months', formula: 'Orders from the tagged link in our profile, counted in the shop’s own system', traffic: 'organic' },
     ],
-    leftOut: 'We posted nearly twice as many Reels, and in July it rained and everybody wanted chai. Some of this growth is simply more of us, and more weather.',
+    leftOut: 'We posted nearly twice as many Reels, and in July it rained and everybody wanted chai. That explains some of the followers and orders. It doesn’t explain shares on a single Reel, but having three times the followers explains part of that.',
     part: { mine: ['Strategy', 'Writing', 'Community', 'Reporting'], others: 'About a day and a half a week, for six months. A freelance illustrator drew and animated the windows. The founder’s team shot the stall videos, and answered comments on the days I wasn’t there, from the same voice sheet.' },
   },
   {
@@ -411,7 +411,7 @@ export const brands: Brand[] = [
     },
     posts: [
       { id: 'circular-47', format: 'Post', title: 'Circular No. 47: Vibes', alt: 'An official bank circular with an engraved border. The subject line reads: Vibes, revised. Three clauses follow, stamped Approved.', caption: 'Please find attached the vibe. It is effective from Monday.', why: 'The bank is funniest in its own clothes. We kept the letterhead and changed only the subject.' },
-      { id: 'we-did-not-call', format: 'Carousel', title: 'It was not us', alt: 'An old telephone with its cord cut, drawn in fine engraved lines, under the words: it was not us.', caption: 'A full list of the times we have asked for your OTP. The list is empty.', why: 'The most useful thing a bank can say, made short enough to send to a parent. It was saved 1,940 times.' },
+      { id: 'we-did-not-call', format: 'Post', title: 'It was not us', alt: 'An old telephone with its cord cut, drawn in fine engraved lines, under the words: it was not us.', caption: 'A full list of the times we have rung you for an OTP. The list is empty. If you have already told somebody a code, ring 1930 first, then us.', why: 'The most useful thing a bank can say, made short enough to send to a parent. It was saved 1,940 times.' },
       { id: 'locker-tour', format: 'Reel', title: 'Welcome to my crib', alt: 'A long wall of numbered steel lockers. One door is open and there is a skateboard inside.', caption: 'It is a room of lockers. Thank you for coming.', why: 'Shot in the real locker room, with the real manager, who asked to do a second take and was right.' },
       { id: 'rate-my-pen', format: 'Story', title: 'Rate my pen', alt: 'A ballpoint pen on a bead chain, drawn very large, like a prize.', caption: 'It is on a chain. That is how you know I care.', why: 'Everyone in India has fought with this pen. It did well as a Reel, so we asked for marks out of ten. The replies were better than the post.' },
     ],
@@ -420,9 +420,9 @@ export const brands: Brand[] = [
         { who: 'them', text: 'are you ok' },
         { who: 'brand', text: 'I am a bank. I am required to be.' },
       ] },
-      { note: 'The voice stops when it should. This took 26 minutes, start to finish.', turns: [
+      { note: 'The voice stops when it should, and Nadia moved it to a phone call. From comment to working card took 26 minutes.', turns: [
         { who: 'them', text: 'very funny page but my card has been blocked for two days' },
-        { who: 'brand', text: "That isn't funny, and I'll stop. Please don't post any card details here. Nadia from our branch team has just messaged you from this account. She won't ask for your PIN. Nobody should." },
+        { who: 'brand', text: "That isn't funny, and I'll stop. Please don't post any card details here, or send them in a message. Ring the number on the back of your card. Nadia from our branch team is waiting for your call. She won't ask for your PIN. Nobody should." },
         { who: 'them', text: 'sorted. thank you nadia' },
       ] },
     ],
@@ -436,10 +436,10 @@ export const brands: Brand[] = [
     results: [
       { what: 'Time to a first human reply', before: '19 hr', after: '42 min', platform: 'Instagram and LinkedIn', period: 'Apr to Jun 2025, against Jan to Mar 2026', formula: 'The middle value from a public question to our first reply, by the clock, for questions asked Monday to Saturday, 9 to 7. 312 questions, then 540', traffic: 'organic' },
       { what: 'Engagement rate', before: '1.2%', after: '4.3%', platform: 'LinkedIn', period: 'The same months', formula: '(Clicks + reactions + comments + reposts) ÷ impressions', traffic: 'organic' },
-      { what: 'Accounts reached a month', before: '38,000', after: '231,000', platform: 'Instagram', period: 'A monthly average over the same months', formula: 'Different accounts that saw anything we posted, as estimated by Instagram. About 90,000 came from ads, at ₹40,000 a month. Before, there were no ads', traffic: 'organic and paid' },
+      { what: 'Accounts reached a month, without ads', before: '38,000', after: '141,000', platform: 'Instagram', period: 'A monthly average over the same months', formula: 'Different accounts that saw anything we posted, as estimated by Instagram, leaving out anyone who only saw an ad. With the ads, at ₹40,000 a month, it was 231,000. Before, there were no ads', traffic: 'organic' },
     ],
     leftOut: 'How many new accounts this opened. The bank couldn’t share it.',
-    part: { mine: ['Strategy', 'Writing', 'Community', 'Reporting'], others: 'Two days a week, for a year. Nadia and one colleague at the branch desk answered with me, from the same voice sheet. An in-house designer drew the circulars. A small film crew shot the locker room. Compliance read everything, and improved some of it.' },
+    part: { mine: ['Strategy', 'Writing', 'Community', 'Reporting'], others: 'For a year: two days a week until December, then one. Nadia and one colleague at the branch desk answered with me, from the same voice sheet. An in-house designer drew the circulars. A small film crew shot the locker room. The bank’s marketing team ran the ads. Compliance read everything, and improved some of it.' },
   },
   {
     slug: 'do-din-laundry', character: 'peg', name: 'Do Din Laundry', sample: true,
@@ -474,7 +474,7 @@ export const brands: Brand[] = [
       { id: 'stains', format: 'Post', title: 'Stains we have lost to', alt: 'A hand-painted list in blue on yellow. Haldi, 37. Ink, 12. Paan, 9. Love, 1.', caption: 'Updated monthly.', why: 'It took an afternoon and one tin of paint. A laundry that admits this is a laundry you trust with a silk sari.' },
       { id: 'one-sock', format: 'Post', title: 'Lost: one sock', alt: 'A missing-person poster for a grey striped sock.', caption: 'Left foot. Last seen Tuesday. That was us.', why: 'A real sock. Fourteen people messaged to say it was theirs. It was nobody’s.' },
       { id: 'one-shirt', format: 'Reel', title: 'How we iron a shirt', alt: 'A flat iron crossing a blue shirt from above, leaving a smooth stripe behind it.', caption: 'Collar, cuffs, sleeves, front, back. 94 seconds. He has done about 300,000.', why: 'One fixed camera and one man who is very good at something. No music. Longer than anybody advises.' },
-      { id: 'todays-wait', format: 'Story', title: 'Today’s wait', alt: 'A laundry tag that reads: today, four days. The printed word two has been crossed out.', caption: 'The name says two. It is four. नाम दो दिन, काम चार दिन.', why: 'Posted every morning. It saves the shop about ten phone calls a day.' },
+      { id: 'todays-wait', format: 'Story', title: 'Today’s wait', alt: 'A laundry tag that reads: today, four days. The printed word two has been crossed out.', caption: 'The name says two. It is four. नाम दो दिन, काम चार दिन.', why: 'Posted every morning, on Instagram and as the shop’s WhatsApp status. It saves the shop about ten phone calls a day.' },
     ],
     threads: [
       { note: 'This is the whole strategy, in one reply.', turns: [
@@ -501,14 +501,14 @@ export const brands: Brand[] = [
       { what: 'Phone calls asking “is it ready?”', before: '25 a day', after: '15 a day', platform: 'The shop’s phone', period: 'One week in Mar 2026, against one week in Jul 2026', formula: 'Counted by hand, with a pencil', traffic: 'organic' },
     ],
     leftOut: 'People don’t always remember where they heard of us. Raju thinks it was him.',
-    part: { mine: ['Strategy', 'Writing', 'Design', 'Art direction', 'Shooting', 'Editing', 'Community', 'Reporting'], others: 'Half a day a week, usually sitting on the folding table. A sign painter two shops down painted the list. Everybody at the laundry did the laundry.' },
+    part: { mine: ['Strategy', 'Writing', 'Design', 'Art direction', 'Shooting', 'Editing', 'Community', 'Reporting'], others: 'Half a day a week, for five months, usually sitting on the folding table. A sign painter two shops down painted the list. Everybody at the laundry did the laundry.' },
   },
   {
     slug: 'jaldi', character: 'sneaker', name: 'Jaldi', sample: true,
     trade: 'Fashion. Everyday sneakers, sold online',
     colour: '#5B2A86', ink: '#FFFFFF',
     platforms: 'Instagram, YouTube Shorts', year: '2026', role: 'Strategy, writing, editing, community',
-    headline: 'People watched 7.6 seconds of a 10-second Reel, up from 3.2',
+    headline: 'Average watch time on 10-second Reels went from 3.2 to 7.6 seconds',
     hello: "hi, i'm a shoe, that's it, that's the introduction, come on",
     usedTo: "i used to post 'crafted for your journey', what journey, where, nobody said, i stood there for two years",
     asides: {
@@ -528,14 +528,14 @@ export const brands: Brand[] = [
     },
     sheet: {
       always: ['Starts already moving', 'Runs for ordinary reasons', 'Slows down when someone needs a real answer'],
-      never: ['Mentions weight, bodies or burning anything', 'Uses a full stop, except when it matters', 'Says “journey”'],
+      never: ['Mentions weight, bodies or burning anything', 'Shows anyone running for a moving train', 'Uses a full stop, except when it matters'],
       bad: 'Crafted for your journey. Engineered for greatness. Discover the all-new Jaldi One.',
       good: "it's 8:09, the train's at 8:12, you live four minutes away, ok, so, shoes",
     },
     posts: [
-      { id: 'eight-twelve', format: 'Reel', title: 'The 8:12', alt: 'Huge slanted numbers reading 8:12, with a sneaker sprinting through the gap between the 8 and the 1.', caption: "it's 8:09, you live four minutes away, go", why: 'Filmed in one take with a real commuter, cut so it ends before you’re ready. The last frame is the first frame, so it starts again before you notice.' },
-      { id: 'reasons-we-ran', format: 'Carousel', title: 'Reasons we ran this week', alt: 'Seven lanes of a running track, each with a reason written along it: the bus, the rain, a dog, the last samosa.', caption: 'tuesday was a dog, friendly, still ran', why: 'We asked for reasons in a Story and got 387. The followers wrote this one. We only picked.' },
-      { id: 'size-8', format: 'Post', title: 'size 8 is gone', alt: 'An empty shoebox flying apart, with a shoe-shaped hole where the shoe should be.', caption: 'it was here, you blinked', why: 'An out-of-stock notice that people shared. It sold size 7 and size 9.' },
+      { id: 'eight-twelve', format: 'Reel', title: 'The 8:12', alt: 'Huge slanted numbers reading 8:12, with a sneaker sprinting through the gap between the 8 and the 1.', caption: "it's 8:09, you live four minutes away, go", why: 'Filmed in one take with a real commuter, who runs to the station and stops at the gate. We never film on a platform. It’s cut to end before you’re ready. The last frame is the first frame, so it starts again before you notice.' },
+      { id: 'reasons-we-ran', format: 'Post', title: 'Reasons we ran this week', alt: 'Seven lanes of a running track, each with a reason written along it: the bus, the rain, a dog, the last samosa.', caption: 'tuesday was a dog, friendly, still ran', why: 'We asked for reasons in a Story and got 387. The followers wrote this one. We only picked.' },
+      { id: 'size-8', format: 'Post', title: 'size 8 is gone', alt: 'An empty shoebox flying apart, with a shoe-shaped hole where the shoe should be.', caption: 'it was here, you blinked', why: 'An out-of-stock notice that people shared. Sizes 7 and 9 sold out the same week.' },
       { id: 'stairs', format: 'YouTube Short', title: 'Stairs against lift', alt: 'A zigzag staircase in flat colour with a sneaker near the top. Beside it, a lift stuck between floors.', caption: 'the lift is still thinking about it', why: 'A race with a clear winner. We put the result in the last half second.' },
     ],
     threads: [
@@ -552,24 +552,24 @@ export const brands: Brand[] = [
     ],
     flop: {
       title: 'First hundred to comment win',
-      what: 'Free shoes for the first hundred comments. We got 6,300 in fourteen minutes. Around 5,900 came from accounts that don’thing but enter giveaways. They followed us, won or lost, and left.',
+      what: 'Free shoes for the first hundred comments. We got 6,300 in fourteen minutes. Around 5,900 came from accounts that do nothing but enter giveaways. They followed us, won or lost, and left.',
       number: '4,100 followers came, 3,700 left',
       lesson: 'Free shoes brought everyone, and then everyone left. I should have asked who I wanted to meet first. I should also have written some rules.',
       next: 'The next prize was a season train pass, with a closing date, written terms and a draw on camera. 212 people entered. We still know most of them.',
     },
     results: [
-      { what: 'Average watch time', before: '3.2 sec', after: '7.6 sec', platform: 'Instagram', period: 'Oct to Dec 2025 (31 Reels), against Apr to Jun 2026 (44 Reels). All 9 to 11 seconds', formula: 'Average of each Reel’s “average watch time”', traffic: 'organic' },
+      { what: 'Average watch time', before: '3.2 sec', after: '7.6 sec', platform: 'Instagram', period: 'Oct to Dec 2025 (31 Reels), against Apr to Jun 2026 (44 Reels). All 9 to 11 seconds', formula: 'Average of each Reel’s “average watch time”. Instagram counts replays in it, and ours loop, so some of this gain is the loop', traffic: 'organic' },
       { what: 'Stayed to watch', before: '48%', after: '71%', platform: 'YouTube Shorts', period: 'The same months', formula: 'How often someone met one of our Shorts in the feed and watched, instead of swiping away', traffic: 'organic' },
-      { what: 'Orders a month from social', before: '210', after: '640', platform: 'Instagram and YouTube', period: 'A monthly average over the same months. The advertising budget stayed the same', formula: 'Orders whose last click was a tagged social link', traffic: 'organic and paid' },
+      { what: 'Orders a month from social', before: '210', after: '640', platform: 'Instagram and YouTube', period: 'A monthly average over the same months. The advertising budget stayed the same', formula: 'Orders whose last click was a tagged social link. Before: about 190 paid and 20 organic. After: about 390 paid and 250 organic', traffic: 'organic and paid' },
     ],
-    leftOut: 'The Jaldi One went on sale in the same months. Some of those orders are simply a better shoe.',
-    part: { mine: ['Strategy', 'Writing', 'Editing', 'Community'], others: 'About a day and a half a week. A videographer shot everything. A media buyer ran the ads. Jaldi’s own team tested the shoes over ankle braces.' },
+    leftOut: 'The Jaldi One went on sale in the same months, so some of those orders are simply a better shoe. On the other side, “before” was the festive quarter, which is usually the good one.',
+    part: { mine: ['Strategy', 'Writing', 'Editing', 'Community'], others: 'One day a week, for six months. A videographer shot everything. A media buyer ran the ads. Jaldi’s own team tested the shoes over ankle braces.' },
   },
   {
     slug: 'late-checkout', character: 'suitcase', name: 'Late Checkout', sample: true,
     trade: 'Travel. Slow holidays by train',
     colour: '#1F6F8B', ink: '#FFFFFF',
-    platforms: 'Instagram, YouTube', year: '2025 to 2026', role: 'Strategy, writing, shooting, community',
+    platforms: 'Instagram', year: '2025 to 2026', role: 'Strategy, writing, shooting, community',
     headline: 'Enquiries from Instagram went from 34 to 131, February to February',
     hello: 'I sell slow holidays by train. You lie down. The country goes past. That is all of it.',
     usedTo: "I used to post 'Wanderlust' over a photograph of a mountain. It was not our mountain.",
@@ -595,8 +595,8 @@ export const brands: Brand[] = [
       good: 'There is a bed. There is a window. We have not planned anything between the two.',
     },
     posts: [
-      { id: 'window-seat', format: 'Post', title: 'Window seat, 6:10 pm', alt: 'A train window. Through it, flat bands of field, river and hill under a low sun. A glass of water stands on the sill.', caption: 'A river. It had somewhere to be. We did not.', why: 'Every post carries a time instead of a place name. People began replying with their own windows.' },
-      { id: 'honest-itinerary', format: 'Carousel', title: 'An honest itinerary', alt: 'A typed itinerary. Day one: arrive. Day two: still there. Day three: lunch, possibly.', caption: 'Day two is my favourite. Nothing is planned and it goes well.', why: 'A real itinerary for a real trip. It answered the question people were too polite to ask: will I be made to do things?' },
+      { id: 'window-seat', format: 'Post', title: 'Window seat, 6:10 pm', alt: 'A train window. Through it, flat bands of field, river and hill under a low sun. A glass of water stands on the sill.', caption: 'A river. It had somewhere to be. We did not.', why: 'The picture carries a time, and the place is in the location tag for anyone who wants to go. People began replying with their own windows.' },
+      { id: 'honest-itinerary', format: 'Carousel', title: 'An honest itinerary', alt: 'A typed itinerary. Day one: arrive. Day two: still there. Day three: lunch, possibly.', slides: ['The plan of a small house, seen from above. The bed to the bathroom is eleven steps. The front door has four steps and a rail. Outside there are two chairs, facing the hill.'], caption: 'Day two is my favourite. Nothing is planned and it goes well.', why: 'A real itinerary for a real trip. It answered the question people were too polite to ask: will I be made to do things?' },
       { id: 'nothing-happens', format: 'Reel', title: 'Nothing happens in this Reel', alt: 'Telegraph wires rising and falling past a train window, over long bands of green and blue.', caption: 'Forty seconds. No cuts. You may leave at any time.', why: 'We told people it was dull, and they stayed to check. Average watch time was 17 of the 40 seconds.' },
       { id: 'out-of-office', format: 'Story', title: 'Out of office', alt: 'A hotel door sign hanging from a handle. It reads: I am not here either.', caption: 'You may copy this one. Everybody has.', why: 'A ready-made auto-reply. It was shared 310 times, and we have since received it from two of our own suppliers.' },
     ],
@@ -622,16 +622,16 @@ export const brands: Brand[] = [
     results: [
       { what: 'Enquiries in February', before: '34', after: '131', platform: 'Instagram', period: 'Feb 2025, before I started, against Feb 2026', formula: 'Messages and forms that asked about dates or price, counted by the bookings team', traffic: 'organic' },
       { what: 'Trips booked from those enquiries', before: '7', after: '27', platform: 'The company’s booking system', period: 'The same two months', formula: 'Paid bookings where the first contact was Instagram', traffic: 'organic' },
-      { what: 'Save rate', before: '0.4%', after: '2.9%', platform: 'Instagram', period: 'Jul to Sep 2025, against Dec 2025 to Feb 2026', formula: 'Saves ÷ accounts reached, across all posts', traffic: 'organic' },
+      { what: 'Save rate', before: '0.4%', after: '2.9%', platform: 'Instagram', period: 'Apr to Jun 2025, before I started, against Dec 2025 to Feb 2026', formula: 'Saves ÷ accounts reached, across all posts', traffic: 'organic' },
     ],
     leftOut: 'July to February would have looked better: 22 to 131. But February is always busier, so we compared it with the February before.',
     part: { mine: ['Strategy', 'Writing', 'Shooting', 'Community'], others: 'One day a week, for eight months. I answered in public. Farah and the bookings team took over from the first message. A colourist finished the Reels.' },
   },
   {
     slug: 'dekho-mujhe', character: 'palette', name: 'Dekho Mujhe', sample: true,
-    trade: 'Beauty. Pressed make-up in refillable cases',
+    trade: 'Beauty. Pressed make-up, sold shade by shade in refillable cases',
     colour: '#F7A6B8', ink: '#1B1420',
-    platforms: 'Instagram, YouTube Shorts', year: '2025 to 2026', role: 'Strategy, writing, art direction, community',
+    platforms: 'Instagram', year: '2025 to 2026', role: 'Strategy, writing, art direction, community',
     headline: 'A typical post was saved 690 times. It used to be 41',
     hello: 'Eleven shades and one mirror. The mirror knows how lucky it is.',
     usedTo: "I used to post 'link in bio'. Me. Directing traffic.",
@@ -665,7 +665,7 @@ export const brands: Brand[] = [
     threads: [
       { note: 'The palette may be vain. It’s never vain at you.', turns: [
         { who: 'them', text: 'i can’t wear this colour, not with my skin' },
-        { who: 'brand', text: "Take me to a window. Anaar, the matte one. I've sent you four people with deep skin wearing it. I have never met a skin I didn't suit." },
+        { who: 'brand', text: "Take me to a window before you decide. Anaar, the matte one. Five people are wearing it in the pinned post, all in the same light. Start with whoever is nearest to you." },
         { who: 'them', text: 'ok i tried it. ok.' },
         { who: 'brand', text: 'I know. We looked wonderful.' },
       ] },
@@ -686,8 +686,8 @@ export const brands: Brand[] = [
       { what: 'Orders returned as the wrong shade', before: '6.1%', after: '3.8%', platform: 'The shop’s order system', period: 'The same months', formula: 'Returns marked “wrong shade” ÷ all orders. The batch with the wrong name went out in May, so it isn’t in here', traffic: 'organic and paid' },
       { what: 'Net new followers in three months', before: '1,120', after: '18,300', platform: 'Instagram', period: 'The same months', formula: 'Follows minus unfollows. Adverts ran in both periods on the same budget, and we can’t say which followers they brought', traffic: 'organic and paid' },
     ],
-    leftOut: 'Sales went up as well, but the refill launched in the same quarter, so we can’t say how much of that was us.',
-    part: { mine: ['Strategy', 'Writing', 'Art direction', 'Community'], others: 'One day a week. A still-life photographer shot the colour. A make-up artist planned the tutorials. An agency ran the ads.' },
+    leftOut: 'Sales went up as well, but the refill launched in the same quarter, so we can’t say how much of that was us. We think fewer wrong shades came from showing each one on five people. We can’t prove it.',
+    part: { mine: ['Strategy', 'Writing', 'Art direction', 'Community'], others: 'One day a week, for seven months. A still-life photographer shot the colour. A make-up artist planned the tutorials. An agency ran the ads.' },
   },
 ];
 
@@ -701,30 +701,30 @@ export const wall = {
     { day: 1, purpose: 'talk', planned: true, format: 'Story', shape: 'sugar', hook: 'Who finished the sugar?', caption: "I know who. I want to see if they'll say it." },
     { day: 2, purpose: 'funny', planned: true, format: 'Reel', post: 'flat-302', hook: 'Flat 302, part four', caption: 'So the treadmill has a dupatta now. It’s settled in.' },
     { day: 3, purpose: 'useful', planned: true, format: 'Carousel', shape: 'milk', hook: 'When to put the milk in', caption: 'After the water has had its say. Not before. I’ll be checking.' },
-    { day: 4, purpose: 'funny', planned: false, format: 'Comment', hook: 'A reply that became a post', caption: "Someone wrote 'my chai is my business'. So now it's everyone's." },
+    { day: 4, purpose: 'funny', planned: false, format: 'Comment', as: 'Reel', hook: 'A reply that became a post', caption: "Someone wrote 'my chai is my business'. So now it's everyone's." },
     { day: 5, purpose: 'sell', planned: true, format: 'Post', shape: 'packet', hook: 'The big packet', caption: 'For people who say it is just for them.' },
     { day: 6, purpose: 'talk', planned: true, format: 'Story', post: 'biscuit', hook: 'Rescue, or respect?', caption: 'The biscuit fell in. You have eight seconds.' },
     { day: 8, purpose: 'funny', planned: true, format: 'Post', post: 'half-a-cup', hook: 'Half a cup', caption: 'A lie in three parts.' },
     { day: 9, purpose: 'funny', planned: false, format: 'Reel', shape: 'rain', hook: 'It is raining', caption: 'First rain, and three people just remembered a meeting near our stall.' },
     { day: 9, purpose: 'sell', planned: false, format: 'Story', hook: 'The stalls are open late', caption: 'You are going to stand under our roof anyway. You may as well hold something.' },
     { day: 10, purpose: 'talk', planned: false, format: 'Story', shape: 'window', hook: 'Send me your window', caption: 'I want to see everybody’s rain. For no reason.' },
-    { day: 11, purpose: 'talk', planned: false, format: 'Carousel', shape: 'parrot', hook: 'Your windows', caption: 'I’ve looked at all 380. Somebody in Kothrud has a parrot and hasn’t mentioned it.' },
+    { day: 11, purpose: 'talk', planned: false, format: 'Carousel', shape: 'parrot', hook: 'Your windows', caption: 'I’ve looked at all 38. Somebody in Kothrud has a parrot and hasn’t mentioned it.' },
     { day: 13, purpose: 'useful', planned: true, format: 'Reel', shape: 'ginger', hook: 'Ginger: crush it, don’t slice it', caption: 'Slicing is polite. This is not the time.' },
     { day: 14, purpose: 'talk', planned: true, format: 'Story', hook: 'Sunday chai: who makes it?', caption: 'Not who should. Who does.' },
     { day: 15, purpose: 'funny', planned: true, format: 'Post', hook: 'Monday, from the pantry', caption: 'Four people came in to “just rinse a cup”. Nobody rinsed a cup.' },
     { day: 16, purpose: 'useful', planned: true, format: 'Carousel', post: 'who-said-it', hook: 'Everyone in this packet knows each other', caption: 'Ginger and clove used to be close.' },
-    { day: 16, purpose: 'useful', planned: false, format: 'Comment', hook: 'Is there caffeine in it?', caption: 'Yes. About half as much as coffee. Three of you asked, so now everyone knows.' },
-    { day: 18, purpose: 'funny', planned: true, format: 'Reel', shape: 'drill', hook: 'Flat 302, part five', caption: "So there's a new neighbour, and he owns a drill. We're all being very normal about it." },
-    { day: 19, purpose: 'useful', planned: true, format: 'Post', hook: 'How long it keeps', caption: 'Six months, closed. In this weather, close it. Close it now.' },
+    { day: 16, purpose: 'useful', planned: false, format: 'Comment', as: 'Story', hook: 'Is there caffeine in it?', caption: 'Yes. About half as much as coffee. Three of you asked, so now everyone knows.' },
+    { day: 18, purpose: 'useful', planned: true, format: 'Post', hook: 'How long it keeps', caption: 'Six months, closed. In this weather, close it. Close it now.' },
+    { day: 19, purpose: 'funny', planned: true, format: 'Reel', shape: 'drill', hook: 'Flat 302, part five', caption: "So there's a new neighbour, and he owns a drill. We're all being very normal about it." },
     { day: 19, purpose: 'talk', planned: false, format: 'Story', shape: 'lid', hook: 'Someone left the lid off', caption: 'So you sent the photos yourselves. I didn’t ask. I’m so glad.' },
     { day: 20, purpose: 'sell', planned: true, format: 'Reel', shape: 'morning', hook: 'Six in the morning at the stall', caption: 'He puts the milk in at the right time. Every time. I watch.' },
     { day: 22, purpose: 'funny', planned: true, format: 'Post', hook: 'Let’s catch up over chai', caption: 'They have been saying it since 2022.' },
     { day: 23, purpose: 'useful', planned: true, format: 'Carousel', hook: 'Four kinds of chai, four kinds of news', caption: 'Cutting for quick news. A full glass if it is about a cousin.' },
-    { day: 24, purpose: 'funny', planned: false, format: 'Comment', hook: 'We found Flat 302', caption: 'A real one. With a real treadmill. They’ve given permission. They’re so proud.' },
+    { day: 24, purpose: 'funny', planned: false, format: 'Comment', as: 'Reel', hook: 'We found Flat 302', caption: 'A real one. With a real treadmill. They’ve given permission. They’re so proud.' },
     { day: 24, purpose: 'talk', planned: false, format: 'Story', hook: 'Ask Flat 302 anything', caption: 'They said one hour. It has been three.' },
     { day: 25, purpose: 'sell', planned: true, format: 'Post', shape: 'umbrella', hook: 'Free cup with a wet umbrella', caption: 'All three stalls, 4 to 7, one each. I want to hear where you were.' },
     { day: 26, purpose: 'funny', planned: true, format: 'Reel', hook: 'The quick call', caption: 'Both directors. Cameras on. I’ve never boiled so quietly.' },
-    { day: 27, purpose: 'talk', planned: true, format: 'Story', hook: 'What did the umbrella people say?', caption: "Two of them were on a date. One of them thinks it was a meeting." },
+    { day: 27, purpose: 'talk', planned: true, format: 'Story', hook: 'What did the umbrella people say?', caption: "We said we'd ask, so we asked. Two of them were on a date. One of them thinks it was a meeting." },
     { day: 29, purpose: 'funny', planned: true, format: 'Post', shape: 'plant', hook: 'Only the plant knows', caption: 'It has been in every meeting since March.' },
     { day: 30, purpose: 'useful', planned: false, format: 'Post', hook: 'You asked: less sugar?', caption: 'Put in half and wait a week. Tell nobody. Nobody will notice but me.' },
     { day: 30, purpose: 'sell', planned: false, format: 'Story', hook: 'The big packet is nearly gone', caption: "It was just for them. All nine boxes. I'm saying nothing." },
@@ -732,7 +732,7 @@ export const wall = {
   gaps: [
     { day: 7, why: 'Sunday. Let people miss us.' },
     { day: 12, why: 'Kept free in case something happened. Nothing happened. Lovely.' },
-    { day: 17, why: 'Bad news in the city that morning. The post planned for today moved to the 19th.' },
+    { day: 17, why: 'Bad news in the city that morning. The post planned for today moved to the 18th.' },
     { day: 21, why: 'Sunday, and no reason to talk.' },
     { day: 28, why: 'No post. We spent the day answering 168 comments instead.' },
   ],
@@ -777,10 +777,10 @@ export const about = {
 
 /* 8. CONTACT ---------------------------------------------------------- */
 export const contact = {
-  before: 'This one has nothing to say yet.',
+  before: 'This one has nothing to say yet. Tell it who it is.',
   kinds: [
     // "mail" is how the email introduces them.
-    { id: 'product', label: 'Something you buy', mail: 'We sell a product people buy.' },
+    { id: 'product', label: 'Something you buy', mail: 'We sell a product.' },
     { id: 'cafe', label: 'A café', mail: 'We run a café.' },
     { id: 'app', label: 'An app', mail: 'We make an app.' },
     { id: 'label', label: 'A clothing label', mail: 'We run a clothing label.' },

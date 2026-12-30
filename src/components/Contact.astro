@@ -17,6 +17,7 @@ const mail = `mailto:${person.email}`;
     <div class="go">
       <p class="after" data-after hidden>{contact.after}</p>
       <a class="button" href={mail} data-mail>Write to {person.name.split(' ')[0]}</a>
+      <p class="address">or <a href={mail}>{person.email}</a></p>
     </div>
     <form class="ask" data-ask>
       <fieldset><legend>What are you?</legend><div>{contact.kinds.map((k) => <label><input type="radio" name="kind" value={k.id} data-label={k.label} data-mail-line={k.mail} /><span>{k.label}</span></label>)}</div></fieldset>
@@ -41,6 +42,8 @@ const mail = `mailto:${person.email}`;
   .who { width: min(66vw, 29svh, 27rem); justify-self: center; }
   .words { min-height: 5.4em; display: grid; align-content: center; }
   .hush { font-size: var(--lead); }
+  .address a { display: inline-block; padding: .5rem 0; font-weight: 700; }
+  @media (max-width: 899px) { .inside { gap: 1.1rem; } .asleep .words { min-height: 0; } .who { width: min(52vw, 22svh); } }
   .first { font-size: clamp(1.75rem, 1.2rem + 2.1vw, 3.1rem); }
   .first:empty { display: none; }
   .ask { display: grid; gap: 1.6rem; }

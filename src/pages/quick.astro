@@ -14,6 +14,7 @@ const top = person.quick.map((s) => brands.find((b) => b.slug === s)).filter((b)
       <p class="title">{person.title}, {person.city}</p>
       <p class="pitch">{person.pitch}</p>
       <p>{person.plain} {person.lookingFor}.</p>
+      <p class="link top"><a href={`mailto:${person.email}`}>{person.email}</a></p>
     </header>
 
     <section class="brands" aria-labelledby="q1">

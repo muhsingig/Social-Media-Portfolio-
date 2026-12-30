@@ -4,23 +4,34 @@ import type { Brand } from '../content/types.ts';
 import { headlineOf, labelOf } from '../lib/brand.ts';
 interface Props { brand: Brand; headline?: boolean }
 const { brand: b, headline = true } = Astro.props;
+const first = b.results[0];
 ---
-<dl class="facts">
-  <div><dt>Brand</dt><dd>{labelOf(b)}{b.sample && <> <span class="sample">Sample</span></>}<br />{b.trade}</dd></div>
-  <div><dt>Platforms</dt><dd>{b.platforms}</dd></div>
-  <div><dt>Year</dt><dd>{b.year}</dd></div>
-  <div><dt>Role</dt><dd>{b.role}</dd></div>
-  {headline && <div class="result"><dt>Result</dt><dd>{headlineOf(b)}</dd></div>}
+<dl class:list={['facts', { brief: headline }]}>
+  {headline && <div class="result"><dt>Result</dt><dd>{headlineOf(b)}{first && <small>{first.platform}, {first.traffic}. {first.period}.</small>}</dd></div>}
+  <div class="who"><dt>Brand</dt><dd>{labelOf(b)}{b.sample && <> <span class="sample">Sample</span></>}<br />{b.trade}</dd></div>
+  <div class="run"><dt>Platforms</dt><dd>{b.platforms}</dd></div>
+  <div class="run"><dt>Year</dt><dd>{b.year}</dd></div>
+  <div class="run"><dt>Role</dt><dd>{b.role}</dd></div>
 </dl>
 <style>
-  .facts { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1rem 1.5rem; font-size: 1rem; line-height: 1.4; }
-  .facts > div:first-child { grid-column: 1 / -1; }
-  @media (min-width: 900px) {
-    .facts { grid-template-columns: 1.7fr 1.15fr .75fr 1.35fr; }
-    .facts > div:first-child { grid-column: auto; }
-  }
+  .facts { font-size: 1rem; line-height: 1.4; }
+  .facts:not(.brief) { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1rem 1.5rem; }
+  .facts:not(.brief) .who { grid-column: 1 / -1; }
   dt { font-weight: 800; }
-  .result { grid-column: 1 / -1; order: -1; }
-  .result dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .result dd { font: 800 var(--h3)/1.15 var(--read); letter-spacing: -.02em; text-wrap: balance; max-width: 24ch; }
+  .result small { display: block; font: 400 1rem/1.4 var(--read); letter-spacing: 0; margin-top: .4rem; max-width: 34em; }
+  .result dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* On a phone, six tables in a row is a lot of tables. The same facts run on as one line. */
+  @media (max-width: 899px) {
+    .brief .result { margin-bottom: .9rem; }
+    .brief .run, .brief .run dd { display: inline; }
+    .brief .run dd::after { content: '. '; }
+    .brief dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+  @media (min-width: 900px) {
+    .facts, .facts:not(.brief) { display: grid; grid-template-columns: 1.7fr 1.15fr .75fr 1.35fr; gap: 1rem 1.5rem; }
+    .facts:not(.brief) .who { grid-column: auto; }
+    .result { grid-column: 1 / -1; }
+    .result dd { max-width: 26ch; }
+  }
 </style>

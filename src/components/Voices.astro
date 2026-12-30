@@ -3,11 +3,12 @@ import Face from './Face.astro';
 import Say from './Say.astro';
 import Facts from './Facts.astro';
 import Work from './Work.astro';
-import { brands } from '../content/site.ts';
+import { brands, person } from '../content/site.ts';
 import { labelOf } from '../lib/brand.ts';
 ---
 <section id="voices" aria-labelledby="voices-title">
-  <h2 id="voices-title" class="title wrap">Six brands. One person did all the talking.</h2>
+  <h2 id="voices-title" class="title wrap">Six brands. One person taught them all to talk.</h2>
+  <p class="lead wrap">{person.plain}</p>
   {brands.map((b) => (
     <article class:list={['voice', b.character ?? 'plain', { 'on-dark': b.ink === '#FFFFFF' }]} data-voice={b.character} style={b.character ? undefined : `--block:${b.colour};--on:${b.ink}`} aria-labelledby={`v-${b.slug}`}>
       {b.character ? <div class="puppet"><Face id={b.character} /></div> : <div class="piece"><Work brand={b} post={b.posts[0]!} still /></div>}
@@ -25,7 +26,8 @@ import { labelOf } from '../lib/brand.ts';
 </section>
 
 <style>
-  .title { padding-block: clamp(3.5rem, 7vw, 7rem) clamp(2rem, 4vw, 4rem); max-width: 22ch; margin-inline: 0; }
+  .lead { font-size: var(--lead); line-height: 1.38; padding-bottom: clamp(2rem, 4vw, 4rem); margin-inline: 0; }
+  .title { padding-block: clamp(3.5rem, 7vw, 7rem) 1.2rem; max-width: 22ch; margin-inline: 0; }
   .voice { position: relative; background: var(--block); color: var(--on); min-height: 100svh; padding: clamp(1.5rem, 4vw, 3.5rem) var(--edge); display: grid; grid-template-columns: 1fr; align-content: space-between; gap: 1.5rem; overflow: hidden; isolation: isolate; }
   .brand { font: 700 var(--lead)/1.2 var(--read); letter-spacing: -.01em; }
   .hello { font-size: clamp(2.3rem, 1rem + 5.6vw, 6.4rem); margin-top: .8rem; }
