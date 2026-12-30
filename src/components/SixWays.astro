@@ -11,9 +11,10 @@ const first = messages[0]!;
 <section id="six-ways" aria-labelledby="six-title" data-six>
   <div class="wrap top">
     <h2 id="six-title">Say it six ways</h2>
-    <div class="pick" role="group" aria-label="Pick an ordinary message">
-      {messages.map((m, i) => <button type="button" data-message={m.id} aria-pressed={i === 0 ? 'true' : 'false'}>{m.plain}</button>)}
-    </div>
+    <p class="lead">Pick an ordinary message. Everybody has to say it.</p>
+  </div>
+  <div class="pick" role="group" aria-label="Pick an ordinary message">
+    {messages.map((m, i) => <button type="button" data-message={m.id} aria-pressed={i === 0 ? 'true' : 'false'}>{m.plain}</button>)}
   </div>
   <ul class="ways" aria-live="off">
     {cast.map((id) => (
@@ -31,8 +32,12 @@ const first = messages[0]!;
 </section>
 
 <style>
-  .top { padding-block: var(--gap) clamp(2rem, 3vw, 3rem); display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
-  .pick { display: flex; flex-wrap: wrap; gap: .55rem .5rem; }
+  .top { padding-block: var(--gap) clamp(.6rem, 1.6vw, 1.4rem); display: grid; gap: .8rem; }
+  .lead { font-size: var(--lead); line-height: 1.35; }
+  /* Phones: one row that stays with you, so the next message is always a thumb away. */
+  .pick { position: sticky; top: 3.4rem; z-index: 5; background: var(--white); display: flex; gap: .5rem; padding: .7rem var(--edge); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .pick::-webkit-scrollbar { display: none; }
+  .pick button { flex: none; }
   .pick button { border: 0; background: none; box-shadow: inset 0 0 0 3px var(--ink); padding: .55em .85em .6em; font-weight: 700; font-size: clamp(1.05rem, 1rem + .5vw, 1.4rem); line-height: 1.2; min-height: 2.75rem; }
   .pick button:nth-child(3n) { rotate: -.8deg; } .pick button:nth-child(3n + 1) { rotate: .6deg; }
   .pick button:hover { background: var(--butter); }
@@ -49,6 +54,7 @@ const first = messages[0]!;
   .ways li:nth-child(odd) .who { margin-left: -1.2rem; } .ways li:nth-child(even) .who { margin-right: -1.2rem; }
 
   @media (min-width: 900px) {
+    .pick { position: static; flex-wrap: wrap; gap: .55rem .5rem; padding-bottom: clamp(2rem, 3vw, 3rem); overflow: visible; }
     .ways { grid-template-columns: 1fr 1fr; }
     .ways li, .ways li:nth-child(even) { grid-template-columns: min(19vw, 33svh) 1fr; gap: 1.8rem; min-height: calc((100svh - 3.5rem) / 3); padding-block: .8rem .6rem; }
     .ways li:nth-child(n) .who { order: 0; margin-inline: 0; }
@@ -59,8 +65,9 @@ const first = messages[0]!;
 </style>
 
 <script>
-  import { actorFor, onArrive, speak } from '../scripts/cast.ts';
+  import { actorFor, onArrive, perform } from '../scripts/cast.ts';
   import { still } from '../scripts/actor.ts';
+  import { sayHTML } from '../scripts/lettering.ts';
   import type { Message, VoiceId } from '../content/types.ts';
   const root = document.querySelector<HTMLElement>('[data-six]')!;
   const live = root.querySelector<HTMLElement>('[data-six-live]')!;
@@ -73,7 +80,7 @@ const first = messages[0]!;
   async function sayAll(m: Message) {
     now = m; begun = true;
     const mine = ++turn;
-    rows.forEach((r) => { r.actor?.quiet(); r.actor?.face('listening'); r.said.innerHTML = ''; });
+    rows.forEach((r) => { r.actor?.quiet(); r.actor?.face('listening'); r.said.innerHTML = sayHTML(r.id, m.says[r.id]); });
     live.textContent = rows.map((r) => `${data.names[r.id]}: ${m.says[r.id]}`).join(' ');
     for (const [i, r] of rows.entries()) {
       if (mine !== turn) return;
@@ -81,13 +88,14 @@ const first = messages[0]!;
       rows.forEach((o) => { if (o !== r) o.actor?.lookAtElement(r.el.querySelector('.who')!); });
       r.actor?.look(0.6, 0.1);
       if (r.actor) r.actor.tempo = 1.9;
-      await speak(r.actor, r.said, r.id, m.says[r.id]);
+      await perform(r.actor, r.said, m.says[r.id]);
       if (mine !== turn) return;
       if (!still()) { r.actor?.face('smug'); rows[(i + 5) % 6]?.actor?.face('listening'); await new Promise((k) => setTimeout(k, 120)); }
     }
   }
   root.querySelectorAll<HTMLButtonElement>('[data-message]').forEach((b) => b.addEventListener('click', () => {
     root.querySelectorAll('[data-message]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    b.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
     void sayAll(data.messages.find((m) => m.id === b.dataset['message'])!);
   }));
   // Until you pick, they have already said the first one. Nothing is empty while you scroll past.

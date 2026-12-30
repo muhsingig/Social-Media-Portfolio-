@@ -12,7 +12,7 @@ const drawn = samples[brand.slug]?.[post.id];
 <div class:list={['work', tall ? 'tall' : 'square-ish']} data-embed={post.embed}>
   {media?.kind === 'video' && (
     <video src={media.src} poster={media.poster} muted playsinline controls loop preload="none" aria-label={post.alt} data-work>
-      {media.captions && <track kind="captions" src={media.captions} srclang="en" label="English" default />}
+      {media.captions && <track kind="captions" src={media.captions} srclang="en" label="English" default={media.captionsOn} />}
     </video>
   )}
   {media?.kind === 'image' && <img src={media.src} alt={post.alt} width={1080} height={tall ? 1920 : 1350} loading={eager ? 'eager' : 'lazy'} decoding="async" />}

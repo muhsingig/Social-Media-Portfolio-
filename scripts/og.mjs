@@ -2,6 +2,7 @@
 import { mkdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { brands, opening, person } from '../src/content/site.ts';
+import { headlineOf, labelOf } from '../src/lib/brand.ts';
 import { sayHTML } from '../src/scripts/lettering.ts';
 import { still } from './cast-sheet.mjs';
 import { fontCss } from './fonts.mjs';
@@ -18,12 +19,12 @@ const seats = [['kettle', '0 0,41% 0,37% 52%,0 47%', -10, -30, 420], ['bank', '4
 const rows = person.name.toUpperCase().split(' ');
 const home = seats.map(([id, clip, x, y, w]) => `<div class="b" style="inset:0;background:${C[id]};clip-path:polygon(${clip})"><div class="f" style="left:${x}px;top:${y}px;width:${w}px">${face(id, [x < 300 ? 0.5 : x > 700 ? -0.5 : 0, y < 100 ? 0.4 : -0.2])}</div></div>`).join('') + rows.map((r, i) => { const w = Math.min(112, 600 / r.length); return `<div class="n" style="top:${rows.length === 1 ? 315 : 250 + i * 136}px;rotate:${i ? 1.4 : -1.6}deg">${[...r].map((l) => `<b style="width:${w}px;font-size:${w * 1.05}px">${l}</b>`).join('')}</div>`; }).join('');
 const pics = [['home', home], ...brands.map((b) => {
-  const line = b.character ? opening[b.character] : b.confidential ? '' : b.headline;
-  const short = line.length < 14 || b.character === 'sneaker'; const size = line.length < 14 ? 106 : b.character === 'sneaker' ? 80 : 74;
+  const line = b.character ? opening[b.character] : headlineOf(b);
+  const short = line.length < 14 || b.character === 'sneaker'; const size = b.character === 'palette' ? 90 : line.length < 14 ? 100 : b.character === 'sneaker' ? 64 : 72;
   const body = `<div data-voice="${b.character ?? 'envelope'}" style="position:absolute;inset:0;background:${b.colour};color:${b.ink}">
     ${b.character ? `<div class="f" style="left:${b.character === 'peg' ? 330 : 310}px;top:${line.length < 14 ? 190 : 196}px;width:${b.character === 'bank' || b.character === 'sneaker' ? 500 : 580}px;${b.character === 'bank' || b.character === 'sneaker' ? 'margin-left:40px' : ''}">${face(b.character, [0, -0.3])}</div>` : ''}
     <div class="say" style="position:absolute;left:0;width:1200px;top:${short ? 40 : 44}px;${short ? 'white-space:nowrap;' : 'padding:0 300px;'}font-size:calc(var(--fit,1)*${size}px);text-align:center;text-wrap:balance">${sayHTML(b.character ?? 'none', line)}</div>
-    <p style="position:absolute;left:44px;bottom:${b.character === 'peg' ? 100 : 36}px;width:230px;font:800 30px/1.15 var(--read)">${b.confidential ? '' : b.name}</p><p style="position:absolute;right:44px;bottom:${b.character === 'peg' ? 100 : 36}px;width:230px;text-align:right;font:800 30px/1.15 var(--read)">Written by ${person.name}</p></div>`;
+    <p style="position:absolute;left:44px;bottom:${b.character === 'peg' ? 100 : 36}px;width:230px;font:800 30px/1.15 var(--read)">${labelOf(b)}</p><p style="position:absolute;right:44px;bottom:${b.character === 'peg' ? 100 : 36}px;width:230px;text-align:right;font:800 30px/1.15 var(--read)">Written by ${person.name}</p></div>`;
   return [b.slug, body];
 })];
 const b = await chromium.launch();

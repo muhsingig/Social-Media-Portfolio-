@@ -8,7 +8,7 @@ const brand = (id: string) => brands.find((b) => b.character === id)!;
 ---
 <section id="reply-room" aria-labelledby="room-title" data-room>
   <div class="wrap top">
-    <h2 id="room-title">The reply room</h2>
+    <h2 id="room-title">The reply room {brands.some((b) => b.sample) && <span class="sample">Sample</span>}</h2>
     <p class="lead">Five comments, one at a time. What would you say? There’s no score.</p>
   </div>
   {situations.map((s, i) => (

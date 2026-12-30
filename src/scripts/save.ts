@@ -54,7 +54,9 @@ export async function paint(job: Job): Promise<HTMLCanvasElement> {
       if (w.breakAfter) { rows.push(row); row = { words: [], h: 0 }; x = 0; }
     }
     if (row.words.length) rows.push(row);
-    if (rows.reduce((a, r) => a + r.h, 0) < 545) break;
+    // A long last row would run into the top of the face, so it has to stop sooner.
+    const last = rows.at(-1)!.words.reduce((a, w) => a + w.w, 0);
+    if (rows.reduce((a, r) => a + r.h, 0) < (last > 420 ? 470 : 545)) break;
   }
   g.fillStyle = on; g.textBaseline = 'alphabetic';
   g.font = "700 38px 'Schibsted Grotesk Variable', sans-serif";

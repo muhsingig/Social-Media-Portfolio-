@@ -3,13 +3,21 @@
 import { person } from '../content/site.ts';
 ---
 <ul class="ways">
-  <li><a href={`mailto:${person.email}`}>{person.email}</a></li>
+  <li class="mail"><a href={`mailto:${person.email}`}>{person.email}</a> <button type="button" data-copy={person.email}>Copy it</button></li>
   {person.whatsapp && <li><a href={`https://wa.me/${person.whatsapp}`} rel="noopener">WhatsApp</a></li>}
-  <li>{person.instagram === '#' ? <span>Instagram, coming soon</span> : <a href={person.instagram} rel="noopener me">Instagram</a>}</li>
-  <li>{person.linkedin === '#' ? <span>LinkedIn, coming soon</span> : <a href={person.linkedin} rel="noopener me">LinkedIn</a>}</li>
+  {person.instagram !== '#' && <li><a href={person.instagram} rel="noopener me">Instagram</a></li>}
+  {person.linkedin !== '#' && <li><a href={person.linkedin} rel="noopener me">LinkedIn</a></li>}
 </ul>
 <style>
   .ways { display: flex; flex-wrap: wrap; gap: .2rem 1.75rem; font-weight: 700; }
-  .ways a, .ways span { display: inline-block; padding: .6rem 0; }
-  .ways span { font-weight: 500; }
+  .ways a { display: inline-block; padding: .6rem 0; }
+  .mail button { background: none; border: 0; padding: .6rem .5rem; color: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: .2em; }
+  @media print { .mail button { display: none; } }
 </style>
+<script>
+  // Some in-app browsers can't open an email app, so the address can be copied too.
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset['copy']!); b.textContent = 'Copied'; } catch { b.textContent = 'Press and hold the address to copy it'; }
+    setTimeout(() => { b.textContent = 'Copy it'; }, 2600);
+  }));
+</script>

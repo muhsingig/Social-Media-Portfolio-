@@ -36,6 +36,7 @@ const items: Item[] = [...wall.pieces.map((piece, i) => ({ day: piece.day, piece
         <li class="gap" data-item data-gap data-order={k}><p><b>{it.day} {month}: nothing.</b> {it.gap}</p></li>
       ))}
     </ul></section>
+    <p class="rest"><button type="button" class="button" data-whole>Show the whole month</button></p>
     {groups.map((g) => <section class="pile" data-pile={g.id} hidden><h3>{g.name}</h3><p>{g.why}</p><ul></ul></section>)}
     <section class="pile" data-pile="yes" hidden><h3>{n(planned)} planned</h3><p>Written in the last week of May.</p><ul></ul></section>
     <section class="pile" data-pile="no" hidden><h3>{n(wall.pieces.length - planned)} not planned</h3><p>Rain, replies, and a real Flat 302.</p><ul></ul></section>
@@ -89,6 +90,14 @@ const items: Item[] = [...wall.pieces.map((piece, i) => ({ day: piece.day, piece
   .gap { width: calc(var(--u) * 1.72); min-height: calc(var(--u) * 1); display: grid; align-content: center; padding: .3rem .5rem; }
   .gap p { font-size: 1rem; line-height: 1.35; }
 
+  .rest { display: none; }
+  /* Phones: the first twelve things, then the rest if you want it. */
+  @media (max-width: 899px) {
+    :global(.js) .wall:not(.whole) [data-pile='all'] li:nth-child(n + 13) { display: none; }
+    :global(.js) .wall:not(.whole) .rest { display: block; margin-top: 1.8rem; }
+    .rest .button { background: var(--white); color: var(--ink); }
+  }
+
   .held { margin: auto; border: 0; width: min(calc(100vw - 2.2rem), 40rem); max-height: calc(100svh - 2rem); padding: clamp(1.4rem, 5vw, 3rem); background: var(--p, var(--butter)); color: var(--ink); rotate: -1.2deg; overflow: auto; }
   .held::backdrop { background: rgb(27 20 32 / .72); }
   .held :focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 3px var(--white); }
@@ -120,6 +129,7 @@ const items: Item[] = [...wall.pieces.map((piece, i) => ({ day: piece.day, piece
   const homeOf = (el: HTMLElement, how: string) => (how === 'day' ? 'all' : 'gap' in el.dataset ? 'gaps' : how === 'purpose' ? el.dataset['purpose']! : el.dataset['planned'] === 'true' ? 'yes' : 'no');
 
   function sort(how: string) {
+    root.classList.add('whole');
     const before = items.map((el) => el.getBoundingClientRect());
     items.forEach((el) => gsap.set(el, { clearProps: 'transform' }));
     items.forEach((el) => piles.get(homeOf(el, how))!.querySelector('ul')!.append(el));
@@ -136,6 +146,11 @@ const items: Item[] = [...wall.pieces.map((piece, i) => ({ day: piece.day, piece
     root.querySelectorAll('[data-sort]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
     sort(b.dataset['sort']!);
   }));
+
+  root.querySelector('[data-whole]')!.addEventListener('click', () => {
+    root.classList.add('whole');
+    items.find((el) => el.dataset['order'] === '12')?.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
+  });
 
   const held = root.querySelector<HTMLDialogElement>('[data-held]')!;
   const put = (k: string, t: string) => { held.querySelector(`[data-held-${k}]`)!.textContent = t; };

@@ -60,7 +60,7 @@ export const lateCheckout: Record<string, string> = {
     return view + box(wx, 236, ww, 14, W) + box(wx, 250, ww, 7, K) + box(508, 257, 64, 13, W) +
       hole('M0 0H1080V1350H0Z', rr(wx, wy, ww, wh, 92), M) + hole(rr(wx - 26, wy - 26, ww + 52, wh + 52, 116), rr(wx, wy, ww, wh, 92), W) + hole(rr(wx - 7, wy - 7, ww + 14, wh + 14, 98), rr(wx, wy, ww, wh, 92), K) +
       box(0, 1000, 1080, 46, W) + box(0, 1046, 1080, 12, S) + p(`M${gx + 20} 1014H${gx + 200}L${gx + 262} 1046H${gx + 66}Z`, M) + glass +
-      words(96, 1184, 'Window seat, 4:40 pm', 62, F, K) + words(96, 1256, 'Late Checkout. Slow holidays by train.', 36, F, K);
+      words(96, 1184, 'Window seat, 6:10 pm', 62, F, K) + words(96, 1256, 'Late Checkout. Slow holidays by train.', 36, F, K);
   })(),
 
   'honest-itinerary': (() => {

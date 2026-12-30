@@ -77,7 +77,7 @@ export const fairlyNationalBank: Record<string, string> = {
       p('M150 1050H930L944 1096H136Z', K) + st('M160 1066H920M156 1080H924', M, 2.4) + p('M400 596H452L470 646H610L628 596H680L700 660H380Z', K) + st('M396 650H684', M, 2.4) +
       o(cx, cy, 178, 178, K) + o(cx, cy, 170, 170, M) + ros(cx, cy, 124, 40, 30, 3, K, 1.5, 3) + st(`M${cx} ${cy - 162}a162 162 0 1 1-.1 0z`, K, 3) + holes + o(cx, cy, 80, 80, K) + o(cx, cy, 74, 74, M) + ros(cx, cy, 60, 9, 24, 3, L, 1.8, 3) + crest(cx - 34, cy - 40, 0.68, K) + p(`M${cx + 118} ${cy + 84}l52 44l-12 14l-58-42z`, K) +
       t('translate(0 66)', handle + cup(-1) + cup(1)) +
-      words(60, 1284, 'Times we have called you since 1931: none.', 42, S, W, { w: 600 });
+      words(60, 1284, 'Times we have asked for your OTP since 1931: none.', 42, S, W, { w: 600 });
   })(),
 
   'locker-tour': (() => {

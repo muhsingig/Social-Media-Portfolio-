@@ -39,7 +39,7 @@ describe('the wall', () => {
     expect(used.size + site.wall.gaps.length).toBe(30);
   });
   it('matches the count in its own introduction', () => {
-    expect(site.wall.pieces.filter((p) => p.planned)).toHaveLength(18);
-    expect(site.wall.intro).toContain('Eighteen');
+    expect(site.wall.pieces.filter((p) => p.planned)).toHaveLength(19);
+    expect(site.wall.intro).toContain('Nineteen');
   });
 });

@@ -1,6 +1,6 @@
 ---
 import Face from './Face.astro';
-import { person, opening, chatter, hush, brands } from '../content/site.ts';
+import { person, opening, chatter, hush, nudge, brands } from '../content/site.ts';
 import { sayHTML } from '../scripts/lettering.ts';
 import type { VoiceId } from '../content/types.ts';
 
@@ -33,12 +33,13 @@ const longest = Math.max(...parts.map((p) => p.length));
     </div>
   </div>
   <div class="intro">
-    <h1 id="who">{person.name}<span class="sr">, </span><span>{person.title}</span></h1>
+    <h1 id="who">{person.name}<span class="sr">, </span><span>{person.title}, {person.city}</span></h1>
     <p class="pitch">{person.pitch.replace(/\bI /g, 'I\u00a0')}</p>
+    <p class="open">{person.lookingFor}.</p>
     <p class="links"><a class="button" href="#voices">Meet the voices</a> <a class="plain" href="/quick">The quick version</a></p>
   </div>
   <p class="sr" aria-live="polite" data-live></p>
-  <script type="application/json" data-lines set:html={JSON.stringify({ chatter, hush, opening })} />
+  <script type="application/json" data-lines set:html={JSON.stringify({ chatter, hush, nudge, opening })} />
 </section>
 
 <style>
@@ -98,6 +99,7 @@ const longest = Math.max(...parts.map((p) => p.length));
   .intro h1 { font-size: clamp(1.45rem, 6.6vw, 2rem); }
   .intro h1 span:not(.sr) { display: block; font: 600 1.0625rem/1.3 var(--read); letter-spacing: 0; }
   .pitch { font-size: 1.125rem; line-height: 1.3; text-wrap: balance; margin-top: .15rem; }
+  .open { font-size: 1rem; line-height: 1.3; }
   .links { display: flex; align-items: center; gap: 1.1rem; margin-top: .35rem; }
   .links .button { min-height: 2.9rem; padding: .5rem 1rem; }
   .plain { font-weight: 700; padding: .7rem 0; }
@@ -137,7 +139,9 @@ const longest = Math.max(...parts.map((p) => p.length));
     .intro { grid-template-columns: auto 1fr auto; align-items: center; column-gap: clamp(1.5rem, 3vw, 3.5rem); padding-block: 1rem; }
     .intro h1 { font-size: clamp(1.35rem, 1.7vw, 2rem); }
     .intro h1 span:not(.sr) { font-size: var(--text); }
-    .pitch { font-size: var(--lead); }
+    .pitch { font-size: var(--lead); grid-row: 1 / 3; grid-column: 2; align-self: center; }
+    .open { grid-row: 2; grid-column: 1; margin-top: -.2rem; }
+    .links { grid-row: 1 / 3; grid-column: 3; }
     .links { margin: 0; }
   }
 </style>
@@ -151,8 +155,8 @@ const longest = Math.max(...parts.map((p) => p.length));
   const hero = document.querySelector<HTMLElement>('.hero')!;
   const crowd = hero.querySelector<HTMLElement>('[data-crowd]')!;
   const live = hero.querySelector<HTMLElement>('[data-live]')!;
-  const { chatter, hush, opening } = JSON.parse(hero.querySelector('[data-lines]')!.textContent!) as {
-    chatter: Record<VoiceId, Line[]>; hush: { who: VoiceId; text: string }; opening: Record<VoiceId, string>;
+  const { chatter, hush, nudge, opening } = JSON.parse(hero.querySelector('[data-lines]')!.textContent!) as {
+    chatter: Record<VoiceId, Line[]>; hush: { who: VoiceId; text: string }; nudge: { who: VoiceId; text: string }; opening: Record<VoiceId, string>;
   };
   const ids = Object.keys(chatter) as VoiceId[];
   const actors = Object.fromEntries(ids.map((id) => [id, actorFor(crowd.querySelector(`.seat[data-id=${id}] svg`))!])) as Record<VoiceId, Actor>;
@@ -161,6 +165,7 @@ const longest = Math.max(...parts.map((p) => p.length));
   const glyphs = [...name.querySelectorAll<HTMLElement>('b')];
   const pause = (s: number) => new Promise<void>((r) => gsap.delayedCall(s, r));
   let running = true;
+  let turn = 0;
 
   const hideNoise = () => ids.forEach((id) => { actors[id].quiet(); strips[id].classList.remove('on'); });
   const everyoneLooksAtYou = () => ids.forEach((id) => { actors[id].look(0, 0.08); });
@@ -193,6 +198,27 @@ const longest = Math.max(...parts.map((p) => p.length));
     everyoneLooksAtYou();
     attention.free = true;
     hero.dataset['ready'] = '';
+    if (!still()) void peel();
+  }
+
+  /** Once the name has been read, it gets out of the way and somebody says what the faces are for. */
+  async function peel() {
+    await pause(2.4);
+    if (turn || scrollY > innerHeight * 0.4) return;
+    name.classList.add('aside');
+    await pause(0.35);
+    if (turn) return;
+    const strip = strips[nudge.who];
+    strip.classList.add('on', 'answer');
+    ids.filter((o) => o !== nudge.who).forEach((o) => actors[o].lookAtElement(actors[nudge.who].svg));
+    await speak(actors[nudge.who], strip, nudge.who, nudge.text);
+    if (turn) return;
+    actors[nudge.who].face('smug');
+    everyoneLooksAtYou();
+    await pause(4);
+    if (turn) return;
+    strip.classList.remove('on');
+    actors[nudge.who].face('listening');
   }
 
   async function intro() {
@@ -259,11 +285,10 @@ const longest = Math.max(...parts.map((p) => p.length));
     if (!decks[id]?.length) decks[id] = [...chatter[id]].sort(() => Math.random() - 0.5);
     return decks[id]!.pop()!;
   };
-  let turn = 0;
   crowd.querySelectorAll<HTMLButtonElement>('.block').forEach((b) => b.addEventListener('click', async () => {
+    const mine = ++turn;
     skip();
     const id = b.dataset['id'] as VoiceId;
-    const mine = ++turn;
     ids.forEach((o) => { if (o !== id) { actors[o].quiet(); strips[o].classList.remove('on'); } });
     const line = next(id);
     const strip = strips[id];
@@ -281,7 +306,6 @@ const longest = Math.max(...parts.map((p) => p.length));
     await pause(3.2);
     if (mine !== turn) return;
     strip.classList.remove('on');
-    name.classList.remove('aside');
     actors[id].face('listening');
     actors[critic].face('listening');
   }));

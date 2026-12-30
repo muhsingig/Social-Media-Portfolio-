@@ -14,13 +14,17 @@ const mail = `mailto:${person.email}`;
       <p class="say first" data-first></p>
       <p class="sr" aria-live="polite" data-first-live></p>
     </div>
+    <div class="go">
+      <p class="after" data-after hidden>{contact.after}</p>
+      <a class="button" href={mail} data-mail>Write to {person.name.split(' ')[0]}</a>
+    </div>
     <form class="ask" data-ask>
-      <fieldset><legend>What are you?</legend><div>{contact.kinds.map((k) => <label><input type="radio" name="kind" value={k.id} data-label={k.label} /><span>{k.label}</span></label>)}</div></fieldset>
+      <fieldset><legend>What are you?</legend><div>{contact.kinds.map((k) => <label><input type="radio" name="kind" value={k.id} data-label={k.label} data-mail-line={k.mail} /><span>{k.label}</span></label>)}</div></fieldset>
       <fieldset><legend>How should it sound?</legend><div>{contact.tones.map((t) => <label><input type="radio" name="tone" value={t.id} data-label={t.label} /><span>{t.label}</span></label>)}</div></fieldset>
     </form>
     <div class="end">
-      <p class="after" data-after hidden>{contact.after}</p>
-      <a class="button" href={mail} data-mail>Write to {person.name.split(' ')[0]}</a>
+      <h3>What happens after you write</h3>
+      <ol>{contact.start.map((s) => <li>{s}</li>)}</ol>
       <Links />
     </div>
   </div>
@@ -34,8 +38,8 @@ const mail = `mailto:${person.email}`;
   #contact[data-tone='calm'] { --bg: var(--mint); --fg: var(--ink); }
   #contact[data-tone='blunt'] { --bg: var(--butter); --fg: var(--ink); }
   .inside { display: grid; gap: 1.6rem; }
-  .who { width: min(74vw, 40svh, 27rem); justify-self: center; }
-  .words { min-height: 6.4em; display: grid; align-content: center; }
+  .who { width: min(66vw, 29svh, 27rem); justify-self: center; }
+  .words { min-height: 5.4em; display: grid; align-content: center; }
   .hush { font-size: var(--lead); }
   .first { font-size: clamp(1.75rem, 1.2rem + 2.1vw, 3.1rem); }
   .first:empty { display: none; }
@@ -50,7 +54,10 @@ const mail = `mailto:${person.email}`;
   label:hover span { background: var(--butter); }
   input:checked + span { background: var(--grape); color: var(--white); }
   input:focus-visible + span { outline: 4px solid var(--fg); outline-offset: 3px; }
-  .end { display: grid; justify-items: start; gap: .9rem; margin-top: 1rem; }
+  .go { display: grid; justify-items: start; gap: .7rem; }
+  .end { display: grid; justify-items: start; gap: .7rem; margin-top: .6rem; }
+  .end h3 { font: 800 var(--lead)/1.2 var(--read); letter-spacing: -.02em; }
+  .end ol { display: grid; gap: .45rem; max-width: 36em; padding-left: 1.2em; list-style: decimal; }
   .after { font: 400 var(--h3)/1.15 var(--head); }
   .button { font-size: var(--lead); min-height: 4rem; padding-inline: 1.8rem; background: var(--white); color: var(--ink); }
   [data-tone] .button { background: var(--ink); color: var(--white); }
@@ -60,8 +67,8 @@ const mail = `mailto:${person.email}`;
     #contact { padding-block: clamp(3rem, 8svh, 6rem); min-height: calc(100svh - 3.5rem); }
     .inside { grid-template-columns: 6fr 7fr; column-gap: 5vw; align-items: start; gap: 1.1rem 5vw; }
     h2 { grid-column: 1 / -1; }
-    .who { grid-column: 1; grid-row: 2 / 5; width: min(100%, 62svh); align-self: start; }
-    .words, .ask, .end { grid-column: 2; }
+    .who { grid-column: 1; grid-row: 2 / 6; width: min(100%, 62svh); align-self: start; }
+    .words, .go, .ask, .end { grid-column: 2; }
     .words { min-height: 6.2em; }
     .end { gap: .5rem; margin-top: .6rem; }
   }
@@ -90,8 +97,7 @@ const mail = `mailto:${person.email}`;
     }
     const mine = ++turn;
     const line = data.words[kind.value]![tone.value]!;
-    const what = kind.value === 'other' ? 'something that isn’t on your list' : kind.dataset['label']!.toLowerCase();
-    mail.href = `mailto:${data.email}?subject=${encodeURIComponent('Can you teach us to talk?')}&body=${encodeURIComponent(`Hello ${data.name},\n\nWe are ${what}, and we’d like to sound ${tone.dataset['label']!.toLowerCase()}.\n\nYour envelope said this on our behalf:\n“${line}”\n\nWe want it to keep talking.\n\nOur name and where to find us: \nWhat we post now: \nWhat we’d like to be different: \n\nThank you,\n`)}`;
+    mail.href = `mailto:${data.email}?subject=${encodeURIComponent('Can you teach us to talk?')}&body=${encodeURIComponent(`Hello ${data.name},\n\n${kind.dataset['mailLine']} The voice should be ${tone.dataset['label']!.toLowerCase()}.\n\nYour envelope tried it and said:\n“${line}”\n\nI’d like it to keep talking.\n\nOur Instagram, or wherever we post: \nWhat I’d like to be different: \n\nThank you,\n`)}`;
     mail.textContent = `Yes. Write to ${data.name}`;
     after.hidden = false;
     live.textContent = `It wakes up, clears its throat and says: ${line}`;
