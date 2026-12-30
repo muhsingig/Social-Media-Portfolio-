@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { brands, chatter, messages, person, situations } from '../../src/content/site.ts';
+import { brands, chatter, messages, person, situations, wall } from '../../src/content/site.ts';
 
 const watch = (page: Page) => {
   const bad: string[] = [];
@@ -90,24 +90,49 @@ test('reply room: answers wait for yours, and serious ones stay silent', async (
     await c.locator('[data-choice]').first().click();
     await expect(c.getByText(s.choices[0]!.then)).toBeVisible();
     await expect(c.getByText(s.mine.why)).toBeVisible();
-    if (s.serious) { await page.waitForTimeout(400); expect(await c.locator('svg.face').getAttribute('data-expression')).toBe('quiet'); }
+    // On the day people have died there is no character at all. The other serious ones keep a still, quiet face.
+    if (s.id === 'news') await expect(c.locator('svg.face')).toHaveCount(0);
+    else if (s.serious) { await page.waitForTimeout(400); expect(await c.locator('svg.face').getAttribute('data-expression')).toBe('quiet'); }
     if (i < situations.length - 1) await c.locator('[data-next]').click();
   }
 });
 test('the wall sorts, opens and closes with the keyboard', async ({ page }) => {
   await page.goto('/');
   await page.locator('[data-sort="purpose"]').click();
-  await expect(page.locator('[data-pile="sell"] [data-item]')).toHaveCount(6);
-  await expect(page.locator('[data-pile="gaps"] [data-item]')).toHaveCount(5);
+  await expect(page.locator('[data-pile="sell"] [data-item]')).toHaveCount(wall.pieces.filter((p) => p.purpose === 'sell').length);
+  await expect(page.locator('[data-pile="gaps"] [data-item]')).toHaveCount(wall.gaps.length);
   await page.locator('[data-sort="planned"]').click();
-  await expect(page.locator('[data-pile="yes"] [data-item]')).toHaveCount(18);
+  await expect(page.locator('[data-pile="yes"] [data-item]')).toHaveCount(wall.pieces.filter((p) => p.planned).length);
   await page.locator('[data-sort="day"]').click();
-  await expect(page.locator('[data-pile="all"] [data-item]')).toHaveCount(35);
+  await expect(page.locator('[data-pile="all"] [data-item]')).toHaveCount(wall.pieces.length + wall.gaps.length);
   await page.waitForTimeout(800);
   const first = page.locator('[data-open="0"]'); await first.focus(); await page.keyboard.press('Enter');
   await expect(page.getByRole('dialog')).toContainText('Who finished the sugar?');
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toBeHidden(); await expect(first).toBeFocused();
+});
+test('the whole month is one press away on a phone', async ({ page }) => {
+  await page.goto('/');
+  const last = page.locator('[data-pile="all"] [data-item]').last(); const more = page.locator('[data-whole]');
+  if (page.viewportSize()!.width >= 900) { await expect(more).toBeHidden(); await expect(last).toBeVisible(); return; }
+  await expect(last).toBeHidden(); await more.click(); await expect(last).toBeVisible(); await expect(more).toBeHidden();
+});
+test('videos have our own buttons, and captions printed below the picture', async ({ page }) => {
+  await page.goto('/voice/chugli-chai');
+  const v = page.locator('video[data-work]').first(); await v.scrollIntoViewIfNeeded();
+  const keys = page.locator('.work:has(video) + [data-keys]').first(); const play = keys.locator('[data-play]');
+  expect(await v.evaluate((x: HTMLVideoElement) => [x.controls, x.muted])).toEqual([false, true]);
+  await play.scrollIntoViewIfNeeded();
+  const paused = () => v.evaluate((x: HTMLVideoElement) => x.paused);
+  if (await paused()) await play.click();
+  await expect(play).toHaveText('Pause'); await expect(keys.locator('[data-caps]')).not.toBeEmpty();
+  await play.click(); await expect(play).toHaveText('Play'); expect(await paused()).toBe(true);
+});
+test('carousels turn with a button', async ({ page }) => {
+  await page.goto('/voice/dekho-mujhe');
+  const keys = page.locator('[data-keys]:has([data-turn])').first(); const count = keys.locator('[data-count]');
+  await expect(count).toHaveText('1 of 3');
+  for (const t of ['2 of 3', '3 of 3', '1 of 3']) { await keys.locator('[data-turn]').click(); await expect(count).toHaveText(t); }
 });
 test('the envelope wakes up and writes the email', async ({ page }) => {
   await page.goto('/');
