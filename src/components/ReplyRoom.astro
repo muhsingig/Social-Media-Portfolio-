@@ -90,7 +90,7 @@ const brand = (id: string) => brands.find((b) => b.character === id)!;
   @media (min-width: 900px) {
     .inside { grid-template-columns: 5fr 6fr; column-gap: clamp(3rem, 6vw, 7rem); align-items: start; }
     .heard { position: sticky; top: 5.5rem; }
-    .case { min-height: calc(100svh - 3.5rem); }
+    .case:not(.serious) { min-height: calc(100svh - 3.5rem); }
   }
 </style>
 

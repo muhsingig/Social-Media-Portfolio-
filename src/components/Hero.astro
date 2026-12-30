@@ -238,6 +238,8 @@ const longest = Math.max(...parts.map((p) => p.length));
     attention.free = false;
     // Keep to real time, even on a slow phone. The visitor is waiting.
     gsap.ticker.lagSmoothing(0);
+    // Five seconds is the promise. If the device is running late, go straight to the name.
+    gsap.delayedCall(Math.max(0, 4.5 - performance.now() / 1000), () => { if (running) finish(false); });
     await Promise.race([document.fonts.ready, pause(0.2)]);
     if (!running) return;
     // 1. Everyone at once, looking at each other and not at you.
@@ -249,7 +251,7 @@ const longest = Math.max(...parts.map((p) => p.length));
       const words = strips[id].querySelectorAll<HTMLElement>('.w');
       void actors[id].say(opening[id], (w) => words[w]?.classList.add('hit'));
     }));
-    await pause(1.3);
+    await pause(1.1);
     if (!running) return;
     // 2. Somebody notices.
     ids.filter((id) => id !== hush.who).forEach((id) => { actors[id].quiet(); });

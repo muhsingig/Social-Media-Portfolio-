@@ -33,16 +33,34 @@ import sign from '@fontsource/kalam/files/kalam-latin-700-normal.woff2?url';
 </Page>
 
 <style is:global>
-  /* Until the page has loaded, nothing below the opening is laid out. It is all there for search engines and screen readers. */
-  .js:not(.open) #main > :not(.hero) { content-visibility: auto; contain-intrinsic-size: auto 100svh; }
+  /* Nothing below the opening is laid out until the opening is over. It is all there for search engines and screen readers. */
+  .js #main > :not(.hero):not(.laid) { content-visibility: auto; contain-intrinsic-size: auto 100svh; }
 </style>
 <script is:inline>
   (function () {
-    var root = document.documentElement;
-    var open = function () { root.classList.add('open'); };
-    if (location.hash) open();
-    ['scroll', 'pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (e) { addEventListener(e, open, { once: true, passive: true }); });
-    // As soon as the page has loaded, so that anything jumping down the page lands in the right place.
-    addEventListener('load', function () { requestAnimationFrame(function () { setTimeout(open, 0); }); });
+    var hero = document.querySelector('.hero');
+    var lower = [].slice.call(document.querySelectorAll('#main > :not(.hero)'));
+    var idle = window.requestIdleCallback || function (f) { setTimeout(f, 60); };
+    var lay = function () { var s = lower.shift(); if (s) s.classList.add('laid'); return s; };
+    var all = function () { while (lay()); };
+    // Whatever is on the screen stays where it is while the rest takes its real size.
+    var hold = function () {
+      if (!lower.length) return;
+      var root = document.documentElement; var at = lower.filter(function (s) { var r = s.getBoundingClientRect(); return r.top < innerHeight / 2 && r.bottom > innerHeight / 2; })[0];
+      var was = at ? at.getBoundingClientRect().top : 0;
+      root.style.overflowAnchor = 'none'; all();
+      if (at) scrollBy({ top: at.getBoundingClientRect().top - was, behavior: 'instant' });
+      requestAnimationFrame(function () { root.style.overflowAnchor = ''; });
+    };
+    var started = false;
+    // One section at a time, in quiet moments, so a slow phone never freezes.
+    var gently = function () { if (started) return; started = true; (function step() { if (lay()) idle(step, { timeout: 700 }); })(); };
+    // Moving down the page lays out everything at once, so nothing shifts under a finger and jumps land in the right place.
+    if (location.hash) all();
+    addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href*="#"]')) all(); }, true);
+    addEventListener('keydown', all, { once: true });
+    addEventListener('scroll', hold, { once: true, passive: true });
+    new MutationObserver(function (_, o) { o.disconnect(); idle(gently, { timeout: 700 }); }).observe(hero, { attributes: true, attributeFilter: ['data-ready'] });
+    addEventListener('load', function () { setTimeout(gently, 7000); });
   })();
 </script>

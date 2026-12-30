@@ -25,7 +25,7 @@ All the words are in one file: `src/content/site.ts`. The notes at the top expla
 - A post: `public/work/<brand slug>/<post id>.jpg` (or png, webp, mp4). It replaces the drawn sample.
 - A video also needs captions, `<post id>.vtt`, and a still, `<post id>.jpg`. Videos start muted, and the captions are printed under the picture.
 - For a carousel, add the other slides as `<post id>-2`, `<post id>-3` and so on. Describe each one in `slides`.
-- On the wall, `post` shows a post's own picture and `shape` shows a small drawing. If you change a sample drawing, run `node scripts/wall-art.mjs`.
+- On the wall, `post` shows a post's own picture and `shape` shows a small drawing. If you change a sample drawing, run `node scripts/wall-art.mjs`. The small drawings are in `src/work/wall-shapes.ts`. For a reply that became something else, `as: 'Reel'` or `as: 'Story'` says what.
 - After changing a name or headline, run `npm run og` to remake the link previews.
 
 ## Add a real brand

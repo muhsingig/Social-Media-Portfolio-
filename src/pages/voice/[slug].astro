@@ -151,7 +151,7 @@ const longest = Math.max(1, ...b.results.map((r) => (b.confidential ? (r.range ?
       <nav class="on" aria-label="More work" data-voice={next.character} style={`--block:${next.colour};--on:${next.ink}`}>
         <a href={`/voice/${next.slug}`}>
           {next.character && <Face id={next.character} />}
-          <span>Next: {labelOf(next)}</span>
+          <span>Next: <span class="name">{labelOf(next)}</span></span>
         </a>
         <a class="hello" href={`mailto:${person.email}`}>Or talk to {person.name.split(' ')[0]}: {person.email}</a>
       </nav>
@@ -240,6 +240,7 @@ const longest = Math.max(1, ...b.results.map((r) => (b.confidential ? (r.range ?
 
   .on { background: var(--block); color: var(--on); margin-top: var(--gap); }
   .on a { display: flex; align-items: center; gap: 1.5rem; padding: 1.5rem var(--edge); font: 400 var(--h2)/1.05 var(--head); text-decoration: none; letter-spacing: -.02em; }
+  .on .name { display: inline-block; text-wrap: balance; }
   .on a:hover span { text-decoration: underline; }
   .on a :global(.face) { width: clamp(6rem, 15vw, 13rem); flex: none; }
   /* The washing line comes in from the left and is tied off before the words. */

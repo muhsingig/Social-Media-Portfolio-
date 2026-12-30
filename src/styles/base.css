@@ -28,7 +28,7 @@ a:hover { text-decoration-thickness: .2em; }
 .say .w { display: inline-block; font-size: max(calc(var(--s, 1) * 1em), 1rem); transform: translateY(var(--y, 0)) rotate(var(--r, 0)); }
 /* The words are always there to read. Each one jumps as it is said. */
 .say.waiting .w.on { animation: land .13s cubic-bezier(.2, 1.4, .5, 1); }
-@keyframes land { from { transform: translateY(calc(var(--y, 0em) - .12em)) rotate(calc(var(--r, 0deg) - 3deg)) scale(1.22); } }
+@keyframes land { from { transform: translateY(calc(var(--y, 0em) - .12em)) rotate(calc(var(--r, 0deg) - 3deg)) scale(1.07); } }
 
 .button { display: inline-flex; align-items: center; min-height: 3.25rem; padding: .7rem 1.4rem; background: var(--ink); color: var(--white); border: 0; font-weight: 700; text-decoration: none; clip-path: polygon(0 6%, 100% 0, 98.5% 100%, 1.2% 95%); transition: transform .14s ease-out; }
 .button:hover { transform: rotate(-1.2deg) scale(1.03); }

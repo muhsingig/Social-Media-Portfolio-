@@ -90,9 +90,8 @@ test('reply room: answers wait for yours, and serious ones stay silent', async (
     await c.locator('[data-choice]').first().click();
     await expect(c.getByText(s.choices[0]!.then)).toBeVisible();
     await expect(c.getByText(s.mine.why)).toBeVisible();
-    // On the day people have died there is no character at all. The other serious ones keep a still, quiet face.
-    if (s.id === 'news') await expect(c.locator('svg.face')).toHaveCount(0);
-    else if (s.serious) { await page.waitForTimeout(400); expect(await c.locator('svg.face').getAttribute('data-expression')).toBe('quiet'); }
+    // No character belongs beside any serious comment.
+    await expect(c.locator('svg.face')).toHaveCount(s.serious ? 0 : 1);
     if (i < situations.length - 1) await c.locator('[data-next]').click();
   }
 });
@@ -134,8 +133,15 @@ test('carousels turn with a button', async ({ page }) => {
   await expect(count).toHaveText('1 of 3');
   for (const t of ['2 of 3', '3 of 3', '1 of 3']) { await keys.locator('[data-turn]').click(); await expect(count).toHaveText(t); }
 });
+test('jumping down during the opening lands in the right place and stays there', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => document.querySelector('#contact')!.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  await expect(page.locator('#contact.laid')).toHaveCount(1);
+  for (const wait of [100, 900]) { await page.waitForTimeout(wait); const top = await page.evaluate(() => document.querySelector('#contact')!.getBoundingClientRect().top); expect(Math.abs(top)).toBeLessThan(90); }
+});
 test('the envelope wakes up and writes the email', async ({ page }) => {
   await page.goto('/');
+  await page.locator('#contact').scrollIntoViewIfNeeded(); await expect(page.locator('#contact.laid')).toHaveCount(1);
   await page.locator('input[value="cafe"]').check({ force: true }); await page.locator('input[value="blunt"]').check({ force: true });
   await expect(page.locator('[data-first] .sr')).toContainText('croissant', { timeout: 9000 });
   const href = decodeURIComponent((await page.locator('[data-mail]').getAttribute('href'))!);
@@ -145,7 +151,8 @@ test('everything important is readable without script', async ({ browser, baseUR
   const c = await browser.newContext({ javaScriptEnabled: false, baseURL: baseURL! }); const p = await c.newPage(); await p.goto('/');
   await expect(p.getByText(situations[4]!.mine.why)).toBeVisible();
   await expect(p.getByText(brands[0]!.headline).first()).toBeVisible();
-  await expect(p.locator('#contact').getByRole('link', { name: person.email })).toBeVisible();
+  const mail = p.locator('#contact').getByRole('link', { name: person.email }); await expect(mail).toHaveCount(2);
+  for (const l of await mail.all()) await expect(l).toBeVisible();
   await c.close();
 });
 test('every link inside the site leads somewhere', async ({ page, request }) => {
