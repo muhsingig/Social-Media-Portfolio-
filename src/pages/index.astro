@@ -33,7 +33,7 @@ import sign from '@fontsource/kalam/files/kalam-latin-700-normal.woff2?url';
 </Page>
 
 <style is:global>
-  /* Until the opening is over, nothing below it is laid out. It is all there for search engines and screen readers. */
+  /* Until the page has loaded, nothing below the opening is laid out. It is all there for search engines and screen readers. */
   .js:not(.open) #main > :not(.hero) { content-visibility: auto; contain-intrinsic-size: auto 100svh; }
 </style>
 <script is:inline>
@@ -42,6 +42,7 @@ import sign from '@fontsource/kalam/files/kalam-latin-700-normal.woff2?url';
     var open = function () { root.classList.add('open'); };
     if (location.hash) open();
     ['scroll', 'pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (e) { addEventListener(e, open, { once: true, passive: true }); });
-    setTimeout(function () { (window.requestIdleCallback || setTimeout)(open); }, 6500);
+    // As soon as the page has loaded, so that anything jumping down the page lands in the right place.
+    addEventListener('load', function () { requestAnimationFrame(function () { setTimeout(open, 0); }); });
   })();
 </script>
