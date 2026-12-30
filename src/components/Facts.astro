@@ -1,12 +1,12 @@
 ---
 /** The plain facts, always readable, whatever the character is doing. */
 import type { Brand } from '../content/types.ts';
-import { headlineOf } from '../lib/brand.ts';
+import { headlineOf, labelOf } from '../lib/brand.ts';
 interface Props { brand: Brand; headline?: boolean }
 const { brand: b, headline = true } = Astro.props;
 ---
 <dl class="facts">
-  <div><dt>Brand</dt><dd>{b.confidential ? 'Name kept private' : b.name}{b.sample && <> <span class="sample">Sample</span></>}<br />{b.trade}</dd></div>
+  <div><dt>Brand</dt><dd>{labelOf(b)}{b.sample && <> <span class="sample">Sample</span></>}<br />{b.trade}</dd></div>
   <div><dt>Platforms</dt><dd>{b.platforms}</dd></div>
   <div><dt>Year</dt><dd>{b.year}</dd></div>
   <div><dt>Role</dt><dd>{b.role}</dd></div>
